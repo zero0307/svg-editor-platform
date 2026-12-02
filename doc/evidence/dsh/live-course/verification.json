@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "testedCommit": "08470883ec799ca0d1af03337e1d6a96975f4dd0",
+  "host": "@deepseek-ai/dsh@0.2.2-rc.5",
+  "plugin": "@svgframe/dsh-plugin@0.2.0",
+  "packageSha256": "cf2a6e35aa5523a765d60b0da51d35ae03278584cbb30efc6605ad1f7c4d1851",
+  "session": "completed",
+  "exitCode": 0,
+  "calls": [
+    {
+      "tool": "svg_create_flowchart",
+      "input": {
+        "path": "course-flow.svg",
+        "nodes": [
+          {
+            "id": "start",
+            "label": "开始",
+            "x": 40,
+            "y": 50
+          },
+          {
+            "id": "end",
+            "label": "完成",
+            "x": 300,
+            "y": 50
+          }
+        ],
+        "edges": [
+          {
+            "from": "start",
+            "to": "end"
+          }
+        ]
+      },
+      "status": "completed",
+      "result": "created course-flow.svg: 2 nodes, 1 connectors, 5 elements"
+    },
+    {
+      "tool": "svg_inspect",
+      "input": {
+        "path": "course-flow.svg"
+      },
+      "status": "completed",
+      "result": "course-flow.svg: canvas 800x600, 5 elements; kinds: rect=2, line=1, text=2; root children: start, start-label, end, end-label, connector-1"
+    }
+  ],
+  "diskCheck": {
+    "file": "course-flow.svg",
+    "sha256": "434b3c124b23c0e51257f509caecbb820b1f0b9b3daafcc84f222e3ad665b79a",
+    "canvas": [800, 600],
+    "elements": 5,
+    "ids": ["start", "start-label", "end", "end-label", "connector-1"]
+  }
+}
