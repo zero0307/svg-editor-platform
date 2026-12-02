@@ -21,5 +21,26 @@ export function proofread(source: string) {
     if (label?.tag !== 'text' || !label.textContent()?.trim())
       findings.push({ rule: 'missing-label', ids: [node.id], message: '节点缺少非空的配套文字。' });
   }
+  const boxes = nodes.map((node) => {
+    const geometry = node.geometry();
+    const left = Number(geometry.x),
+      top = Number(geometry.y);
+    return {
+      id: node.id,
+      left,
+      top,
+      right: left + Number(geometry.width),
+      bottom: top + Number(geometry.height),
+    };
+  });
+  for (const [index, a] of boxes.entries()) {
+    for (const b of boxes.slice(index + 1)) {
+      if (
+        Math.max(a.left, b.left) < Math.min(a.right, b.right) &&
+        Math.max(a.top, b.top) < Math.min(a.bottom, b.bottom)
+      )
+        findings.push({ rule: 'overlap', ids: [a.id, b.id], message: '两个节点的内部区域重叠。' });
+    }
+  }
   return { nodeCount: nodes.length, findings, warnings };
 }

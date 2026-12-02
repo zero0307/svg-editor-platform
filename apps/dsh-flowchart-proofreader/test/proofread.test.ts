@@ -27,3 +27,11 @@ test('reports an empty label and accepts a nonempty one', () => {
   );
 });
 test('rejects invalid XML', () => assert.throws(() => proofread('<svg>')));
+
+test('reports each overlapping pair once; touching borders do not overlap', () => {
+  const report = proofread(svg(node('a') + node('b', 10) + node('c', 30)));
+  assert.deepEqual(
+    report.findings.map((f) => [f.rule, ...f.ids]),
+    [['overlap', 'a', 'b']],
+  );
+});
