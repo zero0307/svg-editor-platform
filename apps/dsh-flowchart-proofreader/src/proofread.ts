@@ -42,5 +42,18 @@ export function proofread(source: string) {
         findings.push({ rule: 'overlap', ids: [a.id, b.id], message: '两个节点的内部区域重叠。' });
     }
   }
+  for (const line of elements.filter((shape) => shape.tag === 'line')) {
+    const coordinates = line.geometry();
+    for (const end of ['1', '2']) {
+      const x = Number(coordinates['x' + end]),
+        y = Number(coordinates['y' + end]);
+      if (!boxes.some((b) => b.left <= x && x <= b.right && b.top <= y && y <= b.bottom))
+        findings.push({
+          rule: 'detached-endpoint',
+          ids: [line.id],
+          message: '连线端点 ' + end + ' (' + x + ', ' + y + ') 未落在任何节点内或边界上。',
+        });
+    }
+  }
   return { nodeCount: nodes.length, findings, warnings };
 }

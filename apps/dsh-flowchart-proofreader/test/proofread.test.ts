@@ -35,3 +35,12 @@ test('reports each overlapping pair once; touching borders do not overlap', () =
     [['overlap', 'a', 'b']],
   );
 });
+
+test('accepts an endpoint on the border and identifies the detached end', () => {
+  const line = '<line id="edge" x1="20" y1="10" x2="99" y2="10"/>';
+  const findings = proofread(svg(node('a') + line)).findings;
+  assert.equal(findings.length, 1);
+  assert.equal(findings[0]?.rule, 'detached-endpoint');
+  assert.deepEqual(findings[0]?.ids, ['edge']);
+  assert.match(findings[0]!.message, /2 .*99, 10/);
+});
