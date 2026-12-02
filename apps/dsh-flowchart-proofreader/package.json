@@ -1,0 +1,15 @@
+{
+  "name": "@svgframe/dsh-flowchart-proofreader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsc -p tsconfig.json && node --test \"dist/test/*.test.js\""
+  },
+  "devDependencies": {
+    "@svgframe/builtins": "*",
+    "@svgframe/core": "*",
+    "@svgframe/svg-xml": "*",
+    "esbuild": "0.28.2"
+  }
+}

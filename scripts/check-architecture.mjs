@@ -126,6 +126,8 @@ const dependencyMatrix = (workspace) => {
       ...pluginNames,
     ];
   if (relative === 'apps/vscode-svg') return ['@svgframe/svg-xml'];
+  if (relative === 'apps/dsh-flowchart-proofreader')
+    return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/builtins'];
   if (relative === 'apps/dsh-plugin')
     return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/host', '@svgframe/builtins'];
   return undefined;
