@@ -60,7 +60,7 @@
 
 ## 7. 需求状态
 
-35 个需求 ID 的逐条状态、证据与真实命令见 [acceptance.md](acceptance.md) §8：**31 通过、4 部分通过、0 未执行**。部分通过的四项是：`MET-01`（p2 尚未创建，final→p2 指标需发布后重跑）、`PKG-02`/`DSH-01`（DSH 干净安装与加载已验证，模型侧真实工具调用缺凭据未执行）、`REL-01`（候选就绪，`p2` 与远程发布待用户确认）。
+35 个需求 ID 当前为 **33 通过、2 部分通过**。2026-12-02 的[真实会话记录](evidence/dsh/live-course/verification.json)补齐了 `PKG-02` 和 `DSH-01`；`MET-01` 与 `REL-01` 仍待最终发布。见[验收矩阵](acceptance.md)。
 
 ## 8. 架构决策（ADR）
 
@@ -86,14 +86,13 @@ npm run cli -- --script doc/transcript/baseline-flowchart.txt
 npm run cli -- --script doc/transcript/box.txt --config plugins.config.json
 ```
 
-VSCode：在 `apps/vscode-svg` 下构建并打包 VSIX（见 [vscode.md](vscode.md) 与 [evidence/vscode/install](evidence/vscode/install/clean-env.md)）。DSH：见 [dsh.md](dsh.md) 与 [evidence/dsh/install](evidence/dsh/install/README.md)；模型侧真实调用需 `DEEPSEEK_API_KEY`，**未执行**。
+VSCode：在 `apps/vscode-svg` 下构建并打包 VSIX（见 [vscode.md](vscode.md) 与 [evidence/vscode/install](evidence/vscode/install/clean-env.md)）。DSH：见 [dsh.md](dsh.md) 与 [evidence/dsh/install](evidence/dsh/install/README.md)；两个工具的模型调用已通过[真实会话记录](evidence/dsh/live-course/verification.json)验证。
 
 ## 11. 未完成项
 
 1. `p2` 标签、`main` 合并与远程推送未执行（用户要求，由主线在确认后按 [release-checklist.md](release-checklist.md) 完成）。
 2. 跨平台（Linux/macOS）与 Node 22/24 的全套发布检查未验证；`.nvmrc` 为 24.22.1，全套发布检查实跑为 Node 26.13.0。
-3. DSH 模型侧真实工具调用未执行（无凭据）。
-4. 真实 VSCode 宿主演示仅在 Windows/本机 VSCode 版本完成，未做跨平台截图。
+3. 真实 VSCode 宿主演示仅在 Windows/本机 VSCode 版本完成，未做跨平台截图。
 
 ## 12. Phase 1 归档
 
