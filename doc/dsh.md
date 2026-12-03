@@ -103,11 +103,12 @@ author-facing 参数 DSL（属性上 `required: true`）。两者形状不同，
 - `plugin add` 需要 `pnpm`；没有 pnpm 时只能在临时 profile 里手工装配。
 - 工具不是 CLI `PluginModule`/`contributes`/`activate` 形状，禁止套用。
 
+## 课程版真实模型验收
+
+2026-12-02 在隔离 profile 中使用 DSH 0.2.2-rc.5 和课程提交 `0847088`。模型先调用 `svg_create_flowchart` 保存两个节点和一条连线，再调用 `svg_inspect` 读回同一文件。独立解析磁盘 XML 后，画布尺寸（800 × 600）、五个元素的类型和顺序、节点文字及连线端点均符合预期。见[真实会话记录](evidence/dsh/live-course/verification.json)和[本次生成的 SVG](evidence/dsh/live-course/course-flow.svg)。
+
 ## 未验证
 
-- 模型侧真实调用两个工具：本机无 `DEEPSEEK_API_KEY`，`headless` 在模型调用前
-  以 `MISSING_CREDENTIAL` 退出（退出码 1）。插件注册/卸载已在真实宿主验证，
-  工具业务逻辑由 fake gateway + 真实 codec/builtins 的单元测试覆盖。
 - `ctx.fs` 的沙箱拒绝路径（`FS_PERMISSION_DENIED`）与审批升级未在本任务触发。
 - HMR 热替换、`plugin add/remove` 的 pnpm 流程未执行。
 
