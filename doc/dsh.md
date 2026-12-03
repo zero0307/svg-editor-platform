@@ -3,6 +3,8 @@
 本页记录 `apps/dsh-plugin` 依赖的 DSH 事实、两个工具的契约、运行时装配与恢复方法。
 版本或宿主 API 变化时重新执行本页验证。
 
+校对课程生成的流程图时，可配合使用独立的 [SVG 流程图校对插件开发指南](../apps/dsh-flowchart-proofreader/README.md)，其中列出了三项校对规则、打包步骤和真实会话样例。
+
 ## 固定版本
 
 - 发行版：DeepSeek Harness（DSH）**0.2.2-rc.5**。
