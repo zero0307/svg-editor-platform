@@ -1,0 +1,26 @@
+{
+  "name": "@svgframe/dsh-flowchart-proofreader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsc -p tsconfig.json && node --test \"dist/test/*.test.js\"",
+    "build": "tsc -p tsconfig.json && esbuild dist/src/index.js --bundle --platform=node --format=esm --outfile=dist/plugin.js"
+  },
+  "devDependencies": {
+    "@svgframe/builtins": "*",
+    "@svgframe/core": "*",
+    "@svgframe/svg-xml": "*",
+    "esbuild": "0.28.2"
+  },
+  "main": "./dist/plugin.js",
+  "files": [
+    "dist/plugin.js",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

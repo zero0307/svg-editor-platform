@@ -1,0 +1,8 @@
+# Bundle patch: insert the DSH SVG tools into a profile.
+# Install with `dsh plugin --profile <name> add <this-directory>`; the plugin
+# requires the host `ctx.fs` service and stays inactive without it.
+- insert:
+    - id: svgframe-dsh-plugin
+      name: '@svgframe/dsh-plugin'
+      config:
+        log: true

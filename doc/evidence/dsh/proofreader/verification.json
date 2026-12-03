@@ -1,0 +1,33 @@
+{
+  "mode": "offline npm installation, simulated host with real files",
+  "results": [
+    {
+      "path": "clean.svg",
+      "nodeCount": 2,
+      "findings": [],
+      "warnings": []
+    },
+    {
+      "path": "review.svg",
+      "nodeCount": 2,
+      "findings": [
+        {
+          "rule": "missing-label",
+          "ids": ["end"],
+          "message": "节点缺少非空的配套文字。"
+        },
+        {
+          "rule": "overlap",
+          "ids": ["start", "end"],
+          "message": "两个节点的内部区域重叠。"
+        },
+        {
+          "rule": "detached-endpoint",
+          "ids": ["connector-1"],
+          "message": "连线端点 2 (700, 74) 未落在任何节点内或边界上。"
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}
