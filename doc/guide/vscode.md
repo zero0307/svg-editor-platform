@@ -30,11 +30,14 @@
 
 ## 2. 安装与启动
 
-前置：Node 24+（本机 v26.13.0）、`npm ci`、VSCode 1.143.1 或更新版本。
+前置：Node 24+（本机 v26.13.0）、`npm ci`、`npm run build:packages`、VSCode 1.143.1 或更新版本。
 
 ```powershell
 # 依赖与工作区（根目录）
 npm ci
+
+# 先构建内部包（vscode-svg 的 tsc 依赖 @svgframe/svg-xml 的 dist）
+npm run build:packages
 
 # 编译 + 打包成单文件入口 dist/extension.js（tsc 后 esbuild）
 npm run build -w vscode-svg
@@ -42,6 +45,8 @@ npm run build -w vscode-svg
 # 单测（纯判定/模型/映射/读取 + 已有的装饰器测试）
 npm test -w vscode-svg
 ```
+
+> `npm run package:vscode` 已封装“构建内部包 + 打包扩展”，可直接使用；只执行 `npm run package -w vscode-svg` 的前提是内部包已经构建。
 
 方式 A（F5 调试）：把 `apps/vscode-svg` 作为文件夹打开，运行 `.vscode/launch.json` 的 `Run SVG extension (Extension Development Host)`；它把 `examples` 作为开发宿主工作区。
 

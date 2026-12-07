@@ -20,6 +20,7 @@
     "build:packages": "tsc -b tsconfig.build.json",
     "test:packages": "npm run build:packages && npm test --workspaces --if-present",
     "verify:visual": "npm run build --silent && node scripts/verify-visual.mjs",
+    "package:vscode": "npm run build:packages && npm run package -w vscode-svg",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run check:docs && npm test && npm run build:packages && npm run test:packages && node scripts/check-architecture.mjs",

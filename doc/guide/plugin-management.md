@@ -22,9 +22,11 @@
 
 ### 1.1 安装（三种方式）
 
+前置（新克隆必须）：在仓库根执行 `npm ci` 和 `npm run build:packages`。`vscode-svg` 的 `tsc` 依赖 `@svgframe/svg-xml` 已构建的 `dist`，只装依赖不构建会报 `'tsc'` 或找不到包。
+
 ```powershell
 # ① VSIX（推荐，持久）
-npm run package -w vscode-svg
+npm run package:vscode          # = build:packages + 打包扩展
 code --install-extension apps/vscode-svg/dist/svgframe.vscode-svg.vsix
 # 若当前已在 apps/vscode-svg 目录，用 dist/svgframe.vscode-svg.vsix
 

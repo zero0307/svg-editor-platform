@@ -79,11 +79,22 @@ code --install-extension svgframe.vscode-svg.vsix
 
 ## 构建、测试与打包（仓库内开发）
 
+在仓库根目录先安装依赖并构建内部包（`vscode-svg` 的 `tsc` 依赖 `@svgframe/svg-xml` 的 `dist`）：
+
+```powershell
+npm ci
+npm run build:packages
+```
+
+然后：
+
 ```powershell
 npm run build -w vscode-svg       # TypeScript 编译 + esbuild 打成单文件 dist/extension.js
 npm test -w vscode-svg            # node:test：判定层、Outline 模型、映射与读取
 npm run package -w vscode-svg     # 使用 vsce 生成 dist/svgframe.vscode-svg.vsix
 ```
+
+> 也可以直接执行 `npm run package:vscode`（仓库根），它会先 `build:packages` 再打包扩展。
 
 `build` 会把 `@svgframe/svg-xml` 及运行依赖内联进 `dist/extension.js`，`vscode` 保持 external；因此安装 VSIX 的目标机不需要 `npm install`。
 

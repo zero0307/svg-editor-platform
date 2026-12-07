@@ -179,6 +179,8 @@ npm run verify:visual # 渲染对比（differingChannels: 0）
 
 ## 7. VSCode 扩展
 
+前置（新克隆必须）：在仓库根执行 `npm ci` 和 `npm run build:packages`。`vscode-svg` 的 `tsc` 依赖 `@svgframe/svg-xml` 已构建的 `dist`，只装依赖不构建会报 `'tsc' 不是内部或外部命令` 或找不到包。
+
 ```powershell
 cd apps\vscode-svg
 npm run build        # tsc + esbuild，产出 dist/extension.js

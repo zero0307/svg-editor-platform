@@ -34,9 +34,16 @@ npm run build
 安装：
 
 ```powershell
-npm run package -w vscode-svg
+# 首次使用（新克隆）：安装依赖并构建内部包
+npm ci
+npm run build:packages
+
+# 打包并安装扩展
+npm run package:vscode
 code --install-extension apps/vscode-svg/dist/svgframe.vscode-svg.vsix
 ```
+
+> 如果已经执行过根目录的 `npm ci && npm run build`，可跳过前两步；只装了根依赖但没构建内部包时，`tsc` 会因找不到 `@svgframe/svg-xml` 的 `dist` 而失败。
 
 安装后执行 `Developer: Reload Window`。需要 VSCode ≥ 1.143。
 
