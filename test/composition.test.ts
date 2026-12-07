@@ -40,7 +40,7 @@ test('composition roots A and B produce byte-identical output without plugins', 
 test('the built-in capability set is installed through the plugin installer', async () => {
   const application = await createApplication({ files: new FakeFileStore() });
   assert.equal(application.results[0]?.ok, true);
-  assert.equal(application.commands.names().length, 19);
+  assert.equal(application.commands.names().length, 20);
   assert.equal(application.session.hasDocument(), false);
   const canvas = application.commands.require('canvas');
   assert.equal(canvas.prepare([]).effect, 'query');

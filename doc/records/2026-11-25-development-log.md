@@ -185,4 +185,4 @@
   - 备选（更小）：`Repl` 在分发前拦截 `exit` 关键字，并单独把 `exit` 加入 help；需在 ADR/记录说明这是 REPL 控制关键字，不违反“router 不得按命令名判断文档前置条件”的规则。
 - 验收测试：交互模拟（`Readable.from(['init','exit'])`）立即结束且不处理后续行；`help` 含 `exit`；脚本模式 `exit` 后命令不执行；无文档可用；现有根 128 + 工作区 310 项测试保持全绿。
 - 影响面：`apps/cli`、`packages/builtins`（或 core）、`test/`、`doc/`；不改插件契约与既有输出（除 help 新增一行 `exit`，需在兼容性说明中记录）。
-- 完成状态：**未实现**（截至 2026-11-26 记录）。
+- 完成状态：**已实现**（2026-12-07）：`ExitCommand` + `Command.terminatesSession` 元数据 + `CommandDispatcher.isTerminationCommand` + `Repl` 终止；新增 `test/exit-command.test.ts`（交互/脚本/带参报错/help 列出/无文档可用）；根测试与工作区测试全绿。见分支 `feat/exit-command`。
