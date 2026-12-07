@@ -1,10 +1,10 @@
 # 开发与协作规范
 
-本文是团队已采用的 Phase 2 开发规范。仓库已继承 Phase 1 历史并开始维护；CI、分支保护与合并策略按 [GitHub协作配置](doc/github-operations.md) 维护；人员映射由成员认领后补充。架构以 [架构方案](doc/architecture.md) 为准，验证方式以 [验收计划](doc/acceptance.md) 为准；接口或行为变化先更新对应设计，再与代码一并提交。
+本文是团队已采用的 Phase 2 开发规范。仓库已继承 Phase 1 历史并开始维护；CI、分支保护与合并策略按 [GitHub协作配置](doc/process/github-operations.md) 维护；人员映射由成员认领后补充。架构以 [架构方案](doc/architecture.md) 为准，验证方式以 [验收计划](doc/quality/acceptance.md) 为准；接口或行为变化先更新对应设计，再与代码一并提交。
 
 ## 仓库与历史
 
-团队已创建新开发仓库 [`zero0307/svg-editor-platform`](https://github.com/zero0307/svg-editor-platform)。已从 `zero0307/svg-editor-cli` 的完整 Git 历史和全部标签继续开发，保留原作者与提交记录，不改写 `final` 及其祖先。初始化过程见 [记录](doc/initialization.md)。
+团队已创建新开发仓库 [`zero0307/svg-editor-platform`](https://github.com/zero0307/svg-editor-platform)。已从 `zero0307/svg-editor-cli` 的完整 Git 历史和全部标签继续开发，保留原作者与提交记录，不改写 `final` 及其祖先。初始化过程见 [记录](doc/archive/phase1/initialization.md)。
 
 Phase 2 明确要求“远程仓库（同一个）”。默认路径是：新仓库用于团队日常协作，最终把同一组提交和 `p2` 同步到原仓库提交课程。若教师明确接受新仓库作为正式提交仓库，再调整交付地址；仅新建仓库不能自动满足这项要求。
 
@@ -55,7 +55,7 @@ PR 默认采用 **Create a merge commit** 合并，保留分步提交；不使�
 
 团队共六人，以项目板块拆分工作，不按人绑定永久角色。一个板块可以由多人协作，一人也可以在不同时段认领多个板块。每个 Issue 指定一位当前负责人和一位评审人；板块负责人负责交付与接口协调，并不限制其他成员修改代码。
 
-板块和目录的唯一清单见 [板块与开发顺序](doc/roadmap.md#板块边界)：F 框架、C 命令、B box属性、T 修改标签、V VSCode、D DSH、Q 集成质量。core/host/XML 可以作为 F 内部的任务线，不另设一套板块划分。公共接口由框架板块与实际调用方共同评审；事务、loader和历史行为由集成质量复核。
+板块和目录的唯一清单见 [板块与开发顺序](doc/process/roadmap.md#板块边界)：F 框架、C 命令、B box属性、T 修改标签、V VSCode、D DSH、Q 集成质量。core/host/XML 可以作为 F 内部的任务线，不另设一套板块划分。公共接口由框架板块与实际调用方共同评审；事务、loader和历史行为由集成质量复核。
 
 VSCode 和 dsh 可在 CLI 接口设计阶段独立推进。dsh 的实现深度与教师要求确认后排入里程碑，不把第三部分默认当作可选项。工程与验收属于横向工作，不能让其他板块把测试和文档全部转交给某一位成员。
 
@@ -84,7 +84,7 @@ PR 用 [PR 模板](.github/pull_request_template.md)。至少一位非作者评�
 
 先保留现有 npm、TypeScript、Prettier、`node:test` 和 XML 依赖，以锁文件为准；迁移工作区时单独提交构建变化，不同时更换测试框架。新增依赖说明它解决的问题、使用范围及是否进入运行时。安装变更同时提交 `package.json` 与锁文件，不提交 `node_modules`、构建产物、访问令牌或本地凭据。
 
-原仓库已有的 `npm run check`、`npm test`、`npm run verify:visual` 保留原名与语义。工程任务已建立工作区入口：`npm run build:packages`（按 TypeScript 项目引用构建库包与 CLI）、`npm run test:packages`（构建后运行全部 workspace 测试）、单包 `npm test -w <包名>`；根 `npm run check` 已包含格式、文档、根测试（92 项，含 6 项基线）、包构建/测试和包边界检查。`npm run cli` 现在运行 `apps/cli/dist/main.js`，组合根 A/B 与 `--config` 约定见 [ADR-0006](doc/adr/0006-cli-pluginization-and-composition-roots.md)；命令与包布局见 [ADR-0007](doc/adr/0007-workspaces-and-package-boundaries.md) 与 [文件组织规范](doc/repository-layout.md#工作区phase-2)。每次改动先跑相关测试，再执行合并要求的全量检查；不为低影响文案变更重复生成无关视觉证据。
+原仓库已有的 `npm run check`、`npm test`、`npm run verify:visual` 保留原名与语义。工程任务已建立工作区入口：`npm run build:packages`（按 TypeScript 项目引用构建库包与 CLI）、`npm run test:packages`（构建后运行全部 workspace 测试）、单包 `npm test -w <包名>`；根 `npm run check` 已包含格式、文档、根测试（92 项，含 6 项基线）、包构建/测试和包边界检查。`npm run cli` 现在运行 `apps/cli/dist/main.js`，组合根 A/B 与 `--config` 约定见 [ADR-0006](doc/adr/0006-cli-pluginization-and-composition-roots.md)；命令与包布局见 [ADR-0007](doc/adr/0007-workspaces-and-package-boundaries.md) 与 [文件组织规范](doc/process/repository-layout.md#工作区phase-2)。每次改动先跑相关测试，再执行合并要求的全量检查；不为低影响文案变更重复生成无关视觉证据。
 
 ## 文档和 AI 协作记录
 
@@ -98,6 +98,6 @@ PR 用 [PR 模板](.github/pull_request_template.md)。至少一位非作者评�
 
 任务已按板块建立，入口为 [任务索引](doc/tasks/index.md)。认领、依赖与验收状态以实际Issues为准；仓库中的定义与索引用于复核任务范围，不手抄一份成员状态。
 
-主分支保护、CI、合并策略的来源及维护方法见 [GitHub协作配置](doc/github-operations.md)。`CI required`成功、分支更新、讨论解决和非作者批准共同构成合并门槛。只允许merge commit，禁止squash/rebase；不全局自动删除evidence分支。
+主分支保护、CI、合并策略的来源及维护方法见 [GitHub协作配置](doc/process/github-operations.md)。`CI required`成功、分支更新、讨论解决和非作者批准共同构成合并门槛。只允许merge commit，禁止squash/rebase；不全局自动删除evidence分支。
 
-实际成员GitHub账号和板块认领确定后再填写CODEOWNERS，不把角色名称当作有效账号。现有目录与目标目录见 [文件组织规范](doc/repository-layout.md)，功能任务不要顺带移动无关材料。
+实际成员GitHub账号和板块认领确定后再填写CODEOWNERS，不把角色名称当作有效账号。现有目录与目标目录见 [文件组织规范](doc/process/repository-layout.md)，功能任务不要顺带移动无关材料。

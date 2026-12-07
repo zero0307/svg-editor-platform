@@ -149,7 +149,7 @@ M2 框架冻结（F = `a21f758`）时的**实际**文件/函数、每个实现�
 
 #17 已接入 `stats`（`plugins/command-stats`）：命令以 `requiresDocument:true` + `effect:'query'` 声明前置条件与只读效果，DFS 用 `kind` 计叶子、用公开 `ContainerShape` 计容器，A 在 `apps/cli/src/main.ts` 显式装入、B 在 `plugins.config.json` 声明，两条路径都经同一 `PluginInstaller`；`core`/`host`/`builtins`/`svg-xml` 零差异。逐条验收与实测输出见 [017-cmd-01](evidence/acceptance/017-cmd-01.md)。
 
-#18 已接入 `dir`（`plugins/command-dir`）：`requiresDocument:false` + `effect:'query'`，只通过 `QueryContext.directories()` 读取 `cwd()` 与直接子项，排序、`[DIR]/[FILE]/[LINK]/[OTHER]` 标记、空目录与失败文案全在插件内，适配器角色与策略见 [dir.md](dir.md)；Phase 1 兼容性回放通过空配置禁用可选插件（`test/fixtures/plugins/no-optional-plugins.json`），golden 未改。逐条验收见 [018-cmd-02](evidence/acceptance/018-cmd-02.md)。
+#18 已接入 `dir`（`plugins/command-dir`）：`requiresDocument:false` + `effect:'query'`，只通过 `QueryContext.directories()` 读取 `cwd()` 与直接子项，排序、`[DIR]/[FILE]/[LINK]/[OTHER]` 标记、空目录与失败文案全在插件内，适配器角色与策略见 [dir.md](guide/dir.md)；Phase 1 兼容性回放通过空配置禁用可选插件（`test/fixtures/plugins/no-optional-plugins.json`），golden 未改。逐条验收见 [018-cmd-02](evidence/acceptance/018-cmd-02.md)。
 
 #19 已接入 `box`（`plugins/shape-box`）：一个包原子注册 `box` provider、`box-attributes` 处理器与 `box-type-label` 装饰器；`BoxShape extends Group` 并用派生 ID `<id>-rect`/`<id>-label`、`data-kind="box"`、`canRemoveChild`/`canUngroup` 与 `validateInvariant` 保护结构；`restore` 只按显式标记匹配、拒绝坏结构，未装插件时自动降级为普通 `g` 并保留 `data-kind`。#19 后续框架补丁（[ADR-0017](adr/0017-polymorphic-command-feedback.md)）已补上多态命令反馈，box 输出 `box#n1 created (g#n1 + rect#n1-rect + text#n1-label)`、`cannot ungroup composite shape: <id>`；undo 仍为统一的 `undone: <message>`。逐条验收见 [019-box-01](evidence/acceptance/019-box-01.md)。
 
@@ -302,7 +302,7 @@ VSCode 端的 DecorationProvider、DocumentSymbolProvider 和 VSCode `Range` 转
 
 查询命令的目录端口（#18 前置补丁）：`QueryContext` 构造为 `(document: ReadonlyDocument | null, directories?: DirectoryReader)`，`directories()` 返回注入端口，缺失时报 `directory access is not available`；`CommandDispatcher` 构造参数包含同一 `DirectoryReader` 并在构造 context 时注入，A/B 组合根都使用 host 的 `LocalDirectoryReader`。查询上下文仍只有只读文档与目录端口，不暴露 session、编辑或历史；dir 插件不 import Node fs/process.cwd，也不依赖已初始化文档。
 
-#18 已按上述端口接入 `dir`（`plugins/command-dir`）：适配器模式角色、排序/标记/特殊项策略、空目录与失败文案、真实临时目录与固定夹具测试见 [dir.md](dir.md)；A 在 `apps/cli/src/main.ts` 显式装入、B 在 `plugins.config.json` 声明，同一固定目录下 A/B 输出逐字节一致，逐条验收见 [018-cmd-02](evidence/acceptance/018-cmd-02.md)。
+#18 已按上述端口接入 `dir`（`plugins/command-dir`）：适配器模式角色、排序/标记/特殊项策略、空目录与失败文案、真实临时目录与固定夹具测试见 [dir.md](guide/dir.md)；A 在 `apps/cli/src/main.ts` 显式装入、B 在 `plugins.config.json` 声明，同一固定目录下 A/B 输出逐字节一致，逐条验收见 [018-cmd-02](evidence/acceptance/018-cmd-02.md)。
 
 dsh 板块单独做“SVG 结构检查/流程图生成”工具插件，初期对 `EditorSessionPort` 使用替身独立开发。接口采用结构化请求/结果，引用公开编辑会话和 codec，不启动 CLI 子进程后解析终端文字。dsh 注册工具与生命周期跟随其官方 API；它不是 CLI PluginModule，不能套用本项目的 contributes 或 activate 形状。外部 API 未验证前不把集成完成写入报告。
 

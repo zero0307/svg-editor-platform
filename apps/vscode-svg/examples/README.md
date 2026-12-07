@@ -1,6 +1,6 @@
 # VSCode 示例工作区
 
-这个目录是 Extension Development Host 的示例工作区，用于观察 #3 的 Explorer 标记。启动与验证步骤见 [VSCode 扩展文档](../../../doc/vscode.md)。
+这个目录是 Extension Development Host 的示例工作区，用于观察 #3 的 Explorer 标记。启动与验证步骤见 [VSCode 扩展文档](../../../doc/guide/vscode.md)。
 
 - `plain.svg`、`nested/groups.svg`：普通 SVG 文件，应显示 `[]` 标记（后者含嵌套分组、无 `id` 元素、中文与 emoji，供 #11 的 Outline 使用）。
 - `broken.svg`：不完整 XML，用于确认标记不因内容错误抛异常（Outline 属 #11）。

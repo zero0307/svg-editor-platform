@@ -203,7 +203,7 @@ npm run cli -- --script examples/transforms.commands
 npm run verify:visual
 ```
 
-check 依次执行格式检查、严格编译、自动测试和架构检查。CI 模板计划在 Ubuntu/Windows、Node 22/24 上运行检查，但当前未启用，因此还没有远程跨平台结果。启用方法见 [CI 说明](../ci/README.md)。
+check 依次执行格式检查、严格编译、自动测试和架构检查。CI 模板计划在 Ubuntu/Windows、Node 22/24 上运行检查，但当前未启用，因此还没有远程跨平台结果。启用方法见 [CI 说明](../../../ci/README.md)。
 
 ### 5.2 测试覆盖了什么
 
@@ -221,7 +221,7 @@ check 依次执行格式检查、严格编译、自动测试和架构检查。CI
 
 本地验收的 83 项测试全部通过。覆盖率测量约为运行时行覆盖率 99.7%、分支覆盖率 97%，运行时依赖审计未发现已知漏洞。覆盖率只能说明测试执行到了哪些代码，因此这里也保留完整会话、连续编辑和图像比较的结果，作为行为层面的检查依据。
 
-`npm run verify:visual` 使用本地 resvg-js 渲染，不启动浏览器或服务器。结果写入 `artifacts/visual/`，包括三组预览和带源文件 SHA-256 的报告；仓库中保留的验收快照见 [visual-verification](visual-verification/)。课程变换示例的两张 400×200 图像比较结果为 `differingChannels=0`、`meanAbsoluteChannelDifference=0`。比较在同一环境和字体下进行，该结果只针对这个样本；不同字体可能影响跨平台显示。
+`npm run verify:visual` 使用本地 resvg-js 渲染，不启动浏览器或服务器。结果写入 `artifacts/visual/`，包括三组预览和带源文件 SHA-256 的报告；仓库中保留的验收快照见 [visual-verification](visual-verification)。课程变换示例的两张 400×200 图像比较结果为 `differingChannels=0`、`meanAbsoluteChannelDifference=0`。比较在同一环境和字体下进行，该结果只针对这个样本；不同字体可能影响跨平台显示。
 
 对照命令表，文档操作由 IO 和屏障测试检查，六类 create/in 由模型测试和流程图检查，move/scale/set 覆盖多态行为及非法数值，结构编辑覆盖树顺序和快照恢复，tree/show/help 检查输出与完整会话，undo/redo 则同时检查单命令、长序列和分支历史。
 

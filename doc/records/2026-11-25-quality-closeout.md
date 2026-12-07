@@ -18,7 +18,7 @@
 | 指标         | 候选 → 最终 → 报告提交复核                                                                | `final → fb0427a` 由脚本生成；`412727f` 上重跑与报告逐项一致（[recheck](../evidence/release/metrics-recheck.log)） |
 | 节点验收     | `doc/evidence/acceptance/` 001–021                                                        | 逐条对照 Issue 的结论已落盘；独立复核人记录仍缺（除本人外）                                                        |
 
-验收矩阵实际状态：**35 个需求 ID，31 通过、4 部分通过、0 未执行**（见 [acceptance.md §8](../acceptance.md#8-收口状态2026-11-25)）。4 项部分通过的共同原因是发布/凭据/平台，而不是实现缺失：`MET-01`（p2 未创建）、`PKG-02` 与 `DSH-01`（DSH 模型侧调用缺 `DEEPSEEK_API_KEY`）、`REL-01`（p2/推送待确认）。
+验收矩阵实际状态：**35 个需求 ID，31 通过、4 部分通过、0 未执行**（见 [acceptance.md §8](../quality/acceptance.md#8-收口状态2026-11-25)）。4 项部分通过的共同原因是发布/凭据/平台，而不是实现缺失：`MET-01`（p2 未创建）、`PKG-02` 与 `DSH-01`（DSH 模型侧调用缺 `DEEPSEEK_API_KEY`）、`REL-01`（p2/推送待确认）。
 
 ## 2. AI 建议被纠正或降级的记录
 
@@ -31,7 +31,7 @@
 
 ## 3. 未完成与风险
 
-- `p2`、`main` 合并、远程推送未执行；发布步骤在 [release-checklist](../release-checklist.md)。
+- `p2`、`main` 合并、远程推送未执行；发布步骤在 [release-checklist](../quality/release-checklist.md)。
 - 跨平台与 Node 22/24 未验证；`.nvmrc` 24.22.1 与本机 Node 26.13.0 不同。
 - DSH 模型侧调用未执行；VSCode 只在 Windows/本机版本验证。
 - 实际依赖图未渲染 SVG：本机无 PlantUML jar（Java 17 可用），源文件已提交。

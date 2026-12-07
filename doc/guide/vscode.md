@@ -4,7 +4,7 @@
 
 ## 1. 范围与目录
 
-`apps/vscode-svg` 是独立构建的 VSCode 扩展包（`vscode-svg`，publisher `svgframe`，扩展 id `svgframe.vscode-svg`，版本 0.2.0），按 [ADR-0009](adr/0009-vscode-adapter-boundary.md) 拆成判定/模型层与宿主适配层：
+`apps/vscode-svg` 是独立构建的 VSCode 扩展包（`vscode-svg`，publisher `svgframe`，扩展 id `svgframe.vscode-svg`，版本 0.2.0），按 [ADR-0009](../adr/0009-vscode-adapter-boundary.md) 拆成判定/模型层与宿主适配层：
 
 | 文件                                                             | 角色       | 是否 import `vscode`    | 说明                                                               |
 | ---------------------------------------------------------------- | ---------- | ----------------------- | ------------------------------------------------------------------ |
@@ -103,7 +103,7 @@ Provider 内不写 `if (tag === …)` 之类的业务规则；#11 的 Outline �
 
 ## 6. Outline 模型、Range 与编辑刷新
 
-- **输入**：`@svgframe/svg-xml` 的 `parseSvgSyntax(source)` 返回 `{ ok: true; root } | { ok: false; message }`；元素带 `tag`、可选原始 `id`、子元素，以及 `outerSpan`/`startTagSpan`/`nameSpan`。偏移是 0-based UTF-16 code unit、end 独占（见 [ADR-0008](adr/0008-neutral-xml-syntax.md)）。
+- **输入**：`@svgframe/svg-xml` 的 `parseSvgSyntax(source)` 返回 `{ ok: true; root } | { ok: false; message }`；元素带 `tag`、可选原始 `id`、子元素，以及 `outerSpan`/`startTagSpan`/`nameSpan`。偏移是 0-based UTF-16 code unit、end 独占（见 [ADR-0008](../adr/0008-neutral-xml-syntax.md)）。
 - **映射**：`SvgSyntaxOutlineMapper` 是唯一 import svg-xml 的文件，只逐字段搬运 span 与 tag/id/children，不搜索标签文本、不补 id、不套 CLI 白名单；未知标签与重复标签原样保留。
 - **模型**：`SvgOutlineModel` 输出单根符号树；有 id 为 `tag#id`，无 id 为 `tag`；有元素子节点为容器（`Object`），否则为叶子（`Field`）；根也显示。
 - **Range**：`range` = `outerSpan`（整个元素），`selectionRange` = `startTagSpan`（整个开始标签），并强制 `selectionRange ⊆ range`；非法 span 回退到 `range`。宿主 Provider 用 `document.positionAt(offset)` 一次转换，CRLF/中文/emoji/同行多元素都由 UTF-16 偏移自然覆盖，不重新搜索源码。
@@ -117,7 +117,7 @@ Provider 内不写 `if (tag === …)` 之类的业务规则；#11 的 Outline �
 - `build.mjs` 用 esbuild 把 `dist/src/extension.js` 与 `@svgframe/svg-xml`（含 `@xmldom/xmldom`）内联成单文件 `dist/extension.js`（约 234 KB），`vscode` 保持 external。
 - `.vscodeignore` 是白名单：`**` 排除其余文件，只放行 `package.json`、`README.md`、`dist/extension.js`；`vsce ls --no-dependencies` 已核对只有这三个内容文件。
 - `npm run package -w vscode-svg` → `dist/svgframe.vscode-svg.vsix`（54 381 字节，SHA256 `0E1B6CBD…C4CEB`，5 个 VSIX 条目）。VSIX **不入库**，可由锁文件版本重新生成。
-- 干净环境验证（无 `--extensionDevelopmentPath`、无 workspace 链接；扩展装进临时 `--extensions-dir`，工作区是 `examples` 的复制）：`--install-extension` → `--list-extensions` 显示 `svgframe.vscode-svg@0.2.0` → 启动后标记与 Outline 正常 → `--uninstall-extension` 后列表为空。完整命令、日志、哈希与卸载说明见 [安装证据](evidence/vscode/install/clean-env.md) 与 [VSIX 清单](evidence/vscode/install/vsix-files.txt)，运行截图为 [clean-env-run.png](evidence/vscode/install/clean-env-run.png)。
+- 干净环境验证（无 `--extensionDevelopmentPath`、无 workspace 链接；扩展装进临时 `--extensions-dir`，工作区是 `examples` 的复制）：`--install-extension` → `--list-extensions` 显示 `svgframe.vscode-svg@0.2.0` → 启动后标记与 Outline 正常 → `--uninstall-extension` 后列表为空。完整命令、日志、哈希与卸载说明见 [安装证据](../evidence/vscode/install/clean-env.md) 与 [VSIX 清单](../evidence/vscode/install/vsix-files.txt)，运行截图为 [clean-env-run.png](../evidence/vscode/install/clean-env-run.png)。
 - 依赖选择：`@types/vscode@1.140.0` 是 npm 上最近的**已发布旧版本**（1.141–1.143 未发布），保证用到的 API 在 1.143 宿主中存在；不是官方 1.143 类型，`engines.vscode` 仍为 `^1.143.0`。
 
 ## 8. Phase 1 复用评估（解析 / 模型 / 遍历）
@@ -132,8 +132,8 @@ Provider 内不写 `if (tag === …)` 之类的业务规则；#11 的 Outline �
 ## 9. 原生 Outline 观察（#3 观察 → #11 实测）
 
 - #3 只注册 `FileDecorationProvider`：观察到 `plain.svg` 以 Text Editor 打开（随后具备文本 Outline 的条件），但 Outline 视图内容未观察到，按“未执行”记录。
-- #11 注册 `DocumentSymbolProvider` 后实测：`nested/groups.svg` 的原生 Outline 显示 `svg`、`g#flow`、`g`、`circle#dot`、`rect`、`text`（DOM 读取为 `svg (object)` 等，见第 6 节与 [outline.png](evidence/vscode/outline.png)）。
-- 与 #6 的边界：语法层给偏移、VSCode 只做转换；`broken.svg` 的空大纲与警告见第 6 节与 [outline-broken.png](evidence/vscode/outline-broken.png)。
+- #11 注册 `DocumentSymbolProvider` 后实测：`nested/groups.svg` 的原生 Outline 显示 `svg`、`g#flow`、`g`、`circle#dot`、`rect`、`text`（DOM 读取为 `svg (object)` 等，见第 6 节与 [outline.png](../evidence/vscode/outline.png)）。
+- 与 #6 的边界：语法层给偏移、VSCode 只做转换；`broken.svg` 的空大纲与警告见第 6 节与 [outline-broken.png](../evidence/vscode/outline-broken.png)。
 
 ## 10. 验证结果与证据
 
@@ -154,11 +154,11 @@ Provider 内不写 `if (tag === …)` 之类的业务规则；#11 的 Outline �
 
 证据：
 
-- [badge.png](evidence/vscode/badge.png)：Explorer 的 `[]` 标记（#3）。
-- [outline.png](evidence/vscode/outline.png)：原生 Outline、`tag#id`、`circle#dot` 选中、开始标签定位与面包屑。
-- [outline-edit-refresh.png](evidence/vscode/outline-edit-refresh.png)：编辑后 Outline 新增 `rect#added`（未保存）。
-- [outline-broken.png](evidence/vscode/outline-broken.png)：不完整 XML 的空大纲提示。
-- [安装证据](evidence/vscode/install/clean-env.md)、[VSIX 清单](evidence/vscode/install/vsix-files.txt)、[干净运行截图](evidence/vscode/install/clean-env-run.png)。
+- [badge.png](../evidence/vscode/badge.png)：Explorer 的 `[]` 标记（#3）。
+- [outline.png](../evidence/vscode/outline.png)：原生 Outline、`tag#id`、`circle#dot` 选中、开始标签定位与面包屑。
+- [outline-edit-refresh.png](../evidence/vscode/outline-edit-refresh.png)：编辑后 Outline 新增 `rect#added`（未保存）。
+- [outline-broken.png](../evidence/vscode/outline-broken.png)：不完整 XML 的空大纲提示。
+- [安装证据](../evidence/vscode/install/clean-env.md)、[VSIX 清单](../evidence/vscode/install/vsix-files.txt)、[干净运行截图](../evidence/vscode/install/clean-env-run.png)。
 
 ## 11. 未执行与限制
 

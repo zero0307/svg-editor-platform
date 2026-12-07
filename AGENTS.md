@@ -1,10 +1,10 @@
 # SVG Editor Platform 开发约束
 
-先读根 README、CONTRIBUTING、doc/architecture.md、doc/acceptance.md 和当前 Issue。实验原文优先；规格有歧义时记录并确认，不擅自改变验收标准。
+先读根 README、CONTRIBUTING、doc/architecture.md、doc/quality/acceptance.md 和当前 Issue。实验原文优先；规格有歧义时记录并确认，不擅自改变验收标准。
 
 ## 状态
 
-本仓库已初始化并继承 Phase 1 历史。旧 `src/` 已在 #14 删除；当前运行布局为 `packages/*`（core/svg-xml/host/builtins）与 `apps/*`（cli/vscode-svg/dsh-plugin），根 `test/` 保留 89 项 Phase 1 回归、经公开包入口运行，新增 3 项组合根测试。根入口为 `npm run build`、`npm test`（92 项，含 6 项基线）、`npm run check`、`npm run build:packages`、`npm run test:packages`、`npm run cli`、`npm run verify:visual`（约定见 ADR-0006/ADR-0007）。`plugins/` 与正式业务插件按节点建立，不得把目标目录或计划命令当作现有能力。
+本仓库已初始化并继承 Phase 1 历史。旧 `src/` 已在 #14 删除；当前运行布局为 `packages/*`（core/svg-xml/host/builtins）与 `apps/*`（cli/vscode-svg/dsh-plugin/dsh-flowchart-proofreader），四个可选插件在 `plugins/*`。根 `test/` 经公开包入口运行 Phase 1 回归、基线与集成测试。根入口为 `npm run build`、`npm test`（137 项）、`npm run check`、`npm run build:packages`、`npm run test:packages`（315 项）、`npm run cli`、`npm run verify:visual`（约定见 ADR-0006/ADR-0007）。Phase 2 的 22 个节点已完成；`main` 合并与 `p2` 标签尚未执行，发布以 [发布清单](doc/quality/release-checklist.md) 为准。
 
 ## 修改范围
 

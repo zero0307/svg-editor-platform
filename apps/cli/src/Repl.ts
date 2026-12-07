@@ -10,7 +10,10 @@ export class Repl {
     let success = true;
     if (interactive) output.write("svg-editor 1.0 — type 'help' for commands\nsvg> ");
     for await (const line of lines) {
-      if (this.dispatcher.isTerminationCommand(line)) break;
+      if (this.dispatcher.isTerminationCommand(line)) {
+        lines.close();
+        break;
+      }
       const result = await this.dispatcher.execute(line);
       for (const message of result) output.write(`${message}\n`);
       if (result.some((message) => message.startsWith('error:'))) success = false;

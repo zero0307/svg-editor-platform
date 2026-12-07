@@ -3,7 +3,7 @@
 本页记录 `apps/dsh-plugin` 依赖的 DSH 事实、两个工具的契约、运行时装配与恢复方法。
 版本或宿主 API 变化时重新执行本页验证。
 
-校对课程生成的流程图时，可配合使用独立的 [SVG 流程图校对插件开发指南](../apps/dsh-flowchart-proofreader/README.md)，其中列出了三项校对规则、打包步骤和真实会话样例。
+校对课程生成的流程图时，可配合使用独立的 [SVG 流程图校对插件开发指南](../../apps/dsh-flowchart-proofreader/README.md)，其中列出了三项校对规则、打包步骤和真实会话样例。
 
 ## 固定版本
 
@@ -35,7 +35,7 @@ $bin = '...\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js'
 `DSH_NODE_EXECUTABLE` 是 GUI 子系统程序，PowerShell 需用
 `Start-Process -Wait -RedirectStandardOutput` 捕获输出，`&` 不可靠。
 干净目录安装的完整命令、退出码与产物哈希见
-[doc/evidence/dsh/install/README.md](evidence/dsh/install/README.md)。
+[doc/evidence/dsh/install/README.md](../evidence/dsh/install/README.md)。
 
 ## 插件产物
 

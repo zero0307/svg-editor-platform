@@ -1,6 +1,6 @@
 # Phase 1 交付清单与演示步骤
 
-课程平台要求上传一份包含 Git 仓库地址的 `README.md`。提交用文件为 [submission/README.md](submission/README.md)，完整架构、设计取舍和 AI 协作记录仍保存在本目录的 [README](README.md) 中。
+课程平台要求上传一份包含 Git 仓库地址的 `README.md`。提交用文件为 [submission/README.md](submission/README.md)，完整架构、设计取舍和 AI 协作记录仍保存在本目录的 [README](../../README.md) 中。
 
 ## 已完成的工程交付
 

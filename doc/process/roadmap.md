@@ -127,7 +127,7 @@ MVP 使用 rect/text/g/line 等默认图形能力，box 作为可选能力，DSH
 
 ## 已建立的开发任务
 
-22个开发Issue和一个总览Issue已按本路线创建，入口为 [任务索引](tasks/index.md) 和 [GitHub总览#23](https://github.com/zero0307/svg-editor-platform/issues/23)。开发范围、接口、验收和实际依赖都写在对应Issue中，认领与完成状态以GitHub为准。
+22个开发Issue和一个总览Issue已按本路线创建，入口为 [任务索引](../tasks/index.md) 和 [GitHub总览#23](https://github.com/zero0307/svg-editor-platform/issues/23)。开发范围、接口、验收和实际依赖都写在对应Issue中，认领与完成状态以GitHub为准。
 
 起步可并行认领：#1 基线回放、#2 公开契约、#3 VSCode文件标记、#4 DSH最小加载。原初始化任务已完成，不重复创建待认领Issue。
 

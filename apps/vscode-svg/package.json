@@ -5,6 +5,7 @@
   "publisher": "svgframe",
   "version": "0.2.0",
   "private": true,
+  "icon": "icon.png",
   "type": "module",
   "categories": [
     "Other"

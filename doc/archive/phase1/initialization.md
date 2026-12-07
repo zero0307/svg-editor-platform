@@ -18,7 +18,7 @@
 | Phase 1 报告     | 原样归档至 `doc/phase1-report.md`，相对资源链接保持                  |
 | Phase 2 规格     | 与提供的原文件逐字节一致                                             |
 
-可复核的提交列表、标签对象、保护路径与SHA-256见 [history.json](evidence/bootstrap/history.json)。没有重写原历史、移动 `final`、创建 `p2`，也没有向原仓库推送。
+可复核的提交列表、标签对象、保护路径与SHA-256见 [history.json](../../evidence/bootstrap/history.json)。没有重写原历史、移动 `final`、创建 `p2`，也没有向原仓库推送。
 
 ## 初始化内容
 
@@ -35,13 +35,13 @@
 
 本次使用 Node.js 24.22.1 和 npm 11.6.2。Node 来自桌面提供的运行时，npm 临时准备在仓库外，不修改系统安装；仓库沿用原 lockfile 执行 `npm ci`。
 
-| 检查                  | 本次结果                                                         | 证据                                                                                       |
-| --------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| npm ci                | 成功，沿用原锁文件；依赖元数据无变化                             | 原 package-lock.json、历史差异核对                                                         |
-| npm run check         | 通过：格式检查、严格编译、83项测试、架构检查38文件/115条内部导入 | [check.log](evidence/bootstrap/check.log)                                                  |
-| npm run verify:visual | 通过：400×200变换示例渲染前后像素差为0                           | [visual.log](evidence/bootstrap/visual.log)、[报告](evidence/bootstrap/visual-report.json) |
-| 文档链接与代码围栏    | 检查当前项目文档和模板，本地链接无缺失                           | [verification.json](evidence/bootstrap/verification.json)                                  |
-| 原始报告与规格        | 报告归档及Phase2原文逐字节保留                                   | [history.json](evidence/bootstrap/history.json)                                            |
+| 检查                  | 本次结果                                                         | 证据                                                                                                   |
+| --------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| npm ci                | 成功，沿用原锁文件；依赖元数据无变化                             | 原 package-lock.json、历史差异核对                                                                     |
+| npm run check         | 通过：格式检查、严格编译、83项测试、架构检查38文件/115条内部导入 | [check.log](../../evidence/bootstrap/check.log)                                                        |
+| npm run verify:visual | 通过：400×200变换示例渲染前后像素差为0                           | [visual.log](../../evidence/bootstrap/visual.log)、[报告](../../evidence/bootstrap/visual-report.json) |
+| 文档链接与代码围栏    | 检查当前项目文档和模板，本地链接无缺失                           | [verification.json](../../evidence/bootstrap/verification.json)                                        |
+| 原始报告与规格        | 报告归档及Phase2原文逐字节保留                                   | [history.json](../../evidence/bootstrap/history.json)                                                  |
 
 以上为本次本地复验，不代表远程CI或跨平台验证已完成。原规格中的两张示例图片未随材料提供，原文保留该引用；项目自身文档与模板的本地链接已检查。
 
@@ -49,10 +49,10 @@
 
 首次初始化提交为 `bf172cae06305a0a9ecb8166490dc49d9c247fe9`，已连同全部旧标签通过原子推送写入新仓库。随后从远程重新完整克隆到临时裸仓库，核对：原11个提交全部可达、5个标签对象逐项相同、final目标保持原值、运行代码差异为空、归档报告逐字节一致。原仓库远程main也仍为原基线。
 
-具体结果见 [remote-verification.json](evidence/bootstrap/remote-verification.json)。本文件的后续核验记录提交只追加文档与证据，不修改运行代码或标签。推送时Git未自动使用本机系统代理，显式沿用已有代理后成功；没有改动全局代理或凭据设置。
+具体结果见 [remote-verification.json](../../evidence/bootstrap/remote-verification.json)。本文件的后续核验记录提交只追加文档与证据，不修改运行代码或标签。推送时Git未自动使用本机系统代理，显式沿用已有代理后成功；没有改动全局代理或凭据设置。
 
 ## 后续开发与交付
 
-初始化是空仓引导，后续按 [贡献规范](../CONTRIBUTING.md) 通过任务分支和PR协作。先固定原行为回放和公共契约，再按 [板块路线](roadmap.md) 并行实现。
+初始化是空仓引导，后续按 [贡献规范](../../../CONTRIBUTING.md) 通过任务分支和PR协作。先固定原行为回放和公共契约，再按 [板块路线](../../process/roadmap.md) 并行实现。
 
 原仓库保留为 `upstream`，新仓库为 `origin`。最终验收后再同步同一最终提交、`p2`及报告引用的证据分支。当前不设置虚构完成日期或成员账号，新增任务以实际Issue编号认领。

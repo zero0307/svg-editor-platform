@@ -14,7 +14,7 @@ VSCode 扩展需要在 Explorer 中为 SVG 文件显示 `[]` 标记，并用原�
 - 判定与模型层不 import `vscode`；`SvgSyntaxOutlineMapper` 是唯一 import `@svgframe/svg-xml` 的文件。Provider 层负责把模型转换成宿主类型（`Uri`、`Range`、`DocumentSymbol`）。
 - 源码位置一律来自 `packages/svg-xml` 的中立语法入口（0-based UTF-16、end 独占）；Provider 只做偏移到 `Range` 的转换（`document.positionAt`），不通过搜索标签文本猜测位置。`range` 取 `outerSpan`，`selectionRange` 取 `startTagSpan` 并由模型约束在 `range` 内；ADR-0008 建议的 `nameSpan` 也在开始标签内，若需要更细的选择只改模型一处。
 - Outline 不套用 CLI 严格导入器：允许无 `id` 元素和 CLI 暂不支持的 SVG 标签，不补 id、不创建领域对象；每次调用重新解析，坏 XML 返回空大纲并把警告写入扩展输出通道，不抛异常。
-- 打包用 esbuild 把 `@svgframe/svg-xml` 与 `@xmldom/xmldom` 内联进单文件 `dist/extension.js`（`vscode` external）；`.vscodeignore` 为白名单，VSIX 只含扩展清单、README 与入口。VSIX 内容与安装步骤写入 [VSCode 文档](../vscode.md)。
+- 打包用 esbuild 把 `@svgframe/svg-xml` 与 `@xmldom/xmldom` 内联进单文件 `dist/extension.js`（`vscode` external）；`.vscodeignore` 为白名单，VSIX 只含扩展清单、README 与入口。VSIX 内容与安装步骤写入 [VSCode 文档](../guide/vscode.md)。
 
 ## 实现位置
 

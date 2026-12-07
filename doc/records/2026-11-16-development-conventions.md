@@ -4,15 +4,15 @@
 
 ## 权威来源
 
-| 文档                                                | 负责内容                             |
-| --------------------------------------------------- | ------------------------------------ |
-| [CONTRIBUTING.md](../../CONTRIBUTING.md)            | 分支、提交、PR、认领与协作           |
-| [doc/architecture.md](../architecture.md)           | 包划分、依赖方向、四扩展点、一次事务 |
-| [doc/acceptance.md](../acceptance.md)               | 测试、逐字节兼容、A/B 证据、指标     |
-| [AGENTS.md](../../AGENTS.md)                        | 开发约束、AI 协作边界                |
-| [doc/maintenance.md](../maintenance.md)             | 文档唯一维护位置、ADR、证据          |
-| [doc/github-operations.md](../github-operations.md) | CI、分支保护、合并策略               |
-| [doc/roadmap.md](../roadmap.md)                     | 板块划分、里程碑与并行门槛           |
+| 文档                                                        | 负责内容                             |
+| ----------------------------------------------------------- | ------------------------------------ |
+| [CONTRIBUTING.md](../../CONTRIBUTING.md)                    | 分支、提交、PR、认领与协作           |
+| [doc/architecture.md](../architecture.md)                   | 包划分、依赖方向、四扩展点、一次事务 |
+| [doc/acceptance.md](../quality/acceptance.md)               | 测试、逐字节兼容、A/B 证据、指标     |
+| [AGENTS.md](../../AGENTS.md)                                | 开发约束、AI 协作边界                |
+| [doc/maintenance.md](../process/maintenance.md)             | 文档唯一维护位置、ADR、证据          |
+| [doc/github-operations.md](../process/github-operations.md) | CI、分支保护、合并策略               |
+| [doc/roadmap.md](../process/roadmap.md)                     | 板块划分、里程碑与并行门槛           |
 
 ---
 

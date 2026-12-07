@@ -1,6 +1,6 @@
 # 规格示例与 `final` 实际输出的差异
 
-本文件记录 Phase 1 规格（[phase_cli_1.md](../../../phase_cli_1.md)）§6 与 §6.1A 的示例文本和 `final` 实际输出之间的差异。依据 [doc/acceptance.md](../../acceptance.md) §3.1：兼容测试保留 `final` 实际程序输出；规格硬性要求冲突时单列并裁决，不为了让 diff 通过而修改预期结果。
+本文件记录 Phase 1 规格（[phase_cli_1.md](../../../phase_cli_1.md)）§6 与 §6.1A 的示例文本和 `final` 实际输出之间的差异。依据 [doc/acceptance.md](../../quality/acceptance.md) §3.1：兼容测试保留 `final` 实际程序输出；规格硬性要求冲突时单列并裁决，不为了让 diff 通过而修改预期结果。
 
 验证方式：在 `final^{commit}`（`e5621a68…`）的构建产物上运行四个冻结会话，实际字节见 [test/fixtures/expected/baseline-final](../../../test/fixtures/expected/baseline-final/) 与 [record.log](record.log)。下表的“实际”列都摘自该次运行，不是推测。
 

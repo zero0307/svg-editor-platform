@@ -73,7 +73,7 @@ $tmp  = Join-Path $env:TEMP 'svgframe-vscode-3'
 - `.hidden` 目录未展开，其内部 SVG 的判定由单测（`.hidden/canvas.svg`）与 provider 的异常吞并逻辑覆盖，未做真实展开观察；
 - 同时可见 `plain.svg` 以 Text Editor 打开（示例工作区把 `*.svg` 关联到默认编辑器），供 #11 的 Outline 使用。
 
-完整窗口截图只保留在临时目录（未入库）；没有提交桌面截图采集脚本（依赖桌面与输入法状态），手工复现步骤见 [VSCode 文档](../../vscode.md)。
+完整窗口截图只保留在临时目录（未入库）；没有提交桌面截图采集脚本（依赖桌面与输入法状态），手工复现步骤见 [VSCode 文档](../../guide/vscode.md)。
 
 ## 5. 未执行与原因
 

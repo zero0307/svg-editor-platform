@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { Readable, Writable } from 'node:stream';
 import { Repl } from '@svgframe/cli';
 import { TestHarness } from './TestHarness.js';
@@ -78,4 +78,27 @@ test('script mode stops at exit and returns status 0', () => {
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('exit releases an interactive process so the shell prompt returns', async () => {
+  const child = spawn(process.execPath, [resolve('apps/cli/dist/main.js')], {
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+  let output = '';
+  child.stdout.on('data', (chunk: Buffer) => {
+    output += chunk.toString();
+  });
+  child.stdin.write('init 5 5\nexit\n');
+  const status = await new Promise<number | null>((resolvePromise, reject) => {
+    const timer = setTimeout(() => {
+      child.kill();
+      reject(new Error(`process did not exit after exit; output=${output}`));
+    }, 5000);
+    child.on('exit', (code) => {
+      clearTimeout(timer);
+      resolvePromise(code);
+    });
+  });
+  assert.equal(status, 0);
+  assert.match(output, /canvas 5x5 created/);
 });

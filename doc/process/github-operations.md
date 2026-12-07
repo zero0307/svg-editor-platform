@@ -4,13 +4,13 @@
 
 ## 配置来源
 
-| 配置           | 唯一维护位置                                                            | 生效方式                                                       |
-| -------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| CI             | [.github/workflows/ci.yml](../.github/workflows/ci.yml)                 | GitHub Actions读取实际工作流                                   |
-| 主分支保护参数 | [.github/main-protection.json](../.github/main-protection.json)         | 管理员通过GitHub API应用并读取确认；提交文件本身不会自动改设置 |
-| 合并策略       | [.github/repository-settings.json](../.github/repository-settings.json) | 管理员应用并读取实际仓库设置                                   |
-| 任务内容       | [任务定义](tasks/definitions.json)                                      | 创建或修订Issue时使用；状态以实际Issue为准                     |
-| 任务编号与入口 | [任务索引](tasks/index.md)                                              | 链接实际Issue和依赖关系，不另维护一份认领状态                  |
+| 配置           | 唯一维护位置                                                               | 生效方式                                                       |
+| -------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| CI             | [.github/workflows/ci.yml](../../.github/workflows/ci.yml)                 | GitHub Actions读取实际工作流                                   |
+| 主分支保护参数 | [.github/main-protection.json](../../.github/main-protection.json)         | 管理员通过GitHub API应用并读取确认；提交文件本身不会自动改设置 |
+| 合并策略       | [.github/repository-settings.json](../../.github/repository-settings.json) | 管理员应用并读取实际仓库设置                                   |
+| 任务内容       | [任务定义](../tasks/definitions.json)                                      | 创建或修订Issue时使用；状态以实际Issue为准                     |
+| 任务编号与入口 | [任务索引](../tasks/index.md)                                              | 链接实际Issue和依赖关系，不另维护一份认领状态                  |
 
 CI、保护和合并策略各有一份来源；`ci/`只放操作说明，不再放第二份工作流模板。不要将管理API使用的令牌、Cookie或本机代理配置放进仓库。
 

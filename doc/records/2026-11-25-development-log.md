@@ -169,11 +169,11 @@
 
   报告提交 `412727f` 上重跑指标并核对源文件集合/基线/汇总/规则/分类哈希：**PASS**（`sourceDigest 19683ac3…` 相同，差异仅 `inputs.to`/`command` 字段与 tracked 计数）。证据：`doc/evidence/release/metrics-recheck.log`。
 
-- **验收矩阵**（矩阵实际 35 个需求 ID）：**31 通过 / 4 部分通过 / 0 未执行**。部分通过：`MET-01`（p2 未创建，final→p2 待重跑）、`DSH-01` 与 `PKG-02`（干净安装/加载/卸载已验，模型侧工具调用缺 `DEEPSEEK_API_KEY`）、`REL-01`（候选就绪，发布待确认）。逐条证据见 [acceptance.md §8](../acceptance.md) 与 [closeout 记录](2026-11-25-quality-closeout.md)。
+- **验收矩阵**（矩阵实际 35 个需求 ID）：**31 通过 / 4 部分通过 / 0 未执行**。部分通过：`MET-01`（p2 未创建，final→p2 待重跑）、`DSH-01` 与 `PKG-02`（干净安装/加载/卸载已验，模型侧工具调用缺 `DEEPSEEK_API_KEY`）、`REL-01`（候选就绪，发布待确认）。逐条证据见 [acceptance.md §8](../quality/acceptance.md) 与 [closeout 记录](2026-11-25-quality-closeout.md)。
 - **ADR**：`0003`–`0008`、`0011`、`0012`、`0014`–`0017` 已标 Accepted（有实现/测试/证据）；`0010`（DSH）保持 Proposed（缺真实模型调用）；`0013` 为空号未补。
 - **架构图**：新增 `doc/architecture/phase2-actual.puml`（边来自各 `package.json`）；本机只有 Java 17、无 PlantUML jar，**未渲染 SVG**，已在 `doc/architecture.md` 写明原因与渲染命令。
 - **最终检查真实结果**：`npm ci --prefer-offline` exit 0（两个 postinstall 被环境 allowScripts 阻止，已记录）；`npm run check` exit 0（根 128、workspace 310、文档 96/471、架构 11 包/257 源/119 导入）；`npm run verify:visual` exit 0（`differingChannels: 0`）；CLI `--help` 与含 box/stats/dir/tree 的会话 exit 0。日志在 `doc/evidence/release/`。
-- **p2 发布步骤（未执行，待用户确认）**：确认后把 `integration/phase2` 合并到 `main` → 在发布提交上创建附注标签 `p2`（不移动 `final`）→ 推送 `main` 与 `p2` → 用 `node scripts/metrics/metrics.mjs --from 'final^{commit}' --to 'p2^{commit}'` 重跑并在 p2 上核对源码散列 → 更新 `doc/release-checklist.md` 的最终 SHA。详见 [发布清单](../release-checklist.md)。
+- **p2 发布步骤（未执行，待用户确认）**：确认后把 `integration/phase2` 合并到 `main` → 在发布提交上创建附注标签 `p2`（不移动 `final`）→ 推送 `main` 与 `p2` → 用 `node scripts/metrics/metrics.mjs --from 'final^{commit}' --to 'p2^{commit}'` 重跑并在 p2 上核对源码散列 → 更新 `doc/release-checklist.md` 的最终 SHA。详见 [发布清单](../quality/release-checklist.md)。
 - **仍可改进项**：`C_A`/`C_B` 的可构建版本已由独立复核补齐（`doc/evidence/assembly/verified-box/`）；DSH 模型侧真实调用需 API key；跨平台/Node 22–24/CI 未复跑；VSCode 编辑后 `Ctrl+Z` 刷新未判定。
 - 工作树干净；所有子智能体空闲；本轮到此结束。
 

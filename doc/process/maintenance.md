@@ -40,7 +40,7 @@ A/B证据保存框架基线、插件提交、两种方式的模块集合/顺序/
 
 ## 指标重算
 
-`docs/metrics/` 由 `scripts/metrics/metrics.mjs` 从 Git 历史生成，口径、分类与解析器选型见 [ADR-0016](adr/0016-metrics-rules-and-classification.md) 与 [脚本说明](../scripts/metrics/README.md)。重算命令：
+`docs/metrics/` 由 `scripts/metrics/metrics.mjs` 从 Git 历史生成，口径、分类与解析器选型见 [ADR-0016](../adr/0016-metrics-rules-and-classification.md) 与 [脚本说明](../../scripts/metrics/README.md)。重算命令：
 
 ```bash
 node scripts/metrics/metrics.mjs --from 'final^{commit}' --to <rev> --out docs/metrics

@@ -35,7 +35,7 @@ npm run build -w @svgframe/dsh-flowchart-proofreader
 npm pack -w @svgframe/dsh-flowchart-proofreader
 ```
 
-可在仓库外的新 npm 项目中执行 `npm install --offline <tgz的绝对路径>` 验证独立包。要在 DSH 中调用它，还需将包安装进目标 profile，并在该 profile 的 `package.json` 的 `dsh.profile.bundles` 数组追加 `@svgframe/dsh-flowchart-proofreader`，保留已有条目。重启会话后，显式指定工具名和工作区相对路径。隔离 profile 的创建与加载方法参见[课程 DSH 宿主说明](../../doc/dsh.md)。
+可在仓库外的新 npm 项目中执行 `npm install --offline <tgz的绝对路径>` 验证独立包。要在 DSH 中调用它，还需将包安装进目标 profile，并在该 profile 的 `package.json` 的 `dsh.profile.bundles` 数组追加 `@svgframe/dsh-flowchart-proofreader`，保留已有条目。重启会话后，显式指定工具名和工作区相对路径。隔离 profile 的创建与加载方法参见[课程 DSH 宿主说明](../../doc/guide/dsh.md)。
 
 ## 用两张样图复验
 

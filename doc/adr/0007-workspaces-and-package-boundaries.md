@@ -70,7 +70,7 @@
 
 ### 5. 文档与锁文件
 
-- 新的工作区命令只写进真实可执行的文档：[repository-layout.md](../repository-layout.md)、[CONTRIBUTING.md](../../CONTRIBUTING.md)、根 `README.md` 的状态说明与 ADR 索引。
+- 新的工作区命令只写进真实可执行的文档：[repository-layout.md](../process/repository-layout.md)、[CONTRIBUTING.md](../../CONTRIBUTING.md)、根 `README.md` 的状态说明与 ADR 索引。
 - `package-lock.json` 与根 `package.json` 同提交更新，保持 `lockfileVersion: 3`；`npm ci` 是干净安装的验收命令。
 - `*.tsbuildinfo` 只是本地增量构建缓存，不提交。
 

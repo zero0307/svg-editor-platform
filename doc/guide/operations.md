@@ -1,7 +1,7 @@
 # SVG Editor Platform Phase 2 项目操作整理
 
 > 用途：把本轮 Phase 2 的开发、验证、运行与常见问题整理成一份可执行文档，便于复现、汇报和继续开发。
-> 详细过程见 [开发日志](2026-11-25-development-log.md)；验收结论见 [验收矩阵](../acceptance.md)；发布步骤见 [发布清单](../release-checklist.md)。
+> 详细过程见 [开发日志](../records/2026-11-25-development-log.md)；验收结论见 [验收矩阵](../quality/acceptance.md)；发布步骤见 [发布清单](../quality/release-checklist.md)。
 
 ## 1. 项目概览
 
@@ -149,6 +149,23 @@ node apps/cli/dist/main.js --config test/fixtures/plugins/no-optional-plugins.js
 
 > 用 npm 传参要加 `--`：`npm run cli -- --config plugins.config.json`。
 
+## 5.4 插件管理命令（在 PowerShell 执行，不进 REPL）
+
+```powershell
+node apps/cli/dist/main.js plugin list                    [--config <file>]
+node apps/cli/dist/main.js plugin install <module>        [--config <file>]
+node apps/cli/dist/main.js plugin enable <module>         [--config <file>]
+node apps/cli/dist/main.js plugin disable <module>        [--config <file>]
+node apps/cli/dist/main.js plugin uninstall <module>      [--config <file>]
+```
+
+- 只修改 B 配置（默认 `plugins.config.json`），对当前进程无影响；下次用 `--config` 启动时生效。
+- `install` 先按配置目录解析模块：失败报 `plugin not found: <module>` 且**不写文件**；重复安装报 `plugin already configured`；写入使用临时文件 + rename，失败保留原文件。
+- `install` 只新增条目：已存在（含 `enabled:false`）会报 `plugin already configured`，此时改用 `plugin enable <module>`；`disable` 写入 `"enabled": false`，`enable` 移除该字段，`uninstall` 删除条目，`list` 空配置显示 `(no plugins)`、禁用项显示 `(disabled)`。
+- A 模式（`npm run cli`）的插件写死在 `embeddedPlugins`，这些命令只作用于 B 配置。
+- 完整测试：`test/plugin-management.test.ts`（安装/禁用/启用/卸载/非法配置/未知模块/CLI 子进程组合）。
+- 完整手册（含 CLI 插件与 VSCode 扩展两套对象）：[插件安装与管理手册](plugin-management.md)。
+
 ## 6. 测试与验证
 
 ```powershell
@@ -243,20 +260,20 @@ npm run build        # tsc + esbuild，产出 dist/extension.js
 
 ## 12. 合并与发布前待办
 
-1. **`exit` 命令**：已实现（交互/脚本/help/测试），保留为合并前回归项；详见 [开发日志 §12](2026-11-25-development-log.md)。
-2. 合并 `main`、创建 `p2` 标签、推送（需用户确认）；步骤见 [发布清单](../release-checklist.md)。
+1. **`exit` 命令**：已实现（交互/脚本/help/测试），保留为合并前回归项；详见 [开发日志 §12](../records/2026-11-25-development-log.md)。
+2. 合并 `main`、创建 `p2` 标签、推送（需用户确认）；步骤见 [发布清单](../quality/release-checklist.md)。
 3. 在 `p2` 上重跑指标并核对源码散列。
 4. DSH 模型侧真实调用（需要 `DEEPSEEK_API_KEY`）。
 5. 可选：补跨平台/Node 22–24/CI 验证；渲染 PlantUML 图；在 `p2` 上重跑指标。
 
 ## 13. 相关文档
 
-- [开发日志（最终）](2026-11-25-development-log.md)
+- [开发日志（最终）](../records/2026-11-25-development-log.md)
 - [课程报告入口](../README.md)
-- [验收矩阵](../acceptance.md)
-- [发布清单](../release-checklist.md)
-- [证据索引](../evidence-index.md)
+- [验收矩阵](../quality/acceptance.md)
+- [发布清单](../quality/release-checklist.md)
+- [证据索引](../quality/evidence-index.md)
 - [ADR 索引](../adr/README.md)
-- [VSCode 文档](../vscode.md)
-- [DSH 文档](../dsh.md)
-- [dir 命令文档](../dir.md)
+- [VSCode 文档](vscode.md)
+- [DSH 文档](dsh.md)
+- [dir 命令文档](dir.md)

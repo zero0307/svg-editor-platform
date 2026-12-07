@@ -4,9 +4,11 @@ import statsPlugin from '@svgframe/command-stats';
 import boxPlugin from '@svgframe/shape-box';
 import treeModifiedPlugin from '@svgframe/tree-modified';
 import { createApplication } from './Application.js';
+import { PLUGIN_USAGE, runPluginCommand } from './PluginCommandLine.js';
 import { Repl } from './Repl.js';
 
-const USAGE = 'error: usage: npm run cli -- [--script <file> | --help]';
+const USAGE =
+  'error: usage: npm run cli -- [--script <file> | --help] | plugin <list|install|enable|disable|uninstall> [module] [--config <file>]';
 
 /**
  * A-mode (explicit code assembly) contributions for this top-level composition
@@ -57,9 +59,14 @@ const messageOf = (error: unknown): string =>
 
 const main = async (): Promise<void> => {
   const args = process.argv.slice(2);
+  if (args[0] === 'plugin') {
+    process.exitCode = await runPluginCommand(args.slice(1));
+    return;
+  }
   if (args.length === 1 && args[0] === '--help') {
     const application = await createApplication({ embeddedPlugins });
     console.log((await application.dispatcher.help()).join('\n'));
+    console.log(`\n${PLUGIN_USAGE}`);
     return;
   }
   const parsed = parseArguments(args);

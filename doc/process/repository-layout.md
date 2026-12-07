@@ -4,23 +4,23 @@
 
 ## 当前目录
 
-| 位置                           | 放什么                              | 维护边界                                                  |
-| ------------------------------ | ----------------------------------- | --------------------------------------------------------- |
-| 根 `README.md`                 | 项目状态、安装运行、主要文档导航    | 保持新成员可直接启动；不复制全部架构细节                  |
-| 根两份 `phase_cli_*.md`        | 课程规格原文                        | 原文不因格式检查或实现取舍改写；新增课程版本另外记录      |
-| `AGENTS.md`、`CONTRIBUTING.md` | AI修改边界、分支/提交/PR/审阅规则   | 实际行为变化同步更新，不把待配置设置写成已启用            |
-| `packages/core/`               | 公开领域抽象、四扩展点、事务与端口  | 只依赖自身；不得 import host/builtins/plugins/平台 API    |
-| `packages/svg-xml/`            | 中立语法层与严格 SVG codec          | 只依赖 core 与 XML 解析库                                 |
-| `packages/host/`               | 加载事务、文件/目录适配器           | 只依赖 core 与 Node 模块；不硬编码具体插件                |
-| `packages/builtins/`           | 六种图形、默认命令与内置插件模块    | 只依赖 core；不得 import host/apps/其他插件               |
-| `apps/cli/`                    | Tokenizer、分发器、REPL、A/B 组合根 | 可依赖 core/host/svg-xml/builtins 与显式配置的可选插件    |
-| `test/`                        | Phase 1 回归与跨包组合根测试        | 保留基线断言，只通过公开包入口导入                        |
-| `examples/`                    | 可回放命令与SVG示例                 | 示例产物属于课程材料；不能混入临时运行日志                |
-| `scripts/`                     | 架构、文档、基线、视觉等检查入口    | 运行脚本与证据分开；脚本可复现且不写入源码                |
-| `.github/`                     | 实际工作流、Issue与PR模板           | 仓库设置的真实状态由配置记录说明                          |
-| `ci/`                          | CI操作说明                          | 真实执行入口仅在 `.github/workflows/`，不另维护工作流副本 |
-| `doc/`                         | 开发方案、报告、ADR、记录和验收证据 | 以 [报告入口](README.md) 为导航，不再保留一套独立方案副本 |
-| `plugins.config.json`          | B 组合根的可选插件配置              | 默认空列表；插件节点只追加实际模块，不预埋未实现插件      |
+| 位置                           | 放什么                              | 维护边界                                                     |
+| ------------------------------ | ----------------------------------- | ------------------------------------------------------------ |
+| 根 `README.md`                 | 项目状态、安装运行、主要文档导航    | 保持新成员可直接启动；不复制全部架构细节                     |
+| 根两份 `phase_cli_*.md`        | 课程规格原文                        | 原文不因格式检查或实现取舍改写；新增课程版本另外记录         |
+| `AGENTS.md`、`CONTRIBUTING.md` | AI修改边界、分支/提交/PR/审阅规则   | 实际行为变化同步更新，不把待配置设置写成已启用               |
+| `packages/core/`               | 公开领域抽象、四扩展点、事务与端口  | 只依赖自身；不得 import host/builtins/plugins/平台 API       |
+| `packages/svg-xml/`            | 中立语法层与严格 SVG codec          | 只依赖 core 与 XML 解析库                                    |
+| `packages/host/`               | 加载事务、文件/目录适配器           | 只依赖 core 与 Node 模块；不硬编码具体插件                   |
+| `packages/builtins/`           | 六种图形、默认命令与内置插件模块    | 只依赖 core；不得 import host/apps/其他插件                  |
+| `apps/cli/`                    | Tokenizer、分发器、REPL、A/B 组合根 | 可依赖 core/host/svg-xml/builtins 与显式配置的可选插件       |
+| `test/`                        | Phase 1 回归与跨包组合根测试        | 保留基线断言，只通过公开包入口导入                           |
+| `examples/`                    | 可回放命令与SVG示例                 | 示例产物属于课程材料；不能混入临时运行日志                   |
+| `scripts/`                     | 架构、文档、基线、视觉等检查入口    | 运行脚本与证据分开；脚本可复现且不写入源码                   |
+| `.github/`                     | 实际工作流、Issue与PR模板           | 仓库设置的真实状态由配置记录说明                             |
+| `ci/`                          | CI操作说明                          | 真实执行入口仅在 `.github/workflows/`，不另维护工作流副本    |
+| `doc/`                         | 开发方案、报告、ADR、记录和验收证据 | 以 [报告入口](../README.md) 为导航，不再保留一套独立方案副本 |
+| `plugins.config.json`          | B 组合根的可选插件配置              | 默认空列表；插件节点只追加实际模块，不预埋未实现插件         |
 
 根 `package.json` 和锁文件维护安装、构建与检查入口；`.nvmrc` 固定团队主环境。根配置和公共契约由集成协调者组织修改，功能分支说明变更原因，不同时更换包管理器、升级依赖和迁移目录。
 
@@ -33,7 +33,7 @@
 - `packages/builtins` 提供六种 `ShapeProvider`、19 条默认命令、`BuiltinsPlugin`（作为普通 `PluginModule` 经同一 installer 安装）与 `registerDefaultShapes`/`registerDefaultCommands`；只依赖 core。
 - `apps/cli` 是库式 TypeScript 包：`src/main.ts` → `dist/main.js` 为 CLI 入口，`dist/index.js` 导出 `Tokenizer`/`CommandDispatcher`/`Repl`/`createApplication` 供测试使用；依赖 core/host/svg-xml/builtins。
 - `apps/vscode-svg` 保持扩展自己的 `src/`、`dist/src` 与 `main` 入口；`apps/dsh-plugin` 是 JS 包，不参与 TypeScript 构建。apps 的依赖方向同样受边界检查约束，接入内部包时须在 `package.json` 声明并由检查脚本的允许矩阵覆盖。
-- 新增库包时在 `tsconfig.build.json` 追加 `references`，按 `@svgframe/core` 形状设置 `composite`、`rootDir: "."`、`declaration` 与 `exports`；具体约定见 [ADR-0007](adr/0007-workspaces-and-package-boundaries.md)。
+- 新增库包时在 `tsconfig.build.json` 追加 `references`，按 `@svgframe/core` 形状设置 `composite`、`rootDir: "."`、`declaration` 与 `exports`；具体约定见 [ADR-0007](../adr/0007-workspaces-and-package-boundaries.md)。
 
 实际可用的工作区命令：
 
@@ -70,18 +70,18 @@ npm run check              # 格式 + 文档 + 根 92 项 + 包构建/测试 + �
 
 ## 文档与任务的唯一位置
 
-| 材料                 | 位置与规则                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 完整开发方案         | [development-plan.md](development-plan.md)，链接专题文档而不复制同一段规则                                     |
-| 当前架构             | [architecture.md](architecture.md)；图源在 `doc/architecture/`，保留旧图与目标图的区别                         |
-| 板块和开发次序       | [roadmap.md](roadmap.md)，明确职责和依赖；实际任务状态以GitHub Issues为准                                      |
-| 可复核任务定义与索引 | `doc/tasks/definitions.json`及`doc/tasks/index.md`；定义用于建单，索引链接实际Issues，不另手工维护一份认领状态 |
-| 需求与验收映射       | [acceptance.md](acceptance.md)，需求ID关联实际测试和证据                                                       |
-| ADR                  | `doc/adr/NNNN-topic.md`；一条决策一个文件，模板和状态见 [ADR入口](adr/README.md)                               |
-| 关键过程与AI纠正     | `doc/records/YYYY-MM-DD-topic.md`，按 [过程模板](records/TEMPLATE.md) 记录实际检查与修正                       |
-| 验收证据             | `doc/evidence/<milestone>/`，带被测提交、环境、输入、命令与结果                                                |
-| 原始期望输出         | `test/fixtures/expected/`，经过审阅后更新，不用新程序输出自动覆盖旧基线                                        |
-| Phase 1归档          | [phase1-report.md](phase1-report.md)及原架构、视觉材料；报告原文保持，不把其中历史状态当成当前状态             |
+| 材料                 | 位置与规则                                                                                                           |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 完整开发方案         | [development-plan.md](development-plan.md)，链接专题文档而不复制同一段规则                                           |
+| 当前架构             | [architecture.md](../architecture.md)；图源在 `doc/architecture/`，保留旧图与目标图的区别                            |
+| 板块和开发次序       | [roadmap.md](roadmap.md)，明确职责和依赖；实际任务状态以GitHub Issues为准                                            |
+| 可复核任务定义与索引 | `doc/tasks/definitions.json`及`doc/tasks/index.md`；定义用于建单，索引链接实际Issues，不另手工维护一份认领状态       |
+| 需求与验收映射       | [acceptance.md](../quality/acceptance.md)，需求ID关联实际测试和证据                                                  |
+| ADR                  | `doc/adr/NNNN-topic.md`；一条决策一个文件，模板和状态见 [ADR入口](../adr/README.md)                                  |
+| 关键过程与AI纠正     | `doc/records/YYYY-MM-DD-topic.md`，按 [过程模板](../records/TEMPLATE.md) 记录实际检查与修正                          |
+| 验收证据             | `doc/evidence/<milestone>/`，带被测提交、环境、输入、命令与结果                                                      |
+| 原始期望输出         | `test/fixtures/expected/`，经过审阅后更新，不用新程序输出自动覆盖旧基线                                              |
+| Phase 1归档          | [phase1-report.md](../archive/phase1/phase1-report.md)及原架构、视觉材料；报告原文保持，不把其中历史状态当成当前状态 |
 
 `doc/` 放报告和开发记录，`docs/metrics/` 是实验指定的指标路径。保留这两个名称，并在报告入口互相链接；不要为统一命名移动课程要求的路径。
 
@@ -97,7 +97,7 @@ npm run check              # 格式 + 文档 + 根 92 项 + 包构建/测试 + �
 
 `npm run check:docs` 扫描Git跟踪和未忽略的新Markdown文件，检查本地链接及图片目标、代码围栏、目标是否会随仓库提交，并检查被跟踪路径中是否混入依赖、构建输出或材料克隆。该检查也接入 `npm run check`。
 
-`node scripts/check-architecture.mjs` 检查 workspace：包名与目录对应、跨包只能 import 包根且在 `package.json` 中声明、相对 import 不得跨包、`core` 禁止 Node 内置模块与 XML DOM、`builtins`/插件只依赖 `core`、各 apps 按允许矩阵导入；一类一文件与禁止 tag/type switch 规则推广到各 workspace 源码。旧 `src/` 已删除，脚本在目录不存在时跳过旧分层规则（当前输出 `0 legacy files`）。矩阵与命令见 [ADR-0007](adr/0007-workspaces-and-package-boundaries.md)。根 `npm run check` 依次执行 `prettier --check .`、文档检查、根 92 项回归、`build:packages`、`test:packages` 和该脚本。
+`node scripts/check-architecture.mjs` 检查 workspace：包名与目录对应、跨包只能 import 包根且在 `package.json` 中声明、相对 import 不得跨包、`core` 禁止 Node 内置模块与 XML DOM、`builtins`/插件只依赖 `core`、各 apps 按允许矩阵导入；一类一文件与禁止 tag/type switch 规则推广到各 workspace 源码。旧 `src/` 已删除，脚本在目录不存在时跳过旧分层规则（当前输出 `0 legacy files`）。矩阵与命令见 [ADR-0007](../adr/0007-workspaces-and-package-boundaries.md)。根 `npm run check` 依次执行 `prettier --check .`、文档检查、根 92 项回归、`build:packages`、`test:packages` 和该脚本。
 
 检查跳过外部URL、纯锚点、代码围栏和行内代码，不把方案中的反引号目录当作必须存在的文件，也不检查GitHub在线权限或锚点是否存在。Markdown引用式链接的目标定义同样检查。
 

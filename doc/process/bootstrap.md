@@ -22,7 +22,7 @@ npm run check
 npm run verify:visual
 ```
 
-首次复验后再开始任务。使用现有 `package-lock.json`，不在功能分支随意更换包管理器或升级依赖。初始化时的实际环境和结果见 [初始化记录](initialization.md)。
+首次复验后再开始任务。使用现有 `package-lock.json`，不在功能分支随意更换包管理器或升级依赖。初始化时的实际环境和结果见 [初始化记录](../archive/phase1/initialization.md)。
 
 ## 2. 认领板块任务
 
@@ -38,11 +38,11 @@ git switch -c feat/123-short-description
 
 ## 3. 初始化范围与后续配置
 
-本次初始化直接在原 Phase 1 `main` 后追加规范和记录提交，是空仓库导入的引导步骤。后续功能通过 PR、跨板块审阅和 merge commit 集成，详见 [贡献规范](../CONTRIBUTING.md)。
+本次初始化直接在原 Phase 1 `main` 后追加规范和记录提交，是空仓库导入的引导步骤。后续功能通过 PR、跨板块审阅和 merge commit 集成，详见 [贡献规范](../../CONTRIBUTING.md)。
 
 已纳入开发方案、板块划分、需求矩阵、Issue/PR模板、ADR与过程模板、两份原始规格、架构源图以及Phase1报告归档。`apps/`、`packages/`、`plugins/` 是目标布局，尚未建立运行包。
 
-CI实际入口为 `.github/workflows/ci.yml`；保护门槛、仓库合并设置见 [GitHub协作配置](github-operations.md)。任务已建立在 [Issues索引](tasks/index.md)，成员认领后补Assignee和审阅者；CODEOWNERS等待实际账号映射，不创建占位账号。
+CI实际入口为 `.github/workflows/ci.yml`；保护门槛、仓库合并设置见 [GitHub协作配置](github-operations.md)。任务已建立在 [Issues索引](../tasks/index.md)，成员认领后补Assignee和审阅者；CODEOWNERS等待实际账号映射，不创建占位账号。
 
 ## 4. 保留验收证据
 

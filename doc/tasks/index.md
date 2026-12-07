@@ -72,6 +72,6 @@
 - [definitions.json](definitions.json)：任务目标、范围、接口、验收、需求ID及依赖key；新增或实质调整任务时同步。
 - [github-issues.json](github-issues.json)：任务key与真实Issue编号的对应，不记录Assignee或复制任务完成状态。
 - [贡献规范](../../CONTRIBUTING.md)：认领、分支、PR与完成规则。
-- [文件组织规范](../repository-layout.md)：当前目录、目标目录及证据位置。
+- [文件组织规范](../process/repository-layout.md)：当前目录、目标目录及证据位置。
 
 新任务按模板建立；依赖变化需同时更新正文、原生blocked by关系和定义，检查无环后再合并。所有任务初始保持未分配，不预设成员账号。

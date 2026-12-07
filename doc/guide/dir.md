@@ -1,6 +1,6 @@
 # dir 命令与目录访问适配器
 
-本文说明 `dir` 命令插件（`plugins/command-dir`，`@svgframe/command-dir`）、目录访问端口与适配器模式的分工，以及排序、标记与特殊项策略。实现与逐条验收见 [018-cmd-02](evidence/acceptance/018-cmd-02.md)；组合会话输入见 [transcript/stats-dir.txt](transcript/stats-dir.txt)。
+本文说明 `dir` 命令插件（`plugins/command-dir`，`@svgframe/command-dir`）、目录访问端口与适配器模式的分工，以及排序、标记与特殊项策略。实现与逐条验收见 [018-cmd-02](../evidence/acceptance/018-cmd-02.md)；组合会话输入见 [transcript/stats-dir.txt](../transcript/stats-dir.txt)。
 
 ## 1. 角色与职责
 
@@ -66,4 +66,4 @@ export interface DirectoryReader {
 ## 5. 边界
 
 - 插件源码不 import Node `fs`/`process`、host 或其他插件；`packages/host` 不实现排序或标记，只提供端口适配。
-- 不在 `dir` 接入提交里修改 core/host/builtins/svg-xml/既有插件；本期唯一的框架前置补丁是 [查询命令目录端口](architecture.md#10-目录适配器与-dsh-边界)（`QueryContext.directories()`），已在 #18 开始前合入。
+- 不在 `dir` 接入提交里修改 core/host/builtins/svg-xml/既有插件；本期唯一的框架前置补丁是 [查询命令目录端口](../architecture.md#10-目录适配器与-dsh-边界)（`QueryContext.directories()`），已在 #18 开始前合入。
