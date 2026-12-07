@@ -68,7 +68,7 @@ node scripts/assembly/diff-evidence.mjs --framework a21f758 --code evidence/box-
 
 - 合并到 `main` / 创建 `p2` **之前必须完成**：交互式 `svg>` 下输入 `exit` 立即退出（等价 EOF），脚本模式遇到 `exit` 停止后续命令，`help` 列出 `exit`，并有自动化测试。
 - 细节与实现建议见 [开发日志 §12](records/2026-11-25-development-log.md)；完成后重跑 `npm run check` 并更新本节状态。
-- 截至本清单生成时：**未实现**。
+- 状态：**已实现**（2026-12-07）。`ExitCommand` + `Command.terminatesSession` 元数据 + `Repl` 终止；覆盖交互退出、脚本模式停止、带参报错、help 列出、无文档可用。保留为合并前回归项。
 
 ## 6. 未完成与风险
 

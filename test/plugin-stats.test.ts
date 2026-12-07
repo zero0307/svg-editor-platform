@@ -113,10 +113,10 @@ test('A and B install the same command registry and report the same stats line',
       configPath: statsOnlyConfig,
     });
     assert.deepEqual(a.commands.names(), b.commands.names());
-    assert.equal(
-      a.commands.names().indexOf('stats'),
-      19,
-      'stats appends after the 19 Phase 1 commands',
+    const names = a.commands.names();
+    assert.ok(
+      names.indexOf('stats') > names.indexOf('exit'),
+      'stats appends after the built-in commands (including exit)',
     );
     assert.deepEqual(await a.dispatcher.help(), await b.dispatcher.help());
     const run = async (application: typeof a): Promise<readonly string[]> => {

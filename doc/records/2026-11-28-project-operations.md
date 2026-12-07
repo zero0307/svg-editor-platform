@@ -102,7 +102,7 @@ rect: 2  text: 1  (total 3, containers 1)
 
 - `(box)` 来自 `shape-box` 插件；行尾 `*` 来自 `tree-modified` 插件。
 - 退出交互：Windows 按 `Ctrl+Z` 再回车；Git Bash/WSL/macOS/Linux 按 `Ctrl+D`；`Ctrl+C` 可强制退出。
-- 交互模式没有 `exit` 命令——该需求已登记为合并前待办（见第 10 节）。
+- 交互模式下输入 `exit` 立即退出（等价 EOF，退出码 0）；`--script` 遇到 `exit` 停止后续命令。`help` 末尾列出 `exit`。
 
 ### 5.2 脚本模式
 
@@ -218,7 +218,7 @@ npm run build        # tsc + esbuild，产出 dist/extension.js
 | `code --install-extension` 报 `ENOENT ...\apps\vscode-svg\apps\vscode-svg\...` | 已 `cd` 到 `apps/vscode-svg`，路径前缀重复                 | 用 `dist/...` 相对路径，或回仓库根用完整相对路径                                                                                           |
 | 中文文档/脚本出现乱码                                                          | PowerShell `Get-Content/Set-Content` 按 ANSI 读写          | 用编辑器工具或 Node 以 UTF-8 写入                                                                                                          |
 | `npm ci` 警告两个 postinstall 被跳过                                           | 环境 `allowScripts` 策略拦截 `esbuild`/`@vscode/vsce-sign` | 不影响测试与打包，已记录在证据中                                                                                                           |
-| 想退出 `svg>` 会话                                                             | 没有 `exit` 命令                                           | `Ctrl+Z`+回车（Windows）或 `Ctrl+D`；`exit` 已列为合并前待办                                                                               |
+| 想退出 `svg>` 会话                                                             | 无                                                         | 输入 `exit`；或 `Ctrl+Z`+回车（Windows）/`Ctrl+D`；`Ctrl+C` 强制退出                                                                       |
 | `C_A`/`C_B` 在 F 上无法构建                                                    | 插件实现用到 F 之后新增的 `creationParts()` 钩子           | 已由独立复核补齐：基线 `9cf8447` 上重建 A=`bcdb30f`、B=`30f02c7`，构建/测试/SVG/回放全部通过，证据见 `doc/evidence/assembly/verified-box/` |
 
 ## 11. 验收、证据与指标
@@ -243,7 +243,7 @@ npm run build        # tsc + esbuild，产出 dist/extension.js
 
 ## 12. 合并与发布前待办
 
-1. **`exit` 命令**：交互式 `svg>` 输入 `exit` 立即退出，脚本模式停止后续命令，`help` 列出 `exit`，需测试；详见 [开发日志 §12](2026-11-25-development-log.md)。
+1. **`exit` 命令**：已实现（交互/脚本/help/测试），保留为合并前回归项；详见 [开发日志 §12](2026-11-25-development-log.md)。
 2. 合并 `main`、创建 `p2` 标签、推送（需用户确认）；步骤见 [发布清单](../release-checklist.md)。
 3. 在 `p2` 上重跑指标并核对源码散列。
 4. DSH 模型侧真实调用（需要 `DEEPSEEK_API_KEY`）。

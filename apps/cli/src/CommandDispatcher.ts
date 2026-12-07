@@ -31,6 +31,20 @@ export class CommandDispatcher {
       return [CommandDispatcher.errorLine(error)];
     }
   }
+  /**
+   * True when the line names a registered command that terminates the
+   * interactive session and carries no arguments. The decision is metadata
+   * based (`Command.terminatesSession`), never a command-name whitelist.
+   */
+  isTerminationCommand(line: string): boolean {
+    try {
+      const tokens = this.tokenizer.tokenize(line);
+      if (tokens.length !== 1) return false;
+      return this.commands.get(tokens[0]!.value)?.terminatesSession === true;
+    } catch {
+      return false;
+    }
+  }
   /** Executes already-tokenized input; throws instead of formatting errors. */
   async executeTokens(tokens: readonly CommandToken[]): Promise<readonly string[]> {
     const name = tokens[0]!.value;

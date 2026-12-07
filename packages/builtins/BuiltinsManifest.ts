@@ -26,6 +26,7 @@ export const builtinsManifest: PluginManifest = {
       'undo',
       'redo',
       'help',
+      'exit',
     ],
   },
 };

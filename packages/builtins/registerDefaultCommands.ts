@@ -4,6 +4,7 @@ import { BackCommand } from './commands/BackCommand.js';
 import { CanvasCommand } from './commands/CanvasCommand.js';
 import { CreateCommand } from './commands/CreateCommand.js';
 import { DeleteCommand } from './commands/DeleteCommand.js';
+import { ExitCommand } from './commands/ExitCommand.js';
 import { FrontCommand } from './commands/FrontCommand.js';
 import { GroupCommand } from './commands/GroupCommand.js';
 import { HelpCommand } from './commands/HelpCommand.js';
@@ -53,6 +54,7 @@ export function registerDefaultCommands(
     new UndoCommand(),
     new RedoCommand(),
     new HelpCommand(services.commands, services.shapeProviders),
+    new ExitCommand(),
   ];
   for (const command of commands) registry.register(command);
 }

@@ -71,6 +71,12 @@ export interface Command {
   readonly name: string;
   /** Help line, for example `create <type> <id> [params...] [in <containerId>]`. */
   readonly usage: string;
+  /**
+   * Optional REPL control metadata: when `true`, an interactive session ends
+   * successfully when the command is entered on its own. This is metadata, not
+   * a name whitelist: the REPL asks the registry instead of comparing strings.
+   */
+  readonly terminatesSession?: boolean;
   prepare(args: readonly string[]): CommandPreparation;
   /**
    * Optional token-aware parsing for commands whose grammar depends on quoting
