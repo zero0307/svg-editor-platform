@@ -1,18 +1,20 @@
 {
   "name": "@svgframe/host",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
+  "description": "Host adapters and plugin loading transactions for SVG Editor Platform",
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/src/index.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
-  "dependencies": {
-    "@svgframe/core": "0.1.0"
-  },
   "scripts": {
-    "build": "tsc -b"
+    "build": "tsc -b .",
+    "test": "npm run build --silent && node --test \"dist/test/*.test.js\""
+  },
+  "dependencies": {
+    "@svgframe/core": "*"
   }
 }

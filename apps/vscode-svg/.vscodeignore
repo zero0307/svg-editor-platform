@@ -1,0 +1,7 @@
+# Allow-list: only the extension manifest, its README and the bundled entry are packaged.
+# Sources, tests, examples, build script and maps stay out of the VSIX.
+**
+!package.json
+!README.md
+!icon.png
+!dist/extension.js

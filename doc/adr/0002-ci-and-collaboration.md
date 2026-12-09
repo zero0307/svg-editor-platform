@@ -16,4 +16,4 @@
 
 先让配置PR通过真实CI与独立审阅，合入后再绑定正式保护，避免引用不存在的检查而锁住所有PR。配置引导结束后不保留管理员免审例外。读取仓库实际设置、required check来源及Issue依赖复核；不把提交JSON文件等同于远程规则已生效。
 
-操作规则见 [GitHub协作配置](../github-operations.md)，实际CI运行和PR记录以GitHub为准。公开决定由维护者明确作出，后续不能未经授权更改仓库可见性。
+操作规则见 [GitHub协作配置](../process/github-operations.md)，实际CI运行和PR记录以GitHub为准。公开决定由维护者明确作出，后续不能未经授权更改仓库可见性。
