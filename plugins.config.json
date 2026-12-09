@@ -1,0 +1,8 @@
+{
+  "plugins": [
+    { "module": "@svgframe/command-stats" },
+    { "module": "@svgframe/command-dir" },
+    { "module": "@svgframe/shape-box" },
+    { "module": "@svgframe/tree-modified" }
+  ]
+}

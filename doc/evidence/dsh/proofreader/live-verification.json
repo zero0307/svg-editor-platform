@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-02",
+  "host": "@deepseek-ai/dsh@0.2.2-rc.5",
+  "provider": "DeepSeek",
+  "plugin": "@svgframe/dsh-flowchart-proofreader@0.1.0",
+  "testedCommit": "20736b230eae81ae2f4f361b31a67f7fc213dee0",
+  "session": "completed",
+  "exitCode": 0,
+  "calls": [
+    {
+      "tool": "svg_proofread_flowchart",
+      "input": {
+        "path": "clean.svg"
+      },
+      "status": "completed",
+      "fileSha256BeforeAndAfter": "434b3c124b23c0e51257f509caecbb820b1f0b9b3daafcc84f222e3ad665b79a",
+      "result": {
+        "nodeCount": 2,
+        "findings": [],
+        "warnings": []
+      }
+    },
+    {
+      "tool": "svg_proofread_flowchart",
+      "input": {
+        "path": "review.svg"
+      },
+      "status": "completed",
+      "fileSha256BeforeAndAfter": "9733b63f91e776d2fe6fb74c0dc86d8fdd5739ffbc67ba9609cc3a6b94565988",
+      "result": {
+        "nodeCount": 2,
+        "findings": [
+          {
+            "rule": "missing-label",
+            "ids": ["end"],
+            "message": "节点缺少非空的配套文字。"
+          },
+          {
+            "rule": "overlap",
+            "ids": ["start", "end"],
+            "message": "两个节点的内部区域重叠。"
+          },
+          {
+            "rule": "detached-endpoint",
+            "ids": ["connector-1"],
+            "message": "连线端点 2 (700, 74) 未落在任何节点内或边界上。"
+          }
+        ],
+        "warnings": []
+      }
+    }
+  ]
+}

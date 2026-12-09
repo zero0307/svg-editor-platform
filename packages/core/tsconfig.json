@@ -1,10 +1,22 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "composite": true,
     "rootDir": ".",
     "outDir": "dist",
-    "tsBuildInfoFile": "./dist/build.tsbuildinfo"
+    "declaration": true,
+    "composite": true,
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
   },
-  "include": ["src/**/*.ts"]
+  "include": [
+    "index.ts",
+    "domain/**/*.ts",
+    "extensions/**/*.ts",
+    "ports/**/*.ts",
+    "events/**/*.ts",
+    "services/**/*.ts",
+    "presentation/**/*.ts",
+    "testing/**/*.ts",
+    "test/**/*.ts"
+  ],
+  "exclude": ["dist", "node_modules"]
 }

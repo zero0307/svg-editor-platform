@@ -1,78 +1,172 @@
 # SVG Editor Platform
 
-高级软件开发 Lab1 的 SVG 编辑平台，基于 [svg-editor-cli](https://github.com/zero0307/svg-editor-cli) 的 Phase 1 完整历史继续开发。现有 CLI 使用 TypeScript、Command 与 Composite 模式，已具备六种内置图形、19 条命令、SVG 读写及撤销重做。
+一个基于 TypeScript / Node.js 的事务式 SVG 编辑平台，从 Phase 1 的单体 CLI 重构为可插件扩展的 monorepo。除命令行编辑器外，还提供 **VSCode 扩展**（Explorer 标记 + 原生 Outline）与 **DSH 工具插件**（SVG 检查、流程图生成）。
 
-本分支提供 DeepSeek Harness 的 SVG 绘图与桌面点选编辑插件，并复用 Phase 1 编辑器与公共工作区包。插件可以生成有向流程图、改接连线，并从磁盘读回结果。[使用指南](apps/dsh-plugin/README.md) · [开发与打包](doc/dsh.md)
-
-## 团队开发入口
-
-- [完整开发方案](doc/development-plan.md)：架构路线、关键约定和文档导航。
-- [板块与开发顺序](doc/roadmap.md)：F 框架、C 命令、B box 与属性、T 修改标签、V VSCode、D DSH，以及横向 Q 集成验收；六名成员按板块认领，不固定一人一块。
-- [架构与接口契约](doc/architecture.md)、[测试与验收矩阵](doc/acceptance.md)。
-- [协作和分支规范](CONTRIBUTING.md)、[AI 开发约束](AGENTS.md)。
-- [报告与记录入口](doc/README.md)：ADR、过程记录、维护规则与 Phase 1 归档。
-- [本次初始化记录](doc/initialization.md)：历史、标签、环境、检查结果与推送核验。
-- [开发任务认领](doc/tasks/index.md)、[GitHub协作配置](doc/github-operations.md)、[文件组织规范](doc/repository-layout.md)。
-
-采用 `main` 配合短期任务分支，通过 PR 保留分步提交；公共接口和测试替身先合并，各插件板块独立开发后再集成。A/B 装配证据分支与原始接入提交单独保留，具体规则见贡献规范。
+当前进度：**Phase 2 的 22 个任务节点全部完成**，候选提交在 `integration/phase2`；根测试 **137** 项、工作区测试 **315** 项全绿。`main` 合并与 `p2` 标签尚未执行，发布步骤见 [发布清单](doc/quality/release-checklist.md)。
 
 ## 快速开始
 
-团队开发统一使用 `.nvmrc` 固定的 Node.js 24.22.1 和 npm；当前 CLI 的 `package.json` 仍声明 Node.js >=22。安装对应环境后，在项目根目录执行：
+```powershell
+git clone https://github.com/zero0307/svg-editor-platform.git
+cd svg-editor-platform
+git switch integration/phase2     # main 仍停留在 Phase 1
 
-```sh
+node -v                           # 需要 >= 22，推荐 Node 24 LTS
 npm ci
+npm run build
+```
+
+> 下载 ZIP 时，先在 GitHub 页面把分支切到 `integration/phase2` 再下载；解压后没有 `.git`，跳过 `git switch`。
+
+构建完成后，可选择下面任一方式使用。
+
+## 方式一：VSCode 扩展（浏览与定位）
+
+`apps/vscode-svg` 提供两个能力：
+
+- Explorer 中给普通 `.svg` 文件加 `[]` 徽标，目录与非 SVG 文件不显示
+- 原生 Outline 显示根/容器/叶子元素，点击跳转到开始标签，编辑后自动刷新
+
+![Explorer 中的 SVG 标记](doc/evidence/vscode/badge.png)
+
+![原生 Outline 与点击定位](doc/evidence/vscode/outline.png)
+
+安装：
+
+```powershell
+# 首次使用（新克隆）：安装依赖并构建内部包
+npm ci
+npm run build:packages
+
+# 打包并安装扩展
+npm run package:vscode
+code --install-extension apps/vscode-svg/dist/svgframe.vscode-svg.vsix
+```
+
+> 如果已经执行过根目录的 `npm ci && npm run build`，可跳过前两步；只装了根依赖但没构建内部包时，`tsc` 会因找不到 `@svgframe/svg-xml` 的 `dist` 而失败。
+
+安装后执行 `Developer: Reload Window`。需要 VSCode ≥ 1.143。
+
+禁用/卸载：
+
+```powershell
+code --disable-extension svgframe.vscode-svg    # 之后 Reload Window
+code --uninstall-extension svgframe.vscode-svg  # 之后 Reload Window
+```
+
+也可以在 Extensions 面板搜索 `SVGFrame SVG` 进行 Disable / Uninstall。
+
+## 方式二：命令行编辑器（CLI）
+
+```powershell
 npm run cli
 ```
 
 ```text
-svg> init 800 600
-svg> create g node
-svg> create rect frame 120 100 160 60 #4a90d9 in node
-svg> create text label 155 135 "开始" in node
-svg> move node 0 100
-svg> undo
+svg> init 400 300
+canvas 400x300 created
+svg> create box n1 120 100 160 60 "开始"
+box#n1 created (g#n1 + rect#n1-rect + text#n1-label)
+svg> create rect r 10 10 20 20 red
+rect#r created
 svg> tree
-svg> save demo.svg
+svg (400x300) *
+├── g#n1 (box) *
+│   ├── rect#n1-rect  x=120 y=110 w=160 h=60 fill=#4a90d9 *
+│   └── text#n1-label  (140,145) "开始" *
+└── rect#r  x=10 y=10 w=20 h=20 fill=red *
+svg> stats
+rect: 2  text: 1  (total 3, containers 1)
+svg> save artifacts/demo.svg
+saved to artifacts/demo.svg (4 elements)
+svg> exit
 ```
 
-保存后，用浏览器打开 `demo.svg` 查看结果。输入 `help` 可查看全部命令；退出交互模式时，Unix 使用 Ctrl+D，Windows 使用 Ctrl+Z 后回车。
+- `(box)` 来自 `shape-box` 插件，行尾 `*` 来自 `tree-modified` 插件
+- `stats`、`dir` 是独立命令插件
+- 输入 `exit` 退出；也可用 `Ctrl+Z`+回车（Windows）或 `Ctrl+D`
 
-## 示例与验证
+脚本模式：
 
-```sh
-npm run cli -- --script examples/flowchart.commands
-npm run cli -- --script examples/history.commands
-npm run cli -- --script examples/transforms.commands
-npm run check
-npm run test:coverage
-npm run verify:visual
+```powershell
+node apps/cli/dist/main.js --script examples/transforms.commands
 ```
 
-上述检查也由 [GitHub Actions](https://github.com/zero0307/svg-editor-platform/actions) 在Ubuntu/Windows、Node22/24上运行。合并门槛为 `CI required`，操作说明见 [CI文档](ci/README.md)。
+## 插件系统：A/B 两种装配
 
-流程图和历史示例会生成 `examples/flowchart.svg`、`examples/history.svg`。构建后，也可以运行 `node dist/src/bootstrap/main.js`，从标准输入读取命令，或用 `--script "含空格的路径"` 读取脚本。脚本遇到错误后会继续处理剩余行；只要出现过错误，退出码就是 1，全部成功则为 0。
+|           | A 代码装配（默认）                          | B 配置装配                                                |
+| --------- | ------------------------------------------- | --------------------------------------------------------- |
+| 启动      | `npm run cli`                               | `node apps/cli/dist/main.js --config plugins.config.json` |
+| 插件来源  | `apps/cli/src/main.ts` 的 `embeddedPlugins` | `plugins.config.json`                                     |
+| 增删/禁用 | 改代码 + 重新构建                           | `plugin` 管理命令                                         |
+| 用途      | 证明只改一个组合根即可接入插件              | 证明纯配置装配、可运维                                    |
 
-目前已实现课程要求的六种内置类型和 19 条命令，包括嵌套分组、完整撤销/重做、SVG 读写和自动补 id。编辑失败时保留原文档，保存文件时采用原子替换。`box` 留待后续插件阶段实现。
+插件管理命令（只作用于 B 配置）：
 
-SVG 导入范围限于这六类元素，支持嵌套的 translate 和正等比 scale。导入器会将坐标转换为画布坐标，同时保留分组、字号与描边的含义。旋转、不等比缩放、CSS、path、tspan 和不同坐标系的 viewBox 暂不支持，遇到这些结构会报错并保留原文档。现有行为的具体约束见 [Phase 1 设计与实现记录](doc/phase1-report.md)。
+```powershell
+node apps/cli/dist/main.js plugin list
+node apps/cli/dist/main.js plugin install @svgframe/command-stats
+node apps/cli/dist/main.js plugin disable @svgframe/command-stats
+node apps/cli/dist/main.js plugin enable  @svgframe/command-stats
+node apps/cli/dist/main.js plugin uninstall @svgframe/command-stats
+node apps/cli/dist/main.js --config plugins.config.json
+```
 
-`npm run verify:visual` 使用本地 resvg-js 生成预览，比较课程变换示例在导入前后的渲染像素。该检查不需要浏览器或网络服务。[Phase 1 交付清单与演示步骤](doc/DELIVERY.md)列出了验收命令和提交前要处理的事项。
+完整说明（含 VSCode 扩展与 CLI 插件的区别、状态机、错误码）见 [插件安装与管理手册](doc/guide/plugin-management.md)。
 
-## 课程平台提交
+## 项目结构
 
-Phase 1 的课程平台提交文件保留在 [doc/submission/README.md](doc/submission/README.md)，其中列出原仓库、`final` 标签、实验报告和运行方式。Phase 2 日常开发使用本仓库；按当前课程要求，最终将同一验收提交和 `p2` 同步回原课程仓库，交付步骤见 [建仓与开工说明](doc/bootstrap.md)。
+```text
+packages/
+  core/        领域抽象、四扩展点、候选文档事务、树展示与事件
+  svg-xml/     中立 XML 语法层（Outline）与严格 SVG codec
+  host/        插件加载事务、文件与目录适配器
+  builtins/    Phase 1 的六种图形与命令，经统一安装器加载
+apps/
+  cli/         REPL、命令分发、A/B 组合根
+  vscode-svg/  文件标记、Outline、VSIX 打包
+  dsh-plugin/  svg_inspect 与 svg_create_flowchart 工具
+  dsh-flowchart-proofreader/  流程图审阅辅助（独立 DSH bundle）
+plugins/
+  command-stats/  command-dir/  shape-box/  tree-modified/
+test/          根回归、基线回放、组合根与插件集成测试
+doc/           报告、架构、ADR、验收证据、记录
+docs/metrics/  Git 历史指标（脚本生成）
+scripts/       baseline / metrics / assembly / 检查脚本
+```
 
-## 文件导航
+## 测试与检查
 
-- [Phase 1 课程需求](phase_cli_1.md)
-- [Phase 2 课程需求](phase_cli_2-研-1.md)
-- [Phase 2 报告、方案与开发记录](doc/README.md)
-- [Phase 1 设计与实现记录归档](doc/phase1-report.md)
-- [Phase 1 PlantUML 架构图](doc/architecture.puml)
-- [Phase 2 目标架构源图](doc/architecture/phase2-proposed.puml)
-- [两节点流程图脚本](examples/flowchart.commands)
-- [分组和撤销示例](examples/history.commands)
-- [嵌套变换导入示例](examples/transforms.commands)
+```powershell
+npm test              # 根测试 137 项（Phase 1 回归 + 基线 + 框架 + 组合根/插件集成）
+npm run test:packages # 各包与插件测试 315 项
+npm run check         # 格式 + 文档链接 + 上述测试 + 架构边界检查
+npm run verify:visual # 离线渲染对比
+```
 
-运行时只依赖 [@xmldom/xmldom](https://github.com/xmldom/xmldom)，用于解析和序列化 XML。测试使用 [Node.js 内置测试运行器](https://nodejs.org/docs/latest-v24.x/api/test.html)。
+单包测试示例：`npm test -w @svgframe/core`。
+
+## 文档导航
+
+| 文档                                                              | 内容                                           |
+| ----------------------------------------------------------------- | ---------------------------------------------- |
+| [报告入口](doc/README.md)                                         | Phase 2 交付总览、需求状态、证据索引、文档地图 |
+| [架构与接口](doc/architecture.md)                                 | 包划分、依赖规则、四扩展点、事务与加载流程     |
+| [验收矩阵](doc/quality/acceptance.md)                             | 35 个需求 ID 的逐条状态与证据                  |
+| [发布清单](doc/quality/release-checklist.md)                      | 候选 SHA、复跑命令、`p2` 发布步骤              |
+| [插件安装与管理](doc/guide/plugin-management.md)                  | VSCode 扩展与 CLI 插件的安装/启用/禁用/卸载    |
+| [VSCode 扩展](doc/guide/vscode.md) / [DSH 插件](doc/guide/dsh.md) | 两个宿主的实现、验证与限制                     |
+| [ADR 索引](doc/adr/README.md)                                     | 架构决策记录                                   |
+| [证据索引](doc/quality/evidence-index.md)                         | 框架冻结、A/B 回放、VSCode/DSH 与发布证据      |
+| [开发任务](doc/tasks/index.md)                                    | 22 个节点的范围、依赖与定义                    |
+| [贡献规范](CONTRIBUTING.md) / [AI 约束](AGENTS.md)                | 分支、提交、评审与协作规则                     |
+| [项目操作整理](doc/guide/operations.md)                           | 环境、运行、测试、常见问题                     |
+| [开发日志](doc/records/2026-11-25-development-log.md)             | 逐节点提交与合并记录                           |
+
+## 状态与已知限制
+
+- **已完成**：22/22 节点；四扩展点、插件加载回滚、候选文档事务、A/B 双装配、四个独立插件、VSCode 扩展、DSH 工具
+- **未发布**：`main` 合并、`p2` 标签、远程发布待确认；因此 `MET-01`、`REL-01` 记为部分通过
+- **DSH**：干净安装、加载/注册/卸载已验证；模型侧真实工具调用需 `DEEPSEEK_API_KEY`，未执行
+- **平台**：主要验证在 Windows + Node 26.13.0；跨平台与 Node 22/24 未全套复跑
+- **工作树**：`exit` 命令、插件管理命令、扩展图标与详情页截图是本地新增，尚未提交到 GitHub

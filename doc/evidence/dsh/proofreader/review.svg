@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect id="start" x="40" y="50" width="120" height="48" fill="#eef2ff" stroke="#334155" stroke-width="1"/>
+  <text id="start-label" x="50" y="79" fill="#0f172a">开始</text>
+  <rect id="end" x="100" y="50" width="120" height="48" fill="#eef2ff" stroke="#334155" stroke-width="1"/>
+  <text id="end-label" x="310" y="79" fill="#0f172a"> </text>
+  <line id="connector-1" x1="100" y1="74" x2="700" y2="74" stroke="#475569"/>
+</svg>

@@ -20,4 +20,4 @@
 
 只修改实际工作流，不恢复旧模板。新增npm脚本同时更新文档；新增依赖提交锁文件。更新required检查名称时先让新检查真实成功运行，再更新保护规则，避免把所有PR锁在不存在的检查上。
 
-仓库设置、分支保护和实际验证记录见 [GitHub协作配置](../doc/github-operations.md)；本地文件组织要求见 [目录规范](../doc/repository-layout.md)。
+仓库设置、分支保护和实际验证记录见 [GitHub协作配置](../doc/process/github-operations.md)；本地文件组织要求见 [目录规范](../doc/process/repository-layout.md)。
