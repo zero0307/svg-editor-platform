@@ -34,14 +34,14 @@
 
 ## Phase 2 收口（#22，TASK-QA-03）
 
-| 项目         | 值                                                                                                                     |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| 被测候选     | `fb0427ad5895eaaebb13a5c18be8cb19ffa30183`（`fb0427a`）                                                                |
-| 指标提交     | `412727fdab1a11d1d6951f22a256387415bc3725`（`412727f`，只含 `docs/metrics/` 与发布前证据）                             |
-| 指标产物     | [docs/metrics/README.md](../../docs/metrics/README.md)：`e5621a6-to-fb0427a.json`、`summary.md`                        |
-| 源码复核     | [release/metrics-recheck.log](../evidence/release/metrics-recheck.log)：报告提交与候选提交的 CLI 源码/指标一致（PASS） |
-| 发布清单     | [release-checklist.md](release-checklist.md)（候选 SHA、复跑命令、证据 refs、p2 步骤；**p2 未创建**）                  |
-| 收口复核记录 | [records/2026-11-25-quality-closeout.md](../records/2026-11-25-quality-closeout.md)（复核清单与 AI 纠错）              |
+| 项目         | 值                                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 被测候选     | `fb0427ad5895eaaebb13a5c18be8cb19ffa30183`（`fb0427a`）                                                                                                 |
+| 指标提交     | `412727fdab1a11d1d6951f22a256387415bc3725`（`412727f`，只含 `docs/metrics/` 与发布前证据）                                                              |
+| 指标产物     | [docs/metrics/README.md](../../docs/metrics/README.md)：`e5621a6-to-75f2f93.json`（`final → p2`）、`e5621a6-to-fb0427a.json`（p2 前候选）、`summary.md` |
+| 源码复核     | [release/metrics-recheck.log](../evidence/release/metrics-recheck.log)：报告提交与候选提交的 CLI 源码/指标一致（PASS）                                  |
+| 发布清单     | [release-checklist.md](release-checklist.md)（候选 SHA、复跑命令、证据 refs；`p2` 已创建并推送，`75f2f93`）                                             |
+| 收口复核记录 | [records/2026-11-25-quality-closeout.md](../records/2026-11-25-quality-closeout.md)（复核清单与 AI 纠错）                                               |
 
 ## 证据目录
 

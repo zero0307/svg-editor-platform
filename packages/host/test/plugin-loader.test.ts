@@ -70,7 +70,7 @@ test('reports a module without a default export and keeps loading later entries'
   const results = await load(host, config);
   const error = expectError(results[0]!);
   assert.equal(error.code, 'missing-default-export');
-  assert.equal(error.message, 'plugin has no default export: no-default');
+  assert.equal(error.message, 'plugin has no default export: ./no-default/index.mjs');
   assert.equal(results[1]!.ok, true);
   assert.deepEqual(host.commands.names(), ['after']);
 });
@@ -223,6 +223,33 @@ test('resolves a bare package specifier from the config directory', async (t) =>
   assert.equal(results.length, 1);
   assert.equal(results[0]!.ok, true);
   assert.deepEqual(host.commands.names(), ['bare']);
+});
+
+test('resolves an ESM-only bare package whose exports expose only the import condition', async (t) => {
+  const workspace = await createWorkspace();
+  t.after(() => cleanUp(workspace));
+  const packageDirectory = path.join(workspace, 'node_modules', 'fixture-esm-only');
+  await mkdir(packageDirectory, { recursive: true });
+  await writeFile(
+    path.join(packageDirectory, 'package.json'),
+    JSON.stringify({
+      name: 'fixture-esm-only',
+      version: '0.0.1',
+      type: 'module',
+      exports: { '.': { import: './index.mjs' } },
+      svgframe: { contributes: { commands: ['esm-only'] } },
+    }),
+  );
+  await writeFile(
+    path.join(packageDirectory, 'index.mjs'),
+    "export default { activate(context) { context.commands.register({ name: 'esm-only' }); } };",
+  );
+  const config = await writeConfig(workspace, [{ module: 'fixture-esm-only' }]);
+  const host = createHost();
+  const results = await load(host, config);
+  assert.equal(results.length, 1);
+  assert.equal(results[0]!.ok, true);
+  assert.deepEqual(host.commands.names(), ['esm-only']);
 });
 
 test('passes read-only options from the config entry', async (t) => {

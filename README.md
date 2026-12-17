@@ -2,7 +2,7 @@
 
 一个基于 TypeScript / Node.js 的事务式 SVG 编辑平台，从 Phase 1 的单体 CLI 重构为可插件扩展的 monorepo。除命令行编辑器外，还提供 **VSCode 扩展**（Explorer 标记 + 原生 Outline）与 **DSH 工具插件**（SVG 检查、流程图生成）。
 
-当前进度：**Phase 2 的 22 个任务节点全部完成**，候选提交在 `integration/phase2`；根测试 **137** 项、工作区测试 **315** 项全绿。`main` 合并与 `p2` 标签尚未执行，发布步骤见 [发布清单](doc/quality/release-checklist.md)。
+当前进度：**Phase 2 的 22 个任务节点全部完成**；`main` 已通过 PR #45 合入（`75f2f93`），`p2` 附注标签已创建并推送。根测试 **137** 项、工作区测试 **316** 项全绿。发布记录见 [发布清单](doc/quality/release-checklist.md)。
 
 ## 快速开始
 

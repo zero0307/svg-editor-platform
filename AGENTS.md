@@ -4,7 +4,7 @@
 
 ## 状态
 
-本仓库已初始化并继承 Phase 1 历史。旧 `src/` 已在 #14 删除；当前运行布局为 `packages/*`（core/svg-xml/host/builtins）与 `apps/*`（cli/vscode-svg/dsh-plugin/dsh-flowchart-proofreader），四个可选插件在 `plugins/*`。根 `test/` 经公开包入口运行 Phase 1 回归、基线与集成测试。根入口为 `npm run build`、`npm test`（137 项）、`npm run check`、`npm run build:packages`、`npm run test:packages`（315 项）、`npm run cli`、`npm run verify:visual`（约定见 ADR-0006/ADR-0007）。Phase 2 的 22 个节点已完成；`main` 合并与 `p2` 标签尚未执行，发布以 [发布清单](doc/quality/release-checklist.md) 为准。
+本仓库已初始化并继承 Phase 1 历史。旧 `src/` 已在 #14 删除；当前运行布局为 `packages/*`（core/svg-xml/host/builtins）与 `apps/*`（cli/vscode-svg/dsh-plugin/dsh-flowchart-proofreader），四个可选插件在 `plugins/*`。根 `test/` 经公开包入口运行 Phase 1 回归、基线与集成测试。根入口为 `npm run build`、`npm test`（137 项）、`npm run check`、`npm run build:packages`、`npm run test:packages`（316 项）、`npm run cli`、`npm run verify:visual`（约定见 ADR-0006/ADR-0007）。Phase 2 的 22 个节点已完成；`main` 已通过 PR #45 合入（`75f2f93`），`p2` 附注标签已创建并推送，发布以 [发布清单](doc/quality/release-checklist.md) 为准。
 
 ## 修改范围
 

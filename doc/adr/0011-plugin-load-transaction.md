@@ -53,7 +53,7 @@
 | 失败              | code                     | message                                                                       |
 | ----------------- | ------------------------ | ----------------------------------------------------------------------------- |
 | 顶层模块找不到    | `module-not-found`       | `plugin not found: <request>`                                                 |
-| 没有 default 导出 | `missing-default-export` | `plugin has no default export: <package name>`                                |
+| 没有 default 导出 | `missing-default-export` | `plugin has no default export: <module>`                                      |
 | default 结构非法  | `activation-failed`      | `plugin failed to activate: <name> (default export has no activate function)` |
 | manifest 结构非法 | `activation-failed`      | `plugin failed to activate: <name> (invalid plugin manifest: <reason>)`       |
 | activate 抛错     | `activation-failed`      | `plugin failed to activate: <name> (<reason>)`                                |
@@ -61,7 +61,7 @@
 | 清单与注册不符    | `manifest-mismatch`      | `plugin manifest mismatch: <name> (declared: …; registered: …)`               |
 | 配置非法          | `invalid-config`         | `invalid plugin config`                                                       |
 
-`<package name>` 取 manifest 的 `name`，因为 A 没有配置字符串、B 也可能用相对路径；使用包名是两条路径都能逐字节一致的事实来源（不是配置里的模块路径）。
+`<module>` 在 B 模式取配置里的 `module` 字符串（可能是相对路径）；A 模式没有模块字符串，仍以 manifest 的 `name` 作为标签。该区别只影响“没有默认导出”这一条文案，其余失败文案保持不变。
 
 清单不一致的展开格式固定为按字母序列出四类：`attributes=[...], commands=[...], decorators=[...], shapes=[...]`，数组内名称排序、重复项保留；`declared:` 与 `registered:` 之间用 `; ` 分隔。全局重复检查按同样的字母类别顺序、类别内名称排序，先命中即返回。
 

@@ -106,6 +106,25 @@ $tmp  = Join-Path $env:TEMP 'svgframe-vscode-11'
 
 Provider 内不写 `if (tag === …)` 之类的业务规则；#11 的 Outline 没有复用 CLI 严格导入器，也没有引入 VSCode 之外的抽象泄漏。
 
+### 5.1 文件装饰与经典 Decorator、Adapter 的对照
+
+需要明确：VSCode 的 `FileDecoration` 在名字上叫“装饰”，但本项目并不把它实现为 GoF 经典 Decorator。
+
+| 维度       | 经典 Decorator                                     | 本项目的 VSCode 文件装饰                                                             | 本项目的 CLI `TreeDecorator`                              |
+| ---------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| 被增强对象 | 与被包装对象实现同一接口，装饰器持有被装饰对象     | 不包装文件对象；不修改文件名、内容或文件操作                                         | 组合树行渲染结果，在行尾追加后缀                          |
+| 结构       | 可多层嵌套的包装链，客户端调用被包装对象的同名方法 | `SvgFileDecorationProvider` 实现宿主回调，返回 `FileDecoration` 数据；由 VSCode 绘制 | `TreePresenter` 按注册顺序调用多个装饰器，拼接后缀        |
+| 客户端     | 客户端感知不到包装                                 | VSCode 调用 `provideFileDecoration`，扩展不控制渲染                                  | 调用方拿到最终字符串；内核与渲染器不感知具体装饰器        |
+| 目的       | 动态增加对象行为/职责                              | 增加界面附加信息（`[]` 标记与 tooltip）                                              | 增加树行的领域信息（`(box)`、`*`）                        |
+| 归类       | 结构型模式                                         | 宿主扩展点 + 适配器/策略回调；“decoration”是 VSCode 的界面术语                       | 更接近装饰/组合管线，但形式是“后缀合成”而不是完整对象包装 |
+
+从接口、对象组合和调用关系看：
+
+- `SvgFileDecorator` 只读取中立值并返回 `FileBadge`；它不持有另一个文件对象，也不调用被装饰对象的同名方法，因此没有经典 Decorator 的包装链和对象组合。`SvgFileDecorationProvider` 实现 VSCode 的宿主接口，把 `Uri`/`FileType` 转成中立输入，再把判定结果转回 `FileDecoration`。
+- `SvgDocumentSymbolProvider` 同样是把中立符号树转成宿主 `DocumentSymbol` 的适配器；`SvgSyntaxOutlineMapper` 则把 `parseSvgSyntax` 的语法节点转换成 Outline 模型。它们对应经典 Adapter“把不兼容接口转换成客户端期望接口”的目标，但这里是端口/适配器边界与依赖倒置：业务规则不依赖 VSCode API，宿主变化被隔离在适配层。与经典 Adapter 的差异是没有被适配的旧接口/旧类（没有遗留系统背景），并且边界两侧都要转换。
+- 命令行侧的 `TreeDecorator` 更接近装饰思想：`TreePresenter` 按注册顺序组合多个装饰器，每个装饰器只返回自己的后缀；装饰器通过 `context.subscribe` 接收提交事件维护实例状态，故障时只禁用该实例。它不是完整的对象包装（最终结果是字符串），但达到了“新增标签不改渲染器与内核、组合顺序稳定、零装饰器字节不变”的效果。
+- Outline 的根/容器/叶子到 `DocumentSymbol.children` 的递归结构更接近 Composite；它保证宿主原生大纲能直接消费符号树，并与文件装饰的宿主适配职责分开。
+
 ## 6. Outline 模型、Range 与编辑刷新
 
 - **输入**：`@svgframe/svg-xml` 的 `parseSvgSyntax(source)` 返回 `{ ok: true; root } | { ok: false; message }`；元素带 `tag`、可选原始 `id`、子元素，以及 `outerSpan`/`startTagSpan`/`nameSpan`。偏移是 0-based UTF-16 code unit、end 独占（见 [ADR-0008](../adr/0008-neutral-xml-syntax.md)）。
