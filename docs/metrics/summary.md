@@ -1,31 +1,31 @@
-# CLI 指标：final^{commit} → fb0427a
+# CLI 指标：final → p2
 
 本文件由 `scripts/metrics/metrics.mjs` 从 Git 历史生成，不接受手改；同一输入 SHA 与工具版本生成相同字节。
 
 | 输入 | 值 |
 | --- | --- |
-| 基线 rev | `final^{commit}` |
-| 基线标签对象 | `—` |
+| 基线 rev | `final` |
+| 基线标签对象 | `25c263bda5515816d59efb383a3790dd2c77df3a` |
 | 基线提交 | `e5621a68afd4731626d54566f17ba55885d1bc0f` |
-| 目标 rev | `fb0427a` |
-| 目标提交 | `fb0427ad5895eaaebb13a5c18be8cb19ffa30183` |
+| 目标 rev | `p2` |
+| 目标提交 | `75f2f93ce84efc3c3177379cb0afd4c622690e68` |
 | 规则版本 | 1 |
-| 解析器 | `typescript/unstable/sync (syntax-only AST)`（TypeScript 7.0.2，Node v26.13.0） |
-| 分类表 | `scripts/metrics/classification.json`（sha256 39b9251f0a5b） |
-| 生成命令 | `node scripts/metrics/metrics.mjs --from final^{commit} --to fb0427a --out docs/metrics` |
+| 解析器 | `typescript/unstable/sync (syntax-only AST)`（TypeScript 7.0.2，Node v24.24.0） |
+| 分类表 | `scripts/metrics/classification.json`（sha256 dbfb91e33106） |
+| 生成命令 | `node scripts/metrics/metrics.mjs --from final --to p2 --out docs/metrics` |
 
 ## 三类 CLI 指标
 
 | 分类 | 文件(旧) | 文件(新) | 文件增量 | 行数(旧) | 行数(新) | 行数增量 | 复杂度(旧) | 复杂度(新) | 复杂度增量 | 函数数(新) | 最大单元(新) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kernel | 28 | 61 | +33 | 921 | 2197 | +1276 | 246 | 354 | +108 | 200 | 16 |
-| assembly | 10 | 28 | +18 | 686 | 1910 | +1224 | 212 | 482 | +270 | 144 | 21 |
-| plugin | 0 | 67 | +67 | 0 | 1924 | +1924 | 0 | 272 | +272 | 182 | 13 |
+| kernel | 28 | 61 | +33 | 921 | 2203 | +1282 | 246 | 354 | +108 | 200 | 16 |
+| assembly | 10 | 30 | +20 | 686 | 2128 | +1442 | 212 | 544 | +332 | 167 | 21 |
+| plugin | 0 | 68 | +68 | 0 | 1949 | +1949 | 0 | 274 | +274 | 184 | 13 |
 | vscode | 0 | 14 | +14 | 0 | 402 | +402 | 0 | 46 | +46 | 27 | 4 |
-| dsh | 0 | 11 | +11 | 0 | 724 | +724 | 0 | 100 | +100 | 51 | 10 |
-| CLI 合计（内核+装配+插件） | 38 | 156 | +118 | 1607 | 6031 | +4424 | 458 | 1108 | +650 | 526 | 21 |
+| dsh | 0 | 13 | +13 | 0 | 839 | +839 | 0 | 124 | +124 | 60 | 11 |
+| CLI 合计（内核+装配+插件） | 38 | 159 | +121 | 1607 | 6280 | +4673 | 458 | 1172 | +714 | 551 | 21 |
 
-范围：38 → 181 个源文件（各提交跟踪 80 → 545 个文件）。VSCode 与 DSH 单列，不计入 CLI 合计；上表“CLI 合计”只含内核/装配/插件三类，JSON 的 `totals` 是测得的全部类别之和。
+范围：38 → 186 个源文件（各提交跟踪 80 → 600 个文件）。VSCode 与 DSH 单列，不计入 CLI 合计；上表“CLI 合计”只含内核/装配/插件三类，JSON 的 `totals` 是测得的全部类别之和。
 
 ## 目标提交中复杂度最高的文件（前 10）
 
@@ -37,10 +37,10 @@
 | `apps/dsh-plugin/src/FlowchartBuilder.ts` | dsh | 196 | 44 | 16 | 10 |
 | `packages/core/services/StructureService.ts` | kernel | 135 | 43 | 9 | 16 |
 | `packages/core/presentation/TreePresenter.ts` | kernel | 162 | 41 | 17 | 7 |
+| `apps/cli/src/PluginConfigManager.ts` | assembly | 109 | 37 | 21 | 4 |
 | `packages/svg-xml/strict/SvgImportNormalizer.ts` | assembly | 149 | 37 | 11 | 12 |
 | `packages/svg-xml/strict/XmlSvgCodec.ts` | assembly | 112 | 33 | 10 | 21 |
 | `packages/core/domain/SvgDocument.ts` | kernel | 99 | 29 | 19 | 6 |
-| `packages/core/domain/Shape.ts` | kernel | 100 | 28 | 21 | 4 |
 
 ## 迁移表（旧路径 → 新路径）
 
@@ -69,21 +69,22 @@
 
 | 模式 | 文件数(旧) | 文件数(新) |
 | --- | ---: | ---: |
-| `test/**` | 8 | 62 |
-| `**/test/**` | 0 | 76 |
+| `apps/vscode-svg/icon.png` | 0 | 1 |
+| `test/**` | 8 | 64 |
+| `**/test/**` | 0 | 78 |
 | `package-lock.json` | 1 | 1 |
 | `plugins.config.json` | 0 | 1 |
-| `**/package.json` | 1 | 12 |
-| `**/tsconfig*.json` | 1 | 14 |
-| `doc/**` | 11 | 134 |
-| `docs/**` | 0 | 4 |
+| `**/package.json` | 1 | 13 |
+| `**/tsconfig*.json` | 1 | 16 |
+| `doc/**` | 11 | 170 |
+| `docs/**` | 0 | 5 |
 | `.github/**` | 0 | 7 |
-| `ci/**` | 2 | 1 |
+| `ci/**` | 2 | 2 |
 | `examples/**` | 8 | 8 |
 | `**/examples/**` | 0 | 8 |
-| `scripts/**` | 2 | 20 |
-| `**/*.md` | 2 | 6 |
-| `**/*.yml` | 0 | 1 |
+| `scripts/**` | 2 | 22 |
+| `**/*.md` | 2 | 7 |
+| `**/*.yml` | 0 | 2 |
 | `**/.vscode/**` | 0 | 1 |
 | `**/.vscodeignore` | 0 | 1 |
 | `.*` | 6 | 7 |
@@ -96,4 +97,4 @@
 - complexity nested units: a nested function is its own unit and does not add its increments to the outer unit
 - complexity report: sum over units (total), unit count (functions), largest unit (max); files without units report 0
 
-产物：`docs/metrics/e5621a6-to-fb0427a.json`；逐文件指标见同名 JSON。
+产物：`docs/metrics/e5621a6-to-75f2f93.json`；逐文件指标见同名 JSON。
