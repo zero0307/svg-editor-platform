@@ -204,6 +204,10 @@ test('classification: the committed tree classifies without gaps or duplicates',
     .split('\0')
     .filter(Boolean);
   const { measured } = classifier.classifyAll(files);
+  for (const name of ['index', 'proofread']) {
+    assert.equal(measured.get(`apps/dsh-flowchart-proofreader/src/${name}.ts`)?.category, 'dsh');
+  }
+  assert.equal(measured.has('apps/vscode-svg/icon.png'), false);
   assert.ok(measured.size > 100, `expected the CLI source set, measured ${measured.size} files`);
   for (const [file, rule] of measured) {
     assert.ok(['.ts', '.tsx', '.js', '.mjs', '.cjs'].some((extension) => file.endsWith(extension)));

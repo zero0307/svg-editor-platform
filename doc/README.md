@@ -2,7 +2,7 @@
 
 本仓库从 Phase 1（[zero0307/svg-editor-cli](https://github.com/zero0307/svg-editor-cli)，`final` = `25c263bd…` 附注标签，解引用 `e5621a68…`）的完整历史继续 Phase 2。
 
-当前状态：**22 个任务节点全部完成**，候选在 `integration/phase2`；根测试 **137** 项、工作区测试 **315** 项全绿。`main` 合并与 `p2` 标签尚未执行，等待确认（见 [发布清单](quality/release-checklist.md)）。
+Phase 2 已通过 [PR #45](https://github.com/zero0307/svg-editor-platform/pull/45) 合入主分支。发布标签 [p2](https://github.com/zero0307/svg-editor-platform/tree/p2) 指向 `75f2f93`。本报告在发布后补充了[最终指标](../docs/metrics/summary.md)和[发布核对记录](quality/release-checklist.md)。
 
 本文件是报告入口：每一项都指向实际代码、测试、证据或决策，不把计划写成已完成。
 
@@ -84,17 +84,15 @@ Phase 1 归档材料保留在 [phase1-report.md](archive/phase1/phase1-report.md
 | A/B 装配     | 集成回放三组一致，空配置 4/4；box 两种独立接入均通过构建与预期输出核对     | [集成回放](evidence/assembly/README.md)、[box 双装配复核报告](evidence/assembly/verified-box/README.md) |
 | 加载器矩阵   | 39 项 host 测试覆盖四类失败、重复注册、回滚与订阅                          | `packages/host/test/`                                                                                   |
 | 视觉         | `differingChannels: 0`                                                     | [release/verify-visual.log](evidence/release/verify-visual.log)                                         |
-| 指标         | `final → fb0427a` 由脚本从 Git 生成                                        | [docs/metrics/README.md](../docs/metrics/README.md)                                                     |
+| 指标         | 从 Git 标签 `final` 到 `p2`，两次生成结果逐字节一致                        | [指标摘要](../docs/metrics/summary.md)                                                                  |
 
 ## 8. 需求状态
 
-35 个需求 ID 的逐条状态、证据与真实命令见 [acceptance.md](quality/acceptance.md) §8：**31 通过、4 部分通过、0 未执行**。
+[验收矩阵 §8](quality/acceptance.md) 保留 2026-11-25 候选版本的测试结果。发布后补充如下。
 
-部分通过的四项：
-
-- `MET-01`：`p2` 尚未创建，final→p2 指标需发布后重跑
-- `PKG-02` / `DSH-01`：DSH 干净安装与加载已验证，模型侧真实工具调用缺凭据未执行
-- `REL-01`：候选就绪，`p2` 与远程发布待确认
+- MET-01 已按两个发布标签重算，见[逐文件数据](../docs/metrics/e5621a6-to-75f2f93.json)。
+- DSH 校对插件已有[真实调用记录](evidence/dsh/proofreader/live-verification.json)。该记录仅覆盖校对工具。
+- REL-01 已核对远端主分支与发布标签，评阅账号访问权限未单独验证。
 
 ## 9. 架构决策（ADR）
 
@@ -122,15 +120,12 @@ node apps/cli/dist/main.js plugin list                         # 插件管理
 node apps/cli/dist/main.js --script examples/transforms.commands
 ```
 
-VSCode：在 `apps/vscode-svg` 下构建并打包 VSIX（见 [vscode.md](guide/vscode.md)）。DSH：见 [dsh.md](guide/dsh.md) 与 `doc/evidence/dsh/install/`；模型侧真实调用需 `DEEPSEEK_API_KEY`，**未执行**。
+安装与运行见 [VS Code 指南](guide/vscode.md) 和 [DSH 指南](guide/dsh.md)。
 
-## 12. 未完成与待提交
+## 12. 验证范围
 
-1. `p2` 标签、`main` 合并与远程推送未执行（用户要求，确认后按 [release-checklist.md](quality/release-checklist.md) 完成）
-2. 跨平台（Linux/macOS）与 Node 22/24 的全套发布检查未验证；`.nvmrc` 为 24.22.1，本轮实跑为 Node 26.13.0
-3. DSH 模型侧真实工具调用未执行（无凭据）
-4. 真实 VSCode 宿主演示仅在 Windows/本机版本完成
-5. **工作树新增、尚未提交**：`exit` 命令、插件管理命令、扩展图标与 Details 截图、本批文档整理
+1. 发布后的复核覆盖指标脚本和远端引用，未复跑全平台测试。
+2. VS Code 真实宿主演示在 Windows 上完成。
 
 ## 13. Phase 1 归档
 

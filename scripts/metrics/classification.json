@@ -9,6 +9,7 @@
     "dsh": "DSH 工具插件与编辑服务适配，单列，不混入 CLI 三类"
   },
   "excludes": [
+    { "match": "apps/vscode-svg/icon.png", "reason": "VSCode 扩展图标" },
     { "match": "test/**", "reason": "根测试与夹具" },
     { "match": "**/test/**", "reason": "包内独立测试" },
     { "match": "**/*.test.ts", "reason": "测试文件" },
@@ -95,6 +96,11 @@
       "match": "apps/vscode-svg/**",
       "category": "vscode",
       "responsibility": "VSCode 文件标记、扩展入口与装饰器"
+    },
+    {
+      "match": "apps/dsh-flowchart-proofreader/**",
+      "category": "dsh",
+      "responsibility": "DSH 流程图校对与工具注册"
     },
     {
       "match": "apps/dsh-plugin/**",
