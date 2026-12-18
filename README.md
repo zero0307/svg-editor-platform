@@ -2,21 +2,21 @@
 
 一个基于 TypeScript / Node.js 的事务式 SVG 编辑平台，从 Phase 1 的单体 CLI 重构为可插件扩展的 monorepo。除命令行编辑器外，还提供 **VSCode 扩展**（Explorer 标记 + 原生 Outline）与 **DSH 工具插件**（SVG 检查、流程图生成）。
 
-当前进度：**Phase 2 的 22 个任务节点全部完成**，候选提交在 `integration/phase2`；根测试 **137** 项、工作区测试 **315** 项全绿。`main` 合并与 `p2` 标签尚未执行，发布步骤见 [发布清单](doc/quality/release-checklist.md)。
+**Phase 2 已合入 `main`。** 如需评阅或复现发布版，请使用 [`p2` 标签](https://github.com/zero0307/svg-editor-platform/tree/p2)（提交 `75f2f93`）。发布后更新的[交付报告](https://github.com/zero0307/svg-editor-platform/blob/main/doc/README.md)和[最终指标](https://github.com/zero0307/svg-editor-platform/blob/main/docs/metrics/summary.md)请在 `main` 查看；`p2` 保留发布时的快照。
 
 ## 快速开始
 
 ```powershell
 git clone https://github.com/zero0307/svg-editor-platform.git
 cd svg-editor-platform
-git switch integration/phase2     # main 仍停留在 Phase 1
+git switch --detach p2            # 检出 Phase 2 发布版
 
 node -v                           # 需要 >= 22，推荐 Node 24 LTS
 npm ci
 npm run build
 ```
 
-> 下载 ZIP 时，先在 GitHub 页面把分支切到 `integration/phase2` 再下载；解压后没有 `.git`，跳过 `git switch`。
+> 不用 Git 也可以[下载 `p2` 源码 ZIP](https://github.com/zero0307/svg-editor-platform/archive/refs/tags/p2.zip)。解压后进入项目目录，跳过 Git 命令，从 `node -v` 开始。
 
 构建完成后，可选择下面任一方式使用。
 
@@ -166,7 +166,6 @@ npm run verify:visual # 离线渲染对比
 ## 状态与已知限制
 
 - **已完成**：22/22 节点；四扩展点、插件加载回滚、候选文档事务、A/B 双装配、四个独立插件、VSCode 扩展、DSH 工具
-- **未发布**：`main` 合并、`p2` 标签、远程发布待确认；因此 `MET-01`、`REL-01` 记为部分通过
-- **DSH**：干净安装、加载/注册/卸载已验证；模型侧真实工具调用需 `DEEPSEEK_API_KEY`，未执行
-- **平台**：主要验证在 Windows + Node 26.13.0；跨平台与 Node 22/24 未全套复跑
-- **工作树**：`exit` 命令、插件管理命令、扩展图标与详情页截图是本地新增，尚未提交到 GitHub
+- **发布复核**：已核对远端 `main` 和 `p2` 标签，并按发布提交重算指标；未单独核验评阅账号权限。见[发布清单](doc/quality/release-checklist.md)。
+- **DSH**：已记录安装、加载和卸载验证，并保留[只读流程图审阅的实测记录](doc/evidence/dsh/proofreader/live-verification.json)。该实测对应记录所列提交，不代表所有 DSH 功能都在 `p2` 上复跑。
+- **验证范围**：根测试和工作区测试的计数来自候选阶段的验收记录。发布后复核了指标和远端引用，未复跑全平台测试。
