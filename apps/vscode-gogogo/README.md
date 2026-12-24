@@ -4,7 +4,7 @@
 
 扩展共用仓库中的 `@svgframe/svg-tools` 核心，提供检查、流程图生成、流程图校对和 SVG 场景渲染。自然语言理解由 VSCode 的 Language Model API 提供；插件本身负责校验和写出 SVG。
 
-扩展图标使用深蓝渐变圆角底与浅蓝渐变的 `DSH` 字母艺术字，便于在扩展列表中与其他 SVG 扩展区分。
+扩展图标使用深蓝渐变圆角底、浅蓝渐变的 `DSH` 字母艺术字、节点路径和快进双箭头；矢量源文件见 [icon-source.svg](icon-source.svg)。
 
 ## 安装
 

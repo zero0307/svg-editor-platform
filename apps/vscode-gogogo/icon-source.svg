@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <!-- 深蓝背景渐变 -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071739"/>
+      <stop offset="55%" stop-color="#0F2D6B"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <!-- 浅蓝字母渐变 -->
+    <linearGradient id="fgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="45%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <!-- 柔光 -->
+    <radialGradient id="glow" cx="75%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 圆角深蓝底 -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bgGrad)"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#glow)"/>
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="none" stroke="#93C5FD" stroke-opacity="0.25" stroke-width="3"/>
+
+  <!-- 背景 SVG 贝塞尔路径与锚点（象征校验/渲染/流程图） -->
+  <path d="M 36 198 C 76 130, 148 210, 214 84" fill="none" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <circle cx="36" cy="198" r="7" fill="#38BDF8"/>
+  <circle cx="214" cy="84" r="7" fill="#E0F2FE"/>
+
+  <!-- 几何艺术字 DSH（纯路径，不依赖字体） -->
+  <g fill="url(#fgGrad)">
+    <!-- D -->
+    <path d="M52 76 H86 C110 76 124 92 124 116 C124 140 110 156 86 156 H52 V76 Z M70 92 V140 H84 C96 140 105 131 105 116 C105 101 96 92 84 92 H70 Z"/>
+    <!-- S -->
+    <path d="M176 84 C166 78 154 76 144 78 C130 81 124 91 124 102 C124 115 134 121 149 125 C159 128 164 131 164 136 C164 142 157 145 147 145 C138 145 130 142 123 137 L115 150 C124 157 136 160 148 160 C166 160 180 151 180 135 C180 121 170 114 154 110 C144 107 140 104 140 99 C140 94 145 92 152 92 C160 92 167 94 172 98 L176 84 Z"/>
+    <!-- H -->
+    <path d="M186 76 H203 V108 H224 V76 H241 V156 H224 V124 H203 V156 H186 V76 Z" transform="translate(-32 0)"/>
+  </g>
+
+  <!-- Gogogo 快进动感双箭头 -->
+  <g fill="#38BDF8">
+    <path d="M168 164 L184 176 L168 188 V164 Z" opacity="0.95"/>
+    <path d="M190 164 L206 176 L190 188 V164 Z" opacity="0.65"/>
+  </g>
+</svg>
