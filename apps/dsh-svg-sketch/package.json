@@ -1,0 +1,28 @@
+{
+  "name": "@svgframe/dsh-svg-sketch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH tools for natural-language SVG sketching, bundled for standalone installation.",
+  "type": "module",
+  "main": "./dist/plugin.js",
+  "exports": {
+    ".": "./dist/plugin.js"
+  },
+  "files": [
+    "dist/plugin.js",
+    "cordis.patch.yml",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node build.mjs",
+    "test": "npm run build --silent && node --test \"dist/test/*.test.js\""
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
