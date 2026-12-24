@@ -19,6 +19,7 @@ Phase 2 已通过 [PR #45](https://github.com/zero0307/svg-editor-platform/pull/
 | VSCode 扩展 | `apps/vscode-svg`                | SVG 文件 `[]` 标记、原生 Outline、自定义图标、VSIX 打包                                            |
 | DSH 插件    | `apps/dsh-plugin`                | `svg_inspect` / `svg_create_flowchart` 工具与编辑服务适配                                          |
 | DSH 辅助    | `apps/dsh-flowchart-proofreader` | 流程图审阅辅助（独立 DSH bundle，供校对课程流程图使用）                                            |
+| DSH 绘图    | `apps/dsh-svg-sketch`            | 自然语言 SVG 绘图工具（独立 DSH bundle）                                                           |
 
 Phase 1 归档材料保留在 [phase1-report.md](archive/phase1/phase1-report.md)、[Phase 1 规格](../phase_cli_1.md) 与 [视觉验证](archive/phase1/visual-verification/README.md)。
 
