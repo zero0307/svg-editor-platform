@@ -138,6 +138,7 @@ const dependencyMatrix = (workspace) => {
     return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/builtins'];
   if (relative === 'apps/dsh-plugin')
     return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/host', '@svgframe/builtins'];
+  if (relative === 'apps/dsh-svg-sketch') return [];
   return undefined;
 };
 

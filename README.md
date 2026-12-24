@@ -127,6 +127,7 @@ apps/
   vscode-svg/  文件标记、Outline、VSIX 打包
   dsh-plugin/  svg_inspect 与 svg_create_flowchart 工具
   dsh-flowchart-proofreader/  流程图审阅辅助（独立 DSH bundle）
+  dsh-svg-sketch/  自然语言 SVG 绘图（独立 DSH bundle）
 plugins/
   command-stats/  command-dir/  shape-box/  tree-modified/
 test/          根回归、基线回放、组合根与插件集成测试
