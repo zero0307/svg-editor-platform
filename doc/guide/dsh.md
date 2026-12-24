@@ -48,13 +48,13 @@ $bin = '...\resources\app.asar\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js'
 
 ### `svg_inspect`（只读）
 
-| 项             | 内容                                                                                     |
-| -------------- | ---------------------------------------------------------------------------------------- |
-| 输入           | `{ path: string }`                                                                       |
-| 输出           | `{ path, width, height, elements, kinds, rootChildren }`                                 |
-| `kinds`        | 按 `kind` 计数，顺序固定为 rect、circle、ellipse、line、text、g，未知种类按字母序追加    |
-| `rootChildren` | 根节点直接子元素的 id 列表                                                               |
-| 行为           | 通过 `EditorSession.read` + `XmlSvgCodec.decode` + 六类 builtins provider 还原；不写文件 |
+| 项             | 内容                                                                                                      |
+| -------------- | --------------------------------------------------------------------------------------------------------- |
+| 输入           | `{ path: string }`                                                                                        |
+| 输出           | `{ path, width, height, elements, kinds, rootChildren }`                                                  |
+| `kinds`        | 按 `kind` 计数，顺序固定为 rect、circle、ellipse、line、text、g，未知种类按字母序追加                     |
+| `rootChildren` | 根节点直接子元素的 id 列表                                                                                |
+| 行为           | 优先通过 `XmlSvgCodec.decode` + 六类 builtins provider 还原；严格解析不接受时退回只读语法树统计；不写文件 |
 
 ### `svg_create_flowchart`
 

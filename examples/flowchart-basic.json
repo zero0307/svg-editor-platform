@@ -1,0 +1,11 @@
+{
+  "nodes": [
+    { "id": "start", "label": "开始", "x": 80, "y": 210, "width": 140, "height": 60 },
+    { "id": "process", "label": "处理数据", "x": 330, "y": 210, "width": 140, "height": 60 },
+    { "id": "end", "label": "结束", "x": 580, "y": 210, "width": 140, "height": 60 }
+  ],
+  "edges": [
+    { "from": "start", "to": "process" },
+    { "from": "process", "to": "end" }
+  ]
+}

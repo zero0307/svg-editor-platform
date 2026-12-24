@@ -1,0 +1,6 @@
+{
+  "nodes": [
+    { "id": "only", "label": "单节点测试", "x": 340, "y": 270, "width": 160, "height": 60 }
+  ],
+  "edges": []
+}

@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "start", "label": "开始", "x": 340, "y": 60, "width": 120, "height": 56 },
+    { "id": "branch-a", "label": "分支 A", "x": 90, "y": 230, "width": 130, "height": 60 },
+    { "id": "branch-b", "label": "分支 B", "x": 335, "y": 230, "width": 130, "height": 60 },
+    { "id": "branch-c", "label": "分支 C", "x": 580, "y": 230, "width": 130, "height": 60 },
+    { "id": "finish", "label": "汇合完成", "x": 340, "y": 440, "width": 120, "height": 60 }
+  ],
+  "edges": [
+    { "from": "start", "to": "branch-a" },
+    { "from": "start", "to": "branch-b" },
+    { "from": "start", "to": "branch-c" },
+    { "from": "branch-a", "to": "finish" },
+    { "from": "branch-b", "to": "finish" },
+    { "from": "branch-c", "to": "finish" }
+  ]
+}

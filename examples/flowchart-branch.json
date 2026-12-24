@@ -1,0 +1,16 @@
+{
+  "nodes": [
+    { "id": "start", "label": "开始", "x": 320, "y": 50, "width": 160, "height": 60 },
+    { "id": "check", "label": "检查通过？", "x": 320, "y": 165, "width": 160, "height": 66 },
+    { "id": "ok", "label": "保存结果", "x": 130, "y": 335, "width": 160, "height": 64 },
+    { "id": "fix", "label": "修复问题", "x": 510, "y": 335, "width": 160, "height": 64 },
+    { "id": "finish", "label": "结束", "x": 320, "y": 470, "width": 160, "height": 60 }
+  ],
+  "edges": [
+    { "from": "start", "to": "check" },
+    { "from": "check", "to": "ok" },
+    { "from": "check", "to": "fix" },
+    { "from": "ok", "to": "finish" },
+    { "from": "fix", "to": "finish" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    { "id": "wide", "label": "宽节点 260 × 88", "x": 60, "y": 80, "width": 260, "height": 88 },
+    { "id": "tall", "label": "高节点 180 × 130", "x": 400, "y": 170, "width": 180, "height": 130 },
+    {
+      "id": "compact",
+      "label": "紧凑节点 210 × 56",
+      "x": 120,
+      "y": 380,
+      "width": 210,
+      "height": 56
+    },
+    { "id": "finish", "label": "完成", "x": 520, "y": 430, "width": 200, "height": 80 }
+  ],
+  "edges": [
+    { "from": "wide", "to": "tall" },
+    { "from": "tall", "to": "compact" },
+    { "from": "compact", "to": "finish" }
+  ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <g id="flowchart">
+    <rect id="left" x="120" y="200" width="180" height="80" fill="#eef2ff" stroke="#334155" stroke-width="1"/>
+    <text id="left-label" x="210" y="246" text-anchor="middle" fill="#0f172a">节点 A</text>
+    <rect id="right" x="240" y="230" width="180" height="80" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+    <text id="right-label" x="330" y="276" text-anchor="middle" fill="#78350f">节点 B</text>
+    <line id="connector-1" x1="210" y1="240" x2="300" y2="260" stroke="#475569"/>
+  </g>
+</svg>

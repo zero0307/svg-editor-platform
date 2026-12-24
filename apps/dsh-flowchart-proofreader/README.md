@@ -14,6 +14,8 @@
 
 这些约定适用于由矩形、配套文字和直线组成的课程流程图。端点落入任一矩形即通过几何检查；判断箭头是否连到了业务上预期的节点，仍需结合图意。文字检查采用 ID 配对，对文字的遮挡和排版需另行查看。
 
+严格 codec 不接受百分比宽高、`style`、`path` 等结构时，校对器会退回只读语法树，并按同样的三条规则查找 `rect`、`id-label` 与 `line`。这是宽松读取模式，不代表这些 SVG 能被课程编辑器的严格输入链路载入。
+
 ## 代码入口与一次调用
 
 | 文件                                                               | 开发时看哪里                                                                                                                                                                                  |
@@ -46,3 +48,15 @@ npm pack -w @svgframe/dsh-flowchart-proofreader
 正常图应返回 2 个节点、0 项发现。问题图也有 2 个节点，应返回 3 项发现：`end` 缺少非空文字、`start` 与 `end` 重叠、`connector-1` 的第二个端点 `(700, 74)` 悬空。复验时核对工具实际返回的规则、ID 和坐标，并比较两份输入各自在调用前后的 SHA-256。
 
 2026-12-02 的真实 DSH 会话和离线安装验收均得到上述结果。六笔功能与验收提交按开发顺序保留。[离线结果](../../doc/evidence/dsh/proofreader/verification.json) · [脱敏会话记录与文件摘要](../../doc/evidence/dsh/proofreader/live-verification.json) · [PR #40 的六个节点](https://github.com/zero0307/svg-editor-platform/pull/40/commits)
+
+## examples 下的校对测试样例
+
+仓库 `examples/` 下还提供了五份可直接用于 `SVG Gogogo: Proofread Flowchart` 与 `svg_proofread_flowchart` 的测试数据：
+
+| 文件                                                                                  | 预期结果                                                                                          |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [proofreader-clean.svg](../../examples/proofreader-clean.svg)                         | 3 个节点，0 项发现                                                                                |
+| [proofreader-missing-label.svg](../../examples/proofreader-missing-label.svg)         | 2 个节点，`missing-label`：`end`                                                                  |
+| [proofreader-overlap.svg](../../examples/proofreader-overlap.svg)                     | 2 个节点，`overlap`：`left`、`right`                                                              |
+| [proofreader-detached-endpoint.svg](../../examples/proofreader-detached-endpoint.svg) | 2 个节点，`detached-endpoint`：`connector-1`                                                      |
+| [proofreader-multiple-issues.svg](../../examples/proofreader-multiple-issues.svg)     | 4 个节点，3 项发现：`missing-label`：`c`；`overlap`：`a`、`b`；`detached-endpoint`：`connector-4` |

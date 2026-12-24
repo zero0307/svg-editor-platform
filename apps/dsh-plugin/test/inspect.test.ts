@@ -71,6 +71,28 @@ test('inspection does not modify the file', async () => {
   assert.equal(gateway.files.get('sample.svg'), SAMPLE);
 });
 
+test('falls back to tolerant syntax inspection for a percentage-width generic SVG', async () => {
+  const source = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-10 0 640 480">
+    <style>rect { fill: red; }</style>
+    <g id="group">
+      <rect id="a" x="10" y="20" width="100" height="50"/>
+      <path id="p" d="M 0 0 L 10 10"/>
+    </g>
+  </svg>`;
+  const inspector = new SvgInspector(SvgRuntime.create());
+  const result = await inspector.inspect('generic.svg', gatewayWith('generic.svg', source));
+
+  assert.equal(result.path, 'generic.svg');
+  assert.equal(result.width, 640);
+  assert.equal(result.height, 480);
+  assert.equal(result.elements, 4);
+  assert.equal(result.kinds['style'], 1);
+  assert.equal(result.kinds['g'], 1);
+  assert.equal(result.kinds['rect'], 1);
+  assert.equal(result.kinds['path'], 1);
+  assert.deepEqual(result.rootChildren, ['style', 'group']);
+});
+
 test('an aborted signal stops before reading', async () => {
   const inspector = new SvgInspector(SvgRuntime.create());
   const controller = new AbortController();

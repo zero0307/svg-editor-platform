@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <g id="flowchart">
+    <rect id="a" x="80" y="120" width="160" height="60" fill="#eef2ff" stroke="#334155" stroke-width="1"/>
+    <text id="a-label" x="160" y="156" text-anchor="middle" fill="#0f172a">开始</text>
+    <rect id="b" x="180" y="160" width="160" height="60" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+    <text id="b-label" x="260" y="196" text-anchor="middle" fill="#78350f">检查</text>
+    <rect id="c" x="480" y="100" width="160" height="60" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+    <rect id="d" x="480" y="300" width="160" height="60" fill="#ede9fe" stroke="#6d28d9" stroke-width="1"/>
+    <text id="d-label" x="560" y="336" text-anchor="middle" fill="#4c1d95">结束</text>
+    <line id="connector-1" x1="160" y1="150" x2="260" y2="190" stroke="#475569"/>
+    <line id="connector-2" x1="260" y1="190" x2="560" y2="130" stroke="#475569"/>
+    <line id="connector-3" x1="560" y1="130" x2="560" y2="330" stroke="#475569"/>
+    <line id="connector-4" x1="560" y1="330" x2="700" y2="330" stroke="#475569"/>
+  </g>
+</svg>
