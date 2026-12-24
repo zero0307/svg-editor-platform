@@ -64,10 +64,10 @@ export class SvgToolCommands {
     if (!document) return;
     try {
       const source = document.getText();
-      const runtime = SvgRuntime.create();
-      const decoded = runtime.codec.decode(source);
-      decoded.document.validate();
-      const inspection = SvgInspector.project(document.uri.fsPath, decoded.document);
+      const inspection = new SvgInspector(SvgRuntime.create()).inspectSource(
+        document.uri.fsPath,
+        source,
+      );
       const kinds = Object.entries(inspection.kinds)
         .map(([kind, count]) => `${kind}=${count}`)
         .join(', ');
