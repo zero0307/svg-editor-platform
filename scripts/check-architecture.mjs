@@ -125,6 +125,8 @@ const dependencyMatrix = (workspace) => {
   if (['packages/svg-xml', 'packages/host', 'packages/builtins'].includes(relative))
     return ['@svgframe/core'];
   if (relative.startsWith('plugins/')) return ['@svgframe/core'];
+  if (relative === 'packages/svg-tools')
+    return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/builtins'];
   if (relative === 'apps/cli')
     return [
       '@svgframe/core',
@@ -134,11 +136,18 @@ const dependencyMatrix = (workspace) => {
       ...pluginNames,
     ];
   if (relative === 'apps/vscode-svg') return ['@svgframe/svg-xml'];
+  if (relative === 'apps/vscode-gogogo') return ['@svgframe/svg-tools'];
   if (relative === 'apps/dsh-flowchart-proofreader')
-    return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/builtins'];
+    return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/builtins', '@svgframe/svg-tools'];
   if (relative === 'apps/dsh-plugin')
-    return ['@svgframe/core', '@svgframe/svg-xml', '@svgframe/host', '@svgframe/builtins'];
-  if (relative === 'apps/dsh-svg-sketch') return [];
+    return [
+      '@svgframe/core',
+      '@svgframe/svg-xml',
+      '@svgframe/host',
+      '@svgframe/builtins',
+      '@svgframe/svg-tools',
+    ];
+  if (relative === 'apps/dsh-svg-sketch') return ['@svgframe/svg-tools'];
   return undefined;
 };
 
@@ -202,7 +211,9 @@ const nodeBuiltins = new Set([
   'zlib',
 ]);
 const platformModules = (workspace) =>
-  workspace.relative === 'apps/vscode-svg' ? new Set(['vscode']) : new Set();
+  ['apps/vscode-svg', 'apps/vscode-gogogo'].includes(workspace.relative)
+    ? new Set(['vscode'])
+    : new Set();
 
 let workspaceEdges = 0;
 let workspaceSources = 0;

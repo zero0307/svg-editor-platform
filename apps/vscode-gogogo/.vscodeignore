@@ -1,0 +1,5 @@
+# Allow-list: only the extension manifest, its README and the bundled entry are packaged.
+**
+!package.json
+!README.md
+!dist/extension.js

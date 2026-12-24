@@ -14,9 +14,11 @@ Phase 2 已通过 [PR #45](https://github.com/zero0307/svg-editor-platform/pull/
 | XML 适配    | `packages/svg-xml`               | 中立 XML 语法层（供 Outline）与严格 SVG codec（provider 恢复、变换归一化、Phase 1 字节兼容）       |
 | 宿主        | `packages/host`                  | 插件加载事务（暂存/清单校验/失败回滚）、文件与目录适配器、`plugins.config.json` 解析/管理          |
 | 默认能力    | `packages/builtins`              | Phase 1 六种图形与 20 条默认命令（含 `exit`），经同一 `PluginInstaller` 安装                       |
+| 共享工具    | `packages/svg-tools`             | DSH 与 SVG Gogogo 共用的 SVG 检查、流程图生成、校对与场景渲染                                      |
 | 可选插件    | `plugins/*`                      | `command-stats`、`command-dir`、`shape-box`、`tree-modified`，各自独立测试、可单独启停             |
 | CLI 应用    | `apps/cli`                       | REPL、参数入口、A（代码）/B（配置）组合根、插件管理命令                                            |
 | VSCode 扩展 | `apps/vscode-svg`                | SVG 文件 `[]` 标记、原生 Outline、自定义图标、VSIX 打包                                            |
+| VSCode 扩展 | `apps/vscode-gogogo`             | 独立扩展 SVG Gogogo：SVG 检查、校对、流程图生成、自然语言绘图                                      |
 | DSH 插件    | `apps/dsh-plugin`                | `svg_inspect` / `svg_create_flowchart` 工具与编辑服务适配                                          |
 | DSH 辅助    | `apps/dsh-flowchart-proofreader` | 流程图审阅辅助（独立 DSH bundle，供校对课程流程图使用）                                            |
 | DSH 绘图    | `apps/dsh-svg-sketch`            | 自然语言 SVG 绘图工具（独立 DSH bundle）                                                           |

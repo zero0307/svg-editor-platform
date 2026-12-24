@@ -88,6 +88,11 @@
       "responsibility": "Phase 1 默认命令与六种图形提供者"
     },
     {
+      "match": "packages/svg-tools/**",
+      "category": "assembly",
+      "responsibility": "DSH 与 VSCode 共用的 SVG 检查、流程图生成、校对与场景渲染"
+    },
+    {
       "match": "plugins/**",
       "category": "plugin",
       "responsibility": "可选插件包（stats、dir、box、modified-star 等）"
@@ -98,6 +103,11 @@
       "responsibility": "VSCode 文件标记、扩展入口与装饰器"
     },
     {
+      "match": "apps/vscode-gogogo/**",
+      "category": "vscode",
+      "responsibility": "独立 VSCode 扩展 SVG Gogogo：检查、校对、流程图生成与自然语言绘图"
+    },
+    {
       "match": "apps/dsh-flowchart-proofreader/**",
       "category": "dsh",
       "responsibility": "DSH 流程图校对与工具注册"
@@ -106,6 +116,11 @@
       "match": "apps/dsh-plugin/**",
       "category": "dsh",
       "responsibility": "DSH 工具插件与编辑服务适配"
+    },
+    {
+      "match": "apps/dsh-svg-sketch/**",
+      "category": "dsh",
+      "responsibility": "DSH 自然语言 SVG 绘图与工具注册"
     }
   ]
 }

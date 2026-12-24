@@ -5,6 +5,7 @@
     { "path": "./packages/svg-xml" },
     { "path": "./packages/host" },
     { "path": "./packages/builtins" },
+    { "path": "./packages/svg-tools" },
     { "path": "./plugins/command-stats" },
     { "path": "./plugins/command-dir" },
     { "path": "./plugins/shape-box" },

@@ -10,6 +10,7 @@
   "devDependencies": {
     "@svgframe/builtins": "*",
     "@svgframe/core": "*",
+    "@svgframe/svg-tools": "*",
     "@svgframe/svg-xml": "*",
     "esbuild": "0.28.2"
   },

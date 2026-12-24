@@ -18,6 +18,7 @@
     "test": "npm run build --silent && node --test \"dist/test/*.test.js\""
   },
   "devDependencies": {
+    "@svgframe/svg-tools": "*",
     "esbuild": "0.28.2"
   },
   "dsh": {

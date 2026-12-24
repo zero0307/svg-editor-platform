@@ -1,6 +1,6 @@
 # SVG Editor Platform
 
-一个基于 TypeScript / Node.js 的事务式 SVG 编辑平台，从 Phase 1 的单体 CLI 重构为可插件扩展的 monorepo。除命令行编辑器外，还提供 **VSCode 扩展**（Explorer 标记 + 原生 Outline）与 **DSH 工具插件**（SVG 检查、流程图生成）。
+一个基于 TypeScript / Node.js 的事务式 SVG 编辑平台，从 Phase 1 的单体 CLI 重构为可插件扩展的 monorepo。除命令行编辑器外，还提供 **SVGFrame SVG**（VSCode 文件标记与 Outline）、独立的 **SVG Gogogo**（VSCode 中的 SVG 检查、流程图生成/校对、自然语言绘图）与 **DSH 工具插件**。
 
 当前进度：**Phase 2 的 22 个任务节点全部完成**；`main` 已通过 PR #45 合入（`75f2f93`），`p2` 附注标签已创建并推送。根测试 **137** 项、工作区测试 **316** 项全绿。发布记录见 [发布清单](doc/quality/release-checklist.md)。
 
@@ -55,6 +55,18 @@ code --uninstall-extension svgframe.vscode-svg  # 之后 Reload Window
 ```
 
 也可以在 Extensions 面板搜索 `SVGFrame SVG` 进行 Disable / Uninstall。
+
+### 独立扩展：SVG Gogogo
+
+SVG 检查、流程图生成、流程图校对和自然语言绘图放在独立扩展 **SVG Gogogo** 中，不修改 `SVGFrame SVG`。它复用 DSH 插件的共享核心 `@svgframe/svg-tools`：
+
+```powershell
+npm run build:packages
+npm run package -w vscode-gogogo
+code --install-extension apps/vscode-gogogo/dist/svg-gogogo.vsix
+```
+
+重载 VSCode 后，按 `Ctrl+Shift+P` 搜索 `SVG Gogogo:`，可使用检查、校对、从 JSON 创建流程图、自然语言绘图和从 scene JSON 创建 SVG 五个命令。自然语言绘图需要 VSCode 有可用的 Language Model API 模型；没有模型时可以使用结构化 scene JSON。详见 [SVG Gogogo 说明](apps/vscode-gogogo/README.md)。
 
 ## 方式二：命令行编辑器（CLI）
 
@@ -122,9 +134,11 @@ packages/
   svg-xml/     中立 XML 语法层（Outline）与严格 SVG codec
   host/        插件加载事务、文件与目录适配器
   builtins/    Phase 1 的六种图形与命令，经统一安装器加载
+  svg-tools/   DSH 与 VSCode 共用的 SVG 检查、生成、校对与渲染
 apps/
   cli/         REPL、命令分发、A/B 组合根
   vscode-svg/  文件标记、Outline、VSIX 打包
+  vscode-gogogo/  独立 SVG 工具扩展（SVG Gogogo）
   dsh-plugin/  svg_inspect 与 svg_create_flowchart 工具
   dsh-flowchart-proofreader/  流程图审阅辅助（独立 DSH bundle）
   dsh-svg-sketch/  自然语言 SVG 绘图（独立 DSH bundle）
