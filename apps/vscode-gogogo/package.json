@@ -3,8 +3,9 @@
   "displayName": "SVG Gogogo",
   "description": "SVG inspection, flowchart creation and proofreading, and natural-language SVG drawing inside VSCode.",
   "publisher": "svgframe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
+  "icon": "icon.png",
   "type": "module",
   "categories": [
     "Other"
