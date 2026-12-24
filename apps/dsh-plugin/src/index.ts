@@ -6,6 +6,7 @@ import { Phase1EditorSession } from './session.cjs';
 import { prepareChart } from './presentationLayout.js';
 import { layoutFlowchart } from './layoutFlowchart.js';
 import { SvgTools } from './SvgTools.js';
+import { inspectionText } from './inspectionText.js';
 
 export const name = 'svg-editor';
 export const inject = ['tools', 'fs', 'workingDirectory', 'sandboxPolicy'];
@@ -148,8 +149,12 @@ export function apply(ctx: Context): void {
     defineTool({
       name: 'svg_inspect',
       description:
-        'Inspect an SVG on disk. Supply nodeId to read just one node and diagram counts. A desktop SVG selection already supplies the ID and current label for direct edits. Without nodeId this returns the full inventory. If the requested shared trunk matches an availableEdits entry, call its tool with those node IDs, port names, the source path and a new output path. The edit preserves unrelated geometry, saves a comparison and verifies the file. Return canvas size, ordered structure, leaf text, raw SVG counts, import warnings and graph nodes and directed edges. Use graph.edges for verified links, inferredEdges for legacy geometry and unresolvedEdges for unidentified links.',
-      parameters: { path, nodeId: { type: 'string', description: 'Read one node by stable ID.' } },
+        'Read an SVG from disk. For a selected node use nodeId. Large charts omit the raw element list by default. Use detail=summary for counts, warnings and availableEdits, or full for ordered elements. graph.edges lists directed links, inferredEdges legacy links, unresolvedEdges uncertain ones. Use matching availableEdits directly with path and a new output. After a verified edit use its diskReadBack unless rechecking a new requirement.',
+      parameters: {
+        path,
+        nodeId: { type: 'string', description: 'Read one node by stable ID.' },
+        detail: { type: 'string', enum: ['summary', 'graph', 'full'] },
+      },
       output: {
         schema: {
           oneOf: [
@@ -172,7 +177,7 @@ export function apply(ctx: Context): void {
             },
           ],
         },
-        render: (_args, value) => [{ type: 'text', text: JSON.stringify(value) }],
+        render: (args, value) => [{ type: 'text', text: inspectionText(value, args.detail) }],
       },
       async execute({ path, nodeId }, exec) {
         try {

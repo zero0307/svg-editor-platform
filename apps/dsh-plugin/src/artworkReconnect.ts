@@ -9,34 +9,50 @@ import { crosses, routeEdge } from './edgeRouting.js';
 import { connectorSegments } from './connectorSegments.js';
 
 type Nodes = ReturnType<typeof artworkTargets>;
-// xmldom records the opening quote of each attribute. Patch only numeric geometry
-// values so unknown attributes, comments, markers, line endings and styles survive.
-function patchGeometry(source: string, el: Element, values: Record<string, string>) {
+// xmldom's locations point at opening quotes. Edit one indexed source, without
+// serializing the rest of the document or changing comments, whitespace or CSS.
+export function patchAttributes(
+  source: string,
+  patches: ReadonlyMap<Element, Record<string, string>>,
+) {
   const lines = [0, ...Array.from(source.matchAll(/\r\n|\r|\n/g), (m) => m.index + m[0].length)];
   const edits: { start: number; end: number; text: string }[] = [];
-  const missing: string[] = [];
-  for (const [k, text] of Object.entries(values)) {
-    const attr = el.getAttributeNode(k);
-    if (!attr) {
-      missing.push(' ' + k + '="' + text + '"');
-      continue;
+  for (const [el, values] of patches) {
+    let missing = '';
+    for (const [k, text] of Object.entries(values)) {
+      if (!/^[a-z][a-z0-9-]*$/i.test(k) || /[<>&'"]/.test(text))
+        throw new RangeError('Invalid SVG attribute.');
+      const attr = el.getAttributeNode(k);
+      if (!attr) {
+        missing += ' ' + k + '="' + text + '"';
+        continue;
+      }
+      if (attr.value === text) continue;
+      const start = lines[attr.lineNumber! - 1]! + attr.columnNumber! - 1;
+      const quote = source[start];
+      if (quote !== '"' && quote !== "'") throw new RangeError('Unable to locate SVG attribute.');
+      const end = source.indexOf(quote, start + 1);
+      if (end < 0) throw new RangeError('Unterminated SVG attribute.');
+      edits.push({ start: start + 1, end, text });
     }
-    const start = lines[attr.lineNumber! - 1]! + attr.columnNumber! - 1;
-    const quote = source[start],
-      end = source.indexOf(quote!, start + 1);
-    if ((quote !== '"' && quote !== "'") || end < 0)
-      throw new RangeError('Unable to locate connector geometry in the source.');
-    edits.push({ start: start + 1, end, text });
+    if (missing) {
+      const pos = lines[el.lineNumber! - 1]! + el.columnNumber! - 1;
+      const tag = '<' + el.tagName;
+      if (!source.startsWith(tag, pos)) throw new RangeError('Unable to locate SVG element.');
+      edits.push({ start: pos + tag.length, end: pos + tag.length, text: missing });
+    }
   }
-  if (missing.length) {
-    const pos = lines[el.lineNumber! - 1]! + el.columnNumber! - 1;
-    const tag = '<' + el.tagName;
-    if (!source.startsWith(tag, pos)) throw new RangeError('Unable to locate selected connector.');
-    edits.push({ start: pos + tag.length, end: pos + tag.length, text: missing.join('') });
+  const pieces: string[] = [];
+  let cursor = 0;
+  for (const { start, end, text } of edits.sort((a, b) => a.start - b.start)) {
+    if (start < cursor) throw new RangeError('Unexpected overlapping attributes.');
+    pieces.push(source.slice(cursor, start), text);
+    cursor = end;
   }
-  for (const { start, end, text } of edits.sort((a, b) => b.start - a.start))
-    source = source.slice(0, start) + text + source.slice(end);
-  return source;
+  return pieces.join('') + source.slice(cursor);
+}
+export function patchGeometry(source: string, el: Element, values: Record<string, string>) {
+  return patchAttributes(source, new Map([[el, values]]));
 }
 
 // Only replace the selected XML element when a straight SVG primitive needs a path.
@@ -89,6 +105,7 @@ export function reconnectArtwork(
   fromId?: string,
   toId?: string,
   style?: EditConnectorStyle,
+  portFraction = 0.5,
 ) {
   if (
     !edge.reconnectable ||
@@ -118,7 +135,7 @@ export function reconnectArtwork(
     n.y -= y;
   }
   const chart = { path: '', width, height, nodes: boxes, edges: [] };
-  const route = routeEdge(chart, from, to, 0.5);
+  const route = routeEdge(chart, from, to, portFraction);
   const [originalStart, originalEnd] = endpoints(edge);
   // Preserve both exact visible attachment points on a pure style edit (including intentional gaps).
   if (style && from.id === edge.from && to.id === edge.to && originalStart && originalEnd) {

@@ -43,6 +43,13 @@ export function apply(ctx) {
         });
         const result = outcome.results[0].result;
         assert.equal(result.isError, expectError, JSON.stringify(result));
+        if (!expectError && name === 'svg_inspect' && args.detail === 'summary') {
+          const rendered = JSON.parse(result.content[0].text);
+          assert.equal(rendered.nodeCount, result.value.graph.nodes.length);
+          assert.equal(rendered.edgeCount, result.value.graph.edges.length);
+          assert.ok(!('structure' in rendered));
+          assert.ok(Array.isArray(result.value.structure));
+        }
         return result.value;
       }
       const nodes = [
@@ -77,6 +84,16 @@ export function apply(ctx) {
       assert.equal(arranged.graph.edges[0].to, 'b');
       const artworkInfo = await call('svg_artwork', { path: 'artwork.svg', operation: 'inspect' });
       assert.equal(artworkInfo.selectableNodes, 7);
+      const oneCard = await call('svg_artwork', {
+        path: 'artwork.svg',
+        operation: 'inspect',
+        nodeId: 'node-fact-check',
+      });
+      assert.deepEqual(
+        oneCard.nodes,
+        artworkInfo.nodes.filter((n) => n.nodeId === 'node-fact-check'),
+      );
+      assert.deepEqual(oneCard.edges, []);
       const picked = artworkInfo.nodes.find((n) => n.nodeId === 'node-fact-check');
       const artEdit = await call('svg_artwork', {
         path: 'artwork.svg',
@@ -146,6 +163,7 @@ export function apply(ctx) {
       );
       await assert.rejects(readFile('stale.svg'), { code: 'ENOENT' });
       const inspected = await call('svg_inspect', { path });
+      await call('svg_inspect', { path, detail: 'summary' });
       const localEdit = await call('svg_edit_flowchart', {
         path,
         output: '局部编辑.svg',
@@ -154,14 +172,35 @@ export function apply(ctx) {
         label: '已核对',
       });
       assert.equal(localEdit.verified, true);
+      assert.equal(localEdit.diskReadBack.originalUnchanged, true);
+      assert.equal(localEdit.diskReadBack.edges, 1);
       assert.equal(localEdit.unrelatedNodesMoved, 0);
       assert.match(await readFile(localEdit.preview, 'utf8'), /修改前/);
       const requirements = await call('svg_check_flowchart', {
         path: localEdit.path,
+        visual: true,
         labels: [{ label: '已核对', minimum: 1 }],
         connections: [{ from: 'start', to: 'end' }],
       });
       assert.equal(requirements.status, 'passed');
+      assert.equal(requirements.visual.nodes, 2);
+      assert.ok(Array.isArray(requirements.visual.issues));
+      const inserted = await call('svg_edit_flowchart', {
+        path,
+        operation: 'insert',
+        output: 'inserted.svg',
+        edgeId: 'link',
+        nodeId: 'review',
+        styleFrom: 'end',
+        label: '复核',
+        x: 202,
+        y: 14,
+        width: 84,
+        height: 40,
+      });
+      assert.equal(inserted.styleFrom, 'end');
+      assert.equal(inserted.diskReadBack.nodes, 3);
+      assert.equal(inserted.diskReadBack.edges, 2);
       const missing = await call('svg_check_flowchart', {
         path: localEdit.path,
         requiredNodes: ['missing'],

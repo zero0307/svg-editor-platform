@@ -1,6 +1,12 @@
 # DeepSeek Harness SVG 插件
 
-当前开发版为 0.14.1。在 DSH 会话中，`svg_layout_flowchart` 将节点与有向边排成流程图，`svg_create_flowchart` 可直接根据节点、标签和连线排版并生成可编辑 SVG，也支持显式坐标，`svg_inspect` 读回画布、按文档顺序排列的结构、类型统计和导入警告。工具使用该会话的工作目录和 DSH 文件服务。生成目标须为新 `.svg` 文件，同名文件由宿主原子保护。
+## 插入、对齐和视觉检查
+
+[0.17.0-rc.1 操作步骤](../apps/dsh-plugin/README.md#插入节点和检查排版)包含 0.16 计划中的编辑能力。原生图插入节点时优先参考相邻节点，允许指定样式来源。拖动吸附使用屏幕距离，参考线只显示在预览层。检查文字、节点、画布和连线时，保留对无法可靠判断的样式与几何的提示。只有通过复检的修复才能进入待应用预览。取消保留原稿，应用后一次撤销可还原。
+
+此分支的预发行版为 0.17.0-rc.1。在预览中点「编辑节点」，可直接拖动、缩放、填色和双击改标题，另存为副本。选择「美化预览」可对比原色精修、松石和夜蓝。详见[交互说明](../apps/dsh-plugin/README.md#不发起对话直接编辑节点)和[验证记录](records/dsh-direct-edit.md)。
+
+在 DSH 会话中，`svg_layout_flowchart` 将节点与有向边排成流程图，`svg_create_flowchart` 可直接根据节点、标签和连线排版并生成可编辑 SVG，也支持显式坐标。`svg_inspect` 读回画布、关系图、类型统计和导入警告。指定 `detail: "full"` 可获得按文档顺序排列的完整元素列表。工具使用会话工作目录和 DSH 文件服务。生成目标须为新 `.svg` 文件，同名文件由宿主原子保护。
 
 使用局部编辑、独立条件核验和前后预览，见[插件用法](../apps/dsh-plugin/README.md#在原图上修改并核验)。
 
@@ -225,16 +231,16 @@ npm run verify:dsh
 
 课程建议开源并向 DSH 插件市场发布。这里采用社区目录 `awesome-dsh-plugin` 和 `dsh-market` 支持的 GitHub Release 预构建包。适配 DeepSeek Harness 0.2.2-rc.5，服务端提供六个工具，桌面端支持点选节点及连线。[课程原文](../phase_cli_2-研-1.md) · [工具与使用说明](../apps/dsh-plugin/README.md) · [社区投稿规则](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)
 
-1. 将 0.14.2 与发布清单合入保护分支。该版本的主分支 CI 通过后，发行任务在干净的 Harness 中安装并卸载候选包，上传同一个文件和 SHA-256，校验 Release 附件，再从公开 URL 下载安装并复验。失败时查看该次主分支 CI，可重新运行失败任务。[工作流](../.github/workflows/ci.yml)
-2. 在 `awesome-dsh-plugin/awesome-dsh-plugin` 的投稿 PR 中，只新增 `data/plugins/zero0307__svg-editor-platform--apps-dsh-plugin.yml`，使用本仓库[已准备的条目](../apps/dsh-plugin/market/zero0307__svg-editor-platform--apps-dsh-plugin.yml)。展示名按子目录末段使用 `zero0307/svg-editor-platform#dsh-plugin`。投稿前确认 URL 和 Release 链接都可匿名访问。[社区投稿入口](https://github.com/dsh-market/dsh-market#submit-your-plugin)
+1. 桌面版 `dsh-svg-editor` 与主分支的 `@svgframe/dsh-plugin` 是不同的包。0.14.2 由当时的主分支工作流发布。0.17.0-rc.1 使用[独立发布标签](https://github.com/zero0307/svg-editor-platform/releases/tag/dsh-svg-editor-v0.17.0-rc.1)。发布前先安装并卸载打包文件，发布后校验公开附件的 SHA-256 并复验。
+2. [社区投稿 #20425](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/20425) 只包含[插件条目](../apps/dsh-plugin/market/zero0307__svg-editor-platform--apps-dsh-plugin.yml)。源码目录和预构建包固定到同一标签，更新时同步修改两处链接。发布到 GitHub 与社区收录分别核对。
 3. 条目经维护者审核、同步后，用干净的目标版本 profile 搜索、安装、点选改接一条边、从磁盘读回，再卸载。将市场条目链接、实测版本和结果写入记录。仓库 CI 的安装证据与市场审核分别跟踪。
 
-发行包包含 MIT 许可的自有代码、两份第三方声明和两个可离线读取的 JSON 示例。包名 `dsh-svg-editor`，兼容性以清单为准。官方原生「发现」的参考生成器使用 npm 或固定 Git 提交和子目录，会忽略 `private: true` 的子包。这里保留该标记，使用社区市场的 Release 附件分发。[许可证](../apps/dsh-plugin/LICENSE) · [官方索引规范](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
+发行包包含 MIT 许可的自有代码、两份第三方声明、两个 JSON 示例和一个 SVG 排版示例。包名 `dsh-svg-editor`，兼容性以清单为准。官方原生「发现」的参考生成器使用 npm 或固定 Git 提交和子目录，会忽略 `private: true` 的子包。这里保留该标记，使用社区市场的 Release 附件分发。[许可证](../apps/dsh-plugin/LICENSE) · [官方索引规范](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)
 
 复验下载到本地的指定发行包，可在本仓库运行以下命令。验收器直接安装所给文件，报告中的 `packageSha256` 可与公开的校验和对照。
 
 ```sh
-npm run verify:dsh -- --archive /path/to/dsh-svg-editor-0.14.2.tgz
+npm run verify:dsh -- --archive /path/to/dsh-svg-editor-0.17.0-rc.1.tgz
 ```
 
 ## Phase 边界与交接

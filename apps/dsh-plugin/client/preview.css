@@ -14,9 +14,146 @@
     sans-serif;
 }
 .dsh-edge-editor .edge-panel {
+  display: flow-root;
   background: var(--panel);
   border-bottom: 1px solid var(--border);
   padding: 10px 14px;
+}
+.dsh-edge-editor .open-local {
+  float: right;
+  margin-inline-start: 8px;
+  color: var(--pick);
+}
+.dsh-edge-editor .node-tools,
+.dsh-edge-editor .node-color {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.dsh-edge-editor .node-tools {
+  margin-bottom: 8px;
+}
+.dsh-edge-editor .node-tools input {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: inherit;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font: inherit;
+  min-width: 0;
+}
+.dsh-edge-editor .node-tools input[type='text'] {
+  flex: 1 1 8em;
+}
+.dsh-edge-editor .node-tools input[type='color'] {
+  padding: 2px;
+  width: 34px;
+  height: 30px;
+  cursor: pointer;
+}
+.dsh-edge-editor .node-tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dsh-edge-editor .node-tools .save-copy {
+  margin-inline-start: auto;
+}
+.dsh-edge-editor .visual-findings {
+  display: grid;
+  gap: 5px;
+  max-height: 148px;
+  overflow: auto;
+  margin-bottom: 8px;
+}
+.dsh-edge-editor .visual-findings button {
+  display: flex;
+  flex-wrap: wrap;
+  text-align: left;
+  align-items: center;
+  gap: 4px 10px;
+  overflow-wrap: anywhere;
+}
+.dsh-edge-editor .visual-findings button[aria-pressed='true'] {
+  border-color: var(--pick);
+  background: color-mix(in srgb, var(--pick) 8%, var(--paper));
+}
+.dsh-edge-editor .visual-findings small {
+  margin-inline-start: auto;
+}
+.dsh-edge-editor .visual-findings b {
+  color: var(--pick);
+}
+.dsh-edge-editor .insert-fields select {
+  padding: 6px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 10em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.dsh-edge-editor .node-tools .style-open,
+.dsh-edge-editor .node-tools .style-option[aria-pressed='true'] {
+  color: var(--pick);
+  border-color: var(--pick);
+}
+.dsh-edge-editor .node-tools .style-option[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--pick) 9%, var(--paper));
+  box-shadow: inset 0 0 0 0.5px var(--pick);
+}
+.dsh-edge-editor .style-local,
+.dsh-edge-editor .style-option {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.dsh-edge-editor .style-option span {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.dsh-edge-editor .style-option i {
+  height: 15px;
+  width: 8px;
+}
+.dsh-edge-editor .style-local {
+  margin-inline-start: auto;
+  color: var(--soft);
+  cursor: pointer;
+}
+.dsh-edge-editor .style-local input {
+  accent-color: var(--pick);
+  margin: 0;
+}
+.dsh-edge-editor .node-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.dsh-edge-editor .node-target,
+.dsh-edge-editor [data-resize] {
+  touch-action: none;
+  cursor: move;
+}
+.dsh-edge-editor .node-target[aria-pressed='true'],
+.dsh-edge-editor .node-target:hover,
+.dsh-edge-editor .node-ghost {
+  stroke: #007c91;
+  stroke-width: 2;
+}
+.dsh-edge-editor .node-ghost {
+  fill: #007c911c;
+  stroke-dasharray: 5 3;
+}
+.dsh-edge-editor [data-resize] {
+  fill: #007c91;
+  stroke: white;
+  stroke-width: 1;
+  cursor: nwse-resize;
 }
 .dsh-edge-editor .edge-status {
   color: var(--soft);

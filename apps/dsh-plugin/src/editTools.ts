@@ -5,6 +5,7 @@ import { DshFileStore } from './DshFileStore.js';
 import { checkFlowchart } from './checkFlowchart.js';
 import { parseSvg, serialize } from './chartDocument.js';
 import { editFlowchart } from './editFlowchart.js';
+import { inspectVisual } from './visualCheck.js';
 
 export function registerEditTools(ctx: Context) {
   const str = { type: 'string' } as const,
@@ -29,7 +30,13 @@ export function registerEditTools(ctx: Context) {
         'Use for polished original or reference-matched SVG illustrations. Author SVG freely with workspace drawing/file tools and retain its own CSS, icons, gradients, shadows and layout. Give each card a group like <g id="node-review"> with its body rect/ellipse/circle and visible text. Inspect the finished artwork to list desktop click targets without changing it. For a desktop artwork selection use rename with the quoted nodeId, 1-based textIndex, exact originalText, replacement label and a fresh output path. For a picked artwork edge use reconnect with its edgeId and exact originalGeometry, a fresh output, and optional from, to or connectorStyle. Apply any parameters inside the picked changes object. If the selection no longer matches, ask the user to pick again before changing it. Inspect lists likely endpoints; specify both if ambiguous. New illustrations should use marker-end on each independently editable connector.',
       parameters: {
         path: required,
-        operation: { type: 'string', required: true, enum: ['inspect', 'rename', 'reconnect'] },
+        operation: {
+          type: 'string',
+          required: true,
+          enum: ['inspect', 'rename', 'reconnect'],
+          description:
+            'Inspect one nodeId or edgeId for focused results. Rename and reconnect return diskReadBack, so no second inventory is needed.',
+        },
         output: str,
         nodeId: str,
         textIndex: num,
@@ -62,6 +69,11 @@ export function registerEditTools(ctx: Context) {
         from: str,
         to: str,
         inputs: names,
+        styleFrom: {
+          ...str,
+          description:
+            'Optional template node ID for insert. Defaults to a neighboring card. Inherits size, colors and type. Explicit width and height override its size.',
+        },
         nodeId: str,
         label: str,
         labelLine: {
@@ -95,6 +107,7 @@ export function registerEditTools(ctx: Context) {
             },
             removedPortNodes: names,
             changedNode: str,
+            styleFrom: str,
             labelLine: num,
             savedLabel: str,
             diskReadBack: {
@@ -125,6 +138,11 @@ export function registerEditTools(ctx: Context) {
       parameters: {
         path: required,
         requiredNodes: names,
+        visual: {
+          type: 'boolean',
+          description:
+            'Include optional read-only layout, text contrast and routing diagnostics in visual. Geometric checks are independent of topology status. Returns issueCount and up to 24 findings.',
+        },
         markPath: {
           ...str,
           description:
@@ -151,7 +169,27 @@ export function registerEditTools(ctx: Context) {
       async execute(args, exec) {
         const files = store(exec),
           raw = await files.read(args.path);
-        const check = await checkFlowchart(raw, args);
+        const report = args.visual ? inspectVisual(raw).report : undefined;
+        const check = {
+          ...(await checkFlowchart(raw, args)),
+          ...(report
+            ? {
+                visual: {
+                  ...report,
+                  issueCount: report.issues.length,
+                  issues: report.issues
+                    .slice(0, 24)
+                    .map(({ kind, detail, nodes, edges, fixable }) => ({
+                      kind,
+                      detail: detail.slice(0, 160),
+                      nodes,
+                      edges,
+                      fixable,
+                    })),
+                },
+              }
+            : {}),
+        };
         if (args.markPath && check.locations?.length) {
           const root = parseSvg(raw);
           for (const p of check.locations) {

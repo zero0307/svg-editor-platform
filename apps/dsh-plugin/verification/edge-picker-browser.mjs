@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
+import { verifyDirect } from './verifyDirect.mjs';
 
 // Optional browser acceptance: supply a Chromium executable and a node_modules
 // directory containing React and React DOM. The shipped client itself externalizes React.
-const [chrome, modules] = process.argv.slice(2);
+const [chrome, modules, playwright] = process.argv.slice(2);
 assert.ok(
   chrome && modules,
   'Expected: node edge-picker-browser.mjs <chromium executable> <React node_modules>',
@@ -57,6 +58,7 @@ try {
     Object.values(checks).every((check) => check.pass),
     'Browser selection failed',
   );
+  if (playwright) await verifyDirect(pathToFileURL(html).href + '#direct', chrome, playwright);
 } finally {
   await rm(temp, { recursive: true, force: true });
 }

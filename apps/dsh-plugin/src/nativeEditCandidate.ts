@@ -1,5 +1,6 @@
 import type { Element } from '@xmldom/xmldom';
 import {
+  bodyOf,
   chartNode,
   elements,
   memorySession,
@@ -9,15 +10,38 @@ import {
 } from './chartDocument.js';
 import { indexFlowchart, validPortName, type ChartNode, type GraphEdge } from './flowchart.js';
 import { SvgTools } from './SvgTools.js';
-import { checkInsertSpace } from './editGeometry.js';
+import { checkInsertSpace, checkPlacement, shapeGeometry } from './editGeometry.js';
+import type { Bounds } from './edgeRouting.js';
 import { renameLine } from './renameLine.js';
 import { verifyEditStyle } from './curveRoute.js';
 import type { EditRequest } from './editFlowchart.js';
 
 import { connectorSegments } from './connectorSegments.js';
+import { insertion, inheritNodeStyle } from './insertNode.js';
+import { captionBoxes } from './labelSpace.js';
 import { edgeTargets } from './edgeTargets.js';
 
-export async function prepareNativeEdit(before: string, req: EditRequest) {
+type LocalEdit = Omit<EditRequest, 'operation'> &
+  ({ operation: 'reshape'; bounds: Bounds } | { operation: 'title'; label: string });
+
+// Map each soft-wrapped row back to the author's logical line. A subtitle may
+// have its own ink and weight even when wrapping changes the number of rows.
+function logicalLines(labels: Element[]) {
+  const lines: Element[][] = [];
+  for (const label of labels) {
+    if (!lines.length || label.getAttribute('data-dsh-break') !== 'soft') lines.push([]);
+    lines.at(-1)!.push(label);
+  }
+  return lines;
+}
+
+function inheritTypography(original: Element, target: Element) {
+  for (const key of ['fill', 'font-family', 'font-weight', 'text-anchor']) {
+    if (original.hasAttribute(key)) target.setAttribute(key, original.getAttribute(key)!);
+  }
+}
+
+export async function prepareNativeEdit(before: string, req: EditRequest | LocalEdit) {
   const { graph, warnings } = await nativeGraph(before);
   if (warnings.length || graph.unresolvedEdges.length || graph.inferredEdges.length)
     throw new RangeError(
@@ -47,10 +71,13 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
   const addEdges: GraphEdge[] = [];
   const context: ChartNode[] = [];
   let newNode: ChartNode | undefined;
+  let template: ChartNode | undefined;
   let rename: ChartNode | undefined;
+  let keepLabelLayout = false;
   let lineEdit: ReturnType<typeof renameLine> | undefined;
   let edgeColor: string | undefined;
   let previousRoute: Element[] = [];
+  let autoDirection: 'right' | 'down' | undefined;
   const fresh = (base: string) => {
     let result = base,
       i = 1;
@@ -107,6 +134,73 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
       }
     }
     addEdges.push({ id: fresh(from.id + '--' + to.id), from: from.id, to: to.id, inputs });
+  } else if (req.operation === 'reshape') {
+    rename = resolve(req.nodeId);
+    const { x, y, width, height } = req.bounds;
+    checkPlacement(
+      req.bounds,
+      {
+        x: 0,
+        y: 0,
+        width: Number(root.getAttribute('width')),
+        height: Number(root.getAttribute('height')),
+      },
+      [...nodes.filter((n) => n !== rename), ...captionBoxes(root)],
+    );
+    if (width >= rename.width && height >= rename.height) {
+      // Translating a card should not cause its carefully positioned text to be typeset again.
+      const dx = x - rename.x,
+        dy = y - rename.y + (height - rename.height) / 2;
+      for (const row of elements(byId(rename.id)).filter((el) => el.localName === 'text')) {
+        const anchor = row.getAttribute('text-anchor');
+        const offset = anchor === 'middle' ? 0.5 : anchor === 'end' ? 1 : 0;
+        const shiftX = dx + offset * (width - rename.width);
+        if (shiftX) row.setAttribute('x', String(Number(row.getAttribute('x')) + shiftX));
+        if (dy) row.setAttribute('y', String(Number(row.getAttribute('y')) + dy));
+      }
+      keepLabelLayout = true;
+    }
+    Object.assign(rename, { x, y, width, height });
+    context.push(rename);
+    // Route incident edges together so parallel edges share port allocation.
+    for (const edge of graph.edges) {
+      if (edge.from === rename.id || edge.to === rename.id) {
+        removeEdge(edge);
+        addEdges.push(edge);
+      }
+    }
+    const inputs = addEdges.filter((edge) => edge.inputs && edge.to === rename!.id);
+    if (inputs.length > 1) {
+      const sources = inputs.map((edge) => resolve(edge.from));
+      if (sources.every((n) => n.x + n.width <= x)) autoDirection = 'right';
+      else if (sources.every((n) => n.y + n.height <= y)) autoDirection = 'down';
+    }
+    checkInsertSpace(
+      rename,
+      graph.edges.filter((e) => !removedEdges.has(e.id)).map((e) => byId(e.id)),
+    );
+    const group = byId(rename.id);
+    const body = bodyOf(group)!;
+    for (const [k, v] of Object.entries(shapeGeometry(body.tagName, rename)))
+      body.setAttribute(k, v);
+    for (const accent of elements(group).filter(
+      (e) => e.getAttribute('data-dsh-part') === 'accent',
+    )) {
+      if (height < 24) throw new RangeError('带色条的节点高度至少为 24。');
+      accent.setAttribute('x', String(x + 5));
+      accent.setAttribute('y', String(y + 9));
+      accent.setAttribute('height', String(height - 18));
+    }
+  } else if (req.operation === 'title') {
+    rename = resolve(req.nodeId);
+    context.push(rename);
+    // Keep XML formatting when the first logical line fits. Wrapped titles need a new layout.
+    try {
+      lineEdit = renameLine(before, byId(rename.id), rename, 1, req.label);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+    }
+    rename.label = lineEdit?.label ?? rename.label.replace(/^[^\r\n]*/, () => req.label);
   } else if (req.operation === 'rename') {
     rename = resolve(req.nodeId);
     if (!req.label?.trim()) throw new RangeError('Provide a new label.');
@@ -121,45 +215,28 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
       to = resolve(req.to ?? old.to);
     context.push(resolve(old.from), resolve(old.to), from, to);
     removeEdge(old);
-    if (req.operation === 'reconnect') {
+    if (req.operation === 'reconnect' || req.operation === 'insert')
       previousRoute = elements(byId(old.id)).filter(
         (e) => e.getAttribute('data-dsh-part') === 'route',
       );
+    if (req.operation === 'reconnect') {
       addEdges.push({ ...old, from: from.id, to: to.id });
     } else if (req.operation === 'insert') {
       if (!req.nodeId || !req.label?.trim() || original.has(req.nodeId) || req.from || req.to)
         throw new RangeError(
           'Supply a new node ID and label, keeping the existing edge endpoints.',
         );
-      const width = req.width ?? 112,
-        height = req.height ?? 46;
-      newNode = {
-        id: req.nodeId,
-        label: req.label,
-        width,
-        height,
-        x: req.x ?? (from.x + from.width / 2 + to.x + to.width / 2 - width) / 2,
-        y: req.y ?? (from.y + from.height / 2 + to.y + to.height / 2 - height) / 2,
-      };
-      const n = newNode;
-      if (
-        n.x < 0 ||
-        n.y < 0 ||
-        n.x + n.width > Number(root.getAttribute('width')) ||
-        n.y + n.height > Number(root.getAttribute('height')) ||
-        nodes.some(
-          (b) =>
-            n.x < b.x + b.width &&
-            b.x < n.x + n.width &&
-            n.y < b.y + b.height &&
-            b.y < n.y + n.height,
-        )
-      )
-        throw new RangeError('Choose free x/y coordinates for the inserted node.');
-      checkInsertSpace(
-        n,
+      const inserted = insertion(
+        root,
+        req,
+        from,
+        to,
+        nodes,
         graph.edges.filter((e) => e.id !== old.id).map((e) => byId(e.id)),
       );
+      const n = inserted.node;
+      template = inserted.template;
+      newNode = n;
       nodes.push(n);
       context.push(n);
       addEdges.push(
@@ -185,8 +262,22 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
               ? 'arc'
               : 'rounded'
             : 'angular'));
+    const edgeStyles =
+      req.operation === 'reshape'
+        ? addEdges.map((edge) => {
+            const route = elements(byId(edge.id)).filter(
+              (e) => e.getAttribute('data-dsh-part') === 'route',
+            );
+            const style = route.some((e) => e.localName === 'path')
+              ? route.length === 1
+                ? 'arc'
+                : 'rounded'
+              : 'angular';
+            return { ids: [edge.id], style } as const;
+          })
+        : undefined;
     const neighbours =
-      style === 'arc'
+      style === 'arc' || edgeStyles?.some((rule) => rule.style === 'arc')
         ? connectorSegments(
             edgeTargets(root, []).filter((e) => !e.artwork && !removedEdges.has(e.id)),
           )
@@ -199,6 +290,8 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
         height: Number(root.getAttribute('height')),
         nodes: kept,
         edges: addEdges,
+        edgeStyles,
+        autoDirection,
         connectorStyle: style,
       },
       neighbours,
@@ -228,7 +321,7 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
     .filter((e) => !drop.has(e.getAttribute('id')!) && e.getAttribute('id') !== rename?.id)
     .map((e) => ({ id: e.getAttribute('id'), xml: serialize(e) }));
   const changedElements: Element[] = [];
-  if (rename && lineEdit) {
+  if (rename && (lineEdit || keepLabelLayout)) {
     changedElements.push(top(rename.id));
   } else if (rename) {
     const old = top(rename.id);
@@ -238,24 +331,38 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
         (e.getAttribute('id') === rename!.id + '-label' ||
           e.getAttribute('data-dsh-part') === 'label-continuation'),
     );
-    const first = oldLabels[0]!;
     const labels = Array.from(resultElements.get(rename.id)!.getElementsByTagName('text'));
+    const previous = logicalLines(oldLabels);
+    for (const [i, line] of logicalLines(labels).entries()) {
+      const prior = previous[i];
+      for (const [j, label] of line.entries()) {
+        const original = prior?.[j] ?? prior?.at(-1) ?? oldLabels[0]!;
+        inheritTypography(original, label);
+        const size = Number(original.getAttribute('font-size'));
+        if (prior && size > 0 && size < Number(label.getAttribute('font-size')))
+          label.setAttribute('font-size', String(size));
+      }
+    }
     for (const el of oldLabels) {
       taken.delete(el.getAttribute('id'));
       old.removeChild(el);
     }
     for (const label of labels) {
-      for (const key of ['fill', 'font-family', 'font-weight', 'text-anchor'])
-        if (first.hasAttribute(key) && !(presentation && key === 'font-weight'))
-          label.setAttribute(key, first.getAttribute(key)!);
       generatedId(label);
       old.appendChild(root.ownerDocument!.importNode(label, true));
     }
     changedElements.push(old);
-  } else {
+  }
+  if (addEdges.length) {
     const anchor = top([...removedEdges][0]!);
     for (const edge of addEdges) {
       const g = resultElements.get(edge.id)!;
+      if (req.operation === 'reshape') {
+        previousRoute = elements(byId(edge.id)).filter(
+          (e) => e.getAttribute('data-dsh-part') === 'route',
+        );
+        edgeColor = previousRoute[0]?.getAttribute('stroke') ?? undefined;
+      }
       if (req.operation === 'reconnect') {
         const route = elements(g).filter((e) => e.getAttribute('data-dsh-part') === 'route');
         verifyEditStyle(
@@ -275,17 +382,21 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
           )
             part.setAttribute('stroke-dasharray', old.getAttribute('stroke-dasharray')!);
         }
+        const prior = part.localName === 'text' ? original.get(part.getAttribute('id')) : undefined;
         generatedId(part);
         if (edgeColor && part.hasAttribute('stroke')) part.setAttribute('stroke', edgeColor);
         if (edgeColor && part.localName === 'text') part.setAttribute('fill', edgeColor);
+        if (prior?.localName === 'text' && req.operation === 'reshape')
+          inheritTypography(prior, part);
       }
       const inserted = root.ownerDocument!.importNode(g, true);
-      root.insertBefore(inserted, anchor);
+      root.insertBefore(inserted, req.operation === 'reshape' ? top(edge.id) : anchor);
       changedElements.push(inserted);
     }
     for (const id of drop) root.removeChild(top(id));
     if (newNode) {
       const g = resultElements.get(newNode.id)!;
+      inheritNodeStyle(g, byId(template!.id), newNode);
       for (const part of elements(g))
         if (taken.has(part.getAttribute('id')))
           throw new RangeError('Node decoration ID collision.');
@@ -323,6 +434,7 @@ export async function prepareNativeEdit(before: string, req: EditRequest) {
     graph: checked.graph,
     warnings: checked.warnings,
     details: {
+      ...(template ? { styleFrom: template.id } : {}),
       removedEdges: [...removedEdges],
       addedEdges: addEdges,
       removedPortNodes: [...drop].filter((id) => !removedEdges.has(id)),

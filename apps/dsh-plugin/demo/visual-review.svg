@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="336" viewBox="0 0 800 336" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3e7872"/></marker>
+  </defs>
+  <rect width="800" height="336" fill="#fafbf8"/>
+  <rect x="36" y="32" width="30" height="4" fill="#137664" rx="2"/>
+  <text x="77" y="39" fill="#23675e" font-weight="600" font-size="12" letter-spacing="2">EDITORIAL WORKFLOW</text>
+  <text x="34" y="91" fill="#183b3b" font-weight="700" font-size="32">稿件发布流程</text>
+  <text x="36" y="122" fill="#4d6966" font-size="15">编辑部 · 从来稿到正式发布</text>
+  <g id="edges" fill="none" stroke="#3e7872" stroke-width="2" marker-end="url(#tip)">
+    <path id="submit-review" d="M182 219 L230 223"/>
+    <path id="review-check" d="M376 223 L424 219"/>
+    <path id="check-publish" d="M570 219 H618"/>
+  </g>
+  <g id="node-submit">
+    <rect x="36" y="183" width="146" height="72" rx="12" fill="#ffffff" stroke="#8ba8a1" stroke-width="1.5"/>
+    <text x="109" y="225" font-size="18" text-anchor="middle" font-weight="600" fill="#173e3c">收集稿件</text>
+  </g>
+  <g id="node-review">
+    <rect x="230" y="187" width="146" height="72" rx="12" fill="#d8f0e9" stroke="#64a390" stroke-width="1.5"/>
+    <text x="303" y="229" font-size="18" text-anchor="middle" font-weight="600" fill="#86b3a7">编辑初审</text>
+  </g>
+  <g id="node-check">
+    <rect x="424" y="183" width="146" height="72" rx="12" fill="#ffffff" stroke="#8ba8a1" stroke-width="1.5"/>
+    <text x="497" y="225" font-size="20" text-anchor="middle" font-weight="600" fill="#173e3c">事实核查与终审确认</text>
+  </g>
+  <g id="node-publish">
+    <rect x="618" y="183" width="146" height="72" rx="12" fill="#0d6357" stroke="#0d6357" stroke-width="1.5"/>
+    <text x="691" y="225" font-size="18" text-anchor="middle" font-weight="600" fill="#ffffff">正式发布</text>
+  </g>
+</svg>

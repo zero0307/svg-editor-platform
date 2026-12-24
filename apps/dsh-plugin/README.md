@@ -1,13 +1,13 @@
 # DSH SVG 流程图插件
 
-在 DeepSeek Harness 里把节点和关系排成流程图，保存为可编辑 SVG，再读回文件检查内容。0.14.2 适配 DSH 0.2.2-rc.5。示例使用 Node 24、pnpm 10。
+在 DeepSeek Harness 里把节点和关系排成流程图，保存为可编辑 SVG，再读回文件检查内容。预发行版 0.17.0-rc.1 适配 DSH 0.2.2-rc.5。示例使用 Node 24、pnpm 10。
 
 ## 在已有 DSH 中试用
 
-下载发行包到当前目录。桌面版使用 `desktop`，Web 版将下面的 profile 换成 `web`。[下载 0.14.2 发行包](https://github.com/zero0307/svg-editor-platform/releases/download/dsh-svg-editor-v0.14.2/dsh-svg-editor-0.14.2.tgz)
+下载 [0.17.0-rc.1 安装包](https://github.com/zero0307/svg-editor-platform/releases/download/dsh-svg-editor-v0.17.0-rc.1/dsh-svg-editor-0.17.0-rc.1.tgz)，可在[发布页](https://github.com/zero0307/svg-editor-platform/releases/tag/dsh-svg-editor-v0.17.0-rc.1)核对 SHA-256。进入下载目录，按下面的命令安装，随后完整退出并重启对应应用。Web 版将 `desktop` 改为 `web`。若要从源码构建，请检出 `dsh-svg-editor-v0.17.0-rc.1`，在仓库根目录依次执行 `npm ci` 和 `npm pack --workspace dsh-svg-editor`。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-svg-editor-0.14.2.tgz
+dsh plugin --profile desktop add ./dsh-svg-editor-0.17.0-rc.1.tgz
 ```
 
 打开该 profile 的 DSH 会话，给智能体这段指令（模型会话需要配置可用模型）：
@@ -27,6 +27,31 @@ dsh plugin --profile desktop add ./dsh-svg-editor-0.14.2.tgz
 
 自动布局支持分叉、汇合、孤立节点和多个互不相连的子图。有环图可以手工指定坐标，连接线要求两个不同端点。检查工具支持课程编辑器的 SVG 子集。
 
+## 不发起对话，直接编辑节点
+
+打开 SVG 预览，点「编辑节点」。双击目标框，输入标题后按回车，Esc 取消输入。拖动框可移动节点，拖右下角可缩放。单击节点后可选填色，方向键微调 1 个画布单位，按住 Shift 微调 10 个单位。可以撤销或重做最近 20 步。点「另存 SVG」保存当前预览的副本，返回点选后仍显示原图。关闭预览前请保存需要保留的修改。
+
+原生流程图会重算关联连线并核对端点。自由 SVG 可对有唯一 ID 的卡片改标题，支持通过 fill 属性填色。简单、无变换的卡片和可识别的箭头还可移动或缩放。复杂插画、外部 CSS、脱离线段的箭头或不明确的端点可能限制编辑。自由 SVG 改字后请检查文字是否溢出。
+
+对话中，`svg_inspect` 可指定 `nodeId`，也可用 `detail` 选择 `summary`、`graph`、`full`。含业务节点且超过 64 个元素时，默认向模型返回关系图并省略原始元素列表。`svg_artwork inspect` 可指定一个 `nodeId` 或 `edgeId`。修改成功后，可根据 `diskReadBack` 核对原件与副本。需要另验业务条件时再调用 `svg_check_flowchart`。
+
+## 插入节点和检查排版
+
+打开[排版示例](demo/visual-review.svg)，点「编辑节点」→「视觉检查」。点列表中的问题可以定位。选「修复选中项」或「一键修复」，切换「查看修改前」核对差异，再点「应用修复」。全部修复计为一次编辑，可以一步撤销。要保留结果，请另存 SVG。
+
+- 拖动节点时靠近同边、中心线或等间距位置会吸附。拖动右下角时可对齐边界。按住 Alt（Mac 上为 Option）临时自由拖动。方向键微调不吸附。
+- 「插入节点」选择一条连线，输入标题，可选择样式来源。预览会把原连线拆成两段，保留端点。原生图可以继承样式、尺寸、圆角、字体和色条。简单自由 SVG 需要单行标题、明确的节点 ID 和附带箭头的连线，可以复用源文件中的渐变与滤镜。空间不足或端点不明确时会拒绝插入。
+- 原生图长标题可重新换行。可测量的自由 SVG 文字在本地编辑时可以小幅缩小。字号需要减小超过 30% 或降到 10 个单位以下时，建议缩短标题或放大节点。只替换文字的会话工具不会改字号。CSS、变换和复杂文字可能无法估算，请查看原尺寸预览。
+- 对话中用 `svg_edit_flowchart` 插入时可传 `styleFrom` 指定来源节点 ID。给 `svg_check_flowchart` 加 `visual: true` 会同时返回视觉问题总数和最多 24 条详情。拓扑验证结果单独保留，视觉问题不会自动写回原图。
+
+## 先保留原稿，再预览美化效果
+
+进入「编辑节点」后点「美化预览」。选择「查看美化前」可与进入预览前的版本对比。预览期间可以随时取消，只有「应用美化」会计入编辑历史。可以撤销或另存为副本。先点中节点再勾选「仅选中节点」，可限制修改范围。
+
+- **原色精修**保留底色。遇到文字和底色过于接近时，逐步调深或调浅文字。原生节点还会按需要加强边框或主标题的层次。
+- **松石**搭配暖白底、墨绿和琥珀色，适合浅色课件。**夜蓝**搭配深蓝底、薄荷绿和浅紫色，适合深色投屏。
+- 原生演示图可同步切换画布、面板、文字和连线配色。几何、文字内容、节点 ID 和连接关系保持不变。普通 SVG 只调整能可靠辨认的卡片，自动美化会跳过外部样式、渐变底色和滤镜等不确定情况。手动指定纯色填充会替换所选框的原填充。
+
 ## 保留自由设计的原稿，在桌面点选改字
 
 想保留 DeepSeek 自己设计的图标、滤镜、渐变、路径和版式，可以直接让它自由绘制：
@@ -35,7 +60,7 @@ dsh plugin --profile desktop add ./dsh-svg-editor-0.14.2.tgz
 
 在文件预览里点中某个框，再说「把这个框的标题改成『事实复核』，另存为 复核版.svg」。原文件直接作为图像绘制，命中区域来自单独的透明图层。工具以节点 ID、文字序号和原文共同定位，再从磁盘核对新文件。普通墨迹、投影、渐变、背景和连接线沿用原稿。业务连线的拓扑核验可用下面的结构化绘图模式。
 
-此版本识别具有唯一 ID 的分组、直接包含的矩形／圆形／椭圆形框，以及框内的 SVG 文字、tspan 和子分组中的公式或徽标文字。组名以 `node-`、`step-` 等开头或带 `data-svg-node` 最可靠。文字已转成路径、嵌在位图里的图，或靠 CSS 改变几何位置的图需要单独处理。换成长标题后请查看实际宽度，原稿模式只替换文字。[模型启用插件后自由绘制的交叉注意力](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/presentation/trials/ports-artwork-design.svg) · [实测原稿](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/presentation/trials/review-without.svg) · [测试记录](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/records/2026-11-25-dsh-presentation.md)
+此版本识别具有唯一 ID 的分组、直接包含的矩形／圆形／椭圆形框，以及框内的 SVG 文字、tspan 和子分组中的公式或徽标文字。组名以 `node-`、`step-` 等开头或带 `data-svg-node` 最可靠。文字已转成路径、嵌在位图里的图，或靠 CSS 改变几何位置的图需要单独处理。换成长标题后请查看实际宽度，原稿模式只替换文字。[模型启用插件后自由绘制的交叉注意力](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/presentation/trials/ports-artwork-design.svg) · [实测原稿](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/presentation/trials/review-without.svg) · [测试记录](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/records/2026-11-25-dsh-presentation.md)
 
 ## 直接画一张投影用流程图
 
@@ -43,7 +68,7 @@ dsh plugin --profile desktop add ./dsh-svg-editor-0.14.2.tgz
 
 例如「把收稿、并行事实核查和文字审校、终审、发表画成课程幻灯片。用 svg_create_flowchart 自动排版，保存为全新的 review.svg，然后读回核对」。有精确参考、有回路或要指定面板位置时，可以传完整坐标并选择 `theme: "presentation"`。演示主题会区分主副文字，另有原来的 `studio` 和黑白 `print`。
 
-[可编辑的 Transformer 示例](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/presentation/Transformer.svg) · [Transformer 输入](demo/transformer-presentation.json) · [模型提供节点后自动排版的交叉注意力](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/presentation/cross-attention.svg) · [自然语言对照实验](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/records/2026-11-25-dsh-presentation.md)
+[可编辑的 Transformer 示例](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/presentation/Transformer.svg) · [Transformer 输入](demo/transformer-presentation.json) · [模型提供节点后自动排版的交叉注意力](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/presentation/cross-attention.svg) · [自然语言对照实验](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/records/2026-11-25-dsh-presentation.md)
 
 ```sh
 npm run demo:dsh -- --input apps/dsh-plugin/demo/cross-attention-auto.json --theme presentation
@@ -69,7 +94,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/cross-attention-auto.json --the
 
 显式选择直线时会检查是否穿过卡片，选择弧线时会核验生成了真正的曲线。空间不足时工具返回原因，便于改选圆角折线或端点。原生 K/V 等分叉整条重连时保留各支的端口和箭头。它的具名分支需要直线进入端口。
 
-同一台 Mac 上比较五次点选和五次无插件位置描述，结果与一次较慢的反例见[桌面点选验收](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/records/2026-11-25-dsh-desktop-selection.md)。
+同一台 Mac 上比较五次点选和五次无插件位置描述，结果与一次较慢的反例见[桌面点选验收](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/records/2026-11-25-dsh-desktop-selection.md)。
 
 ## 在原图上修改并核验
 
@@ -80,7 +105,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/cross-attention-auto.json --the
 - `svg_check_flowchart` 从磁盘核对预期的节点 ID、完整标签数量、有向边和同源具名端口。举例，交叉注意力仅当来自编码器的一条合格连接同时携带 `["K","V"]` 才满足共用主干要求。缺翼箭头会返回对应端口和坐标，传入新文件名 `markPath` 可以生成带红圈的故障副本。
 - 编辑器面向带原生节点和连线信息的 SVG。遇到通用 SVG 或带变换的图形，几何核验可以返回 `unverified`。模型另行改写文件后，应重新调用检查工具。比较图是展示用文件。
 
-使用同一张原图的模型对照、端口故障复验及示例文件见[局部改图实测](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/records/2026-11-24-dsh-local-edits.md)。
+使用同一张原图的模型对照、端口故障复验及示例文件见[局部改图实测](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/records/2026-11-24-dsh-local-edits.md)。
 
 ## 生成汇报图或打印稿
 
@@ -88,7 +113,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/cross-attention-auto.json --the
 
 > 画一张发布流程图。提交申请后评估风险，同时做回归测试和隐私审查，汇总后发布。在同一个布局上用 svg_create_flowchart 分别生成「发布汇报.svg」和「发布打印.svg」。第一份用 studio，第二份用 print，再读回核对两份的节点与连线。
 
-`print` 使用灰阶填充、深色描边与相同的箭头，适合黑白讲义。下面是同一份输入实际生成的两张图。[彩色示例](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/design/studio.svg) · [打印示例](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/design/print.svg)
+`print` 使用灰阶填充、深色描边与相同的箭头，适合黑白讲义。下面是同一份输入实际生成的两张图。[彩色示例](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/design/studio.svg) · [打印示例](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/design/print.svg)
 
 ## 按参考图决定线型
 
@@ -101,7 +126,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/transformer-reference.json
 npm run demo:dsh -- --input apps/dsh-plugin/demo/release-curves.json
 ```
 
-[参考图版 Transformer](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/captions/Transformer.svg) · [自动布局的发布流程](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/curves/release.svg) · [标题避让验收](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/dsh.md#标题避让与本地性能) · [性能对照](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/dsh.md#线型与读回性能)
+[参考图版 Transformer](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/captions/Transformer.svg) · [自动布局的发布流程](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/curves/release.svg) · [标题避让验收](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/dsh.md#标题避让与本地性能) · [性能对照](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/dsh.md#线型与读回性能)
 
 ## 绘制 Q、K、V 分叉箭头
 
@@ -111,7 +136,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/release-curves.json
 npm run demo:dsh -- --input apps/dsh-plugin/demo/transformer-qkv.json
 ```
 
-这张图保持 21 个节点、25 条逻辑连接，最终有 30 个可见箭头，其中 9 个标注了注意力输入。[可编辑架构图](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/qkv/Transformer.svg) · [输入与验证](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/dsh.md#qkv-分叉箭头)
+这张图保持 21 个节点、25 条逻辑连接，最终有 30 个可见箭头，其中 9 个标注了注意力输入。[可编辑架构图](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/qkv/Transformer.svg) · [输入与验证](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/dsh.md#qkv-分叉箭头)
 
 ## 用 Transformer 架构图验收
 
@@ -121,7 +146,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/transformer-qkv.json
 npm run demo:dsh -- --input apps/dsh-plugin/demo/transformer.json
 ```
 
-向 `svg_create_flowchart` 传入明确的坐标、可选 `title` 和 `panels` 可以保留双栏排版。面板接受标题、可选说明和矩形范围。请在面板顶部为标题和说明留白。0.6.1 会根据实际连线、箭头和节点位置选择可用位置；标题和说明一起移动。空间不足时，工具会指出需要扩大的面板。读回业务关系用 `graph`，背景板与标题只进入 SVG 元素统计。本例有 18 个节点、22 条有向边。[可编辑架构图](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/evidence/dsh/transformer/Transformer.svg) · [多层压力测试与数据](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/dsh.md#transformer-架构图与性能验证)
+向 `svg_create_flowchart` 传入明确的坐标、可选 `title` 和 `panels` 可以保留双栏排版。面板接受标题、可选说明和矩形范围。请在面板顶部为标题和说明留白。0.6.1 会根据实际连线、箭头和节点位置选择可用位置；标题和说明一起移动。空间不足时，工具会指出需要扩大的面板。读回业务关系用 `graph`，背景板与标题只进入 SVG 元素统计。本例有 18 个节点、22 条有向边。[可编辑架构图](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/evidence/dsh/transformer/Transformer.svg) · [多层压力测试与数据](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/dsh.md#transformer-架构图与性能验证)
 
 ## 检查直达路线与箭头
 
@@ -135,7 +160,7 @@ npm run demo:dsh -- --input apps/dsh-plugin/demo/transformer.json
 
 > 请用 svg_layout_flowchart 布局「开始 → 处理 → 完成」，用 svg_create_flowchart 将布局保存为「桌面验收.svg」，再用 svg_inspect 读回该文件，报告节点数、连线数和导入警告。
 
-2026-11-19 使用 0.2.0 的桌面会话实际生成了 448 × 96 的 SVG。读回和磁盘文件均有 **3 个节点、2 条连线**，工具返回的导入警告为 `[]`。[桌面安装、复验步骤与原始 SVG](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/dsh.md#macos-桌面版验收) · [市场发布进度](https://github.com/zero0307/svg-editor-platform/blob/dsh-svg-editor-v0.14.2/doc/dsh.md#社区市场发布清单)
+2026-11-19 使用 0.2.0 的桌面会话实际生成了 448 × 96 的 SVG。读回和磁盘文件均有 **3 个节点、2 条连线**，工具返回的导入警告为 `[]`。[桌面安装、复验步骤与原始 SVG](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/dsh.md#macos-桌面版验收) · [市场发布进度](https://github.com/zero0307/svg-editor-platform/blob/194feaedd26c93fa62452e23c1b5c55080ca0a9b/doc/dsh.md#社区市场发布清单)
 
 ## 在源码仓库复跑 demo
 

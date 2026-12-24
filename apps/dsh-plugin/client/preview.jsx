@@ -4,6 +4,7 @@ import { revisionEdgeTargets } from '../src/edgeTargets.ts';
 import { sessionPath, targets, currentSelection, edgeChoices, quoteNode } from './selection.js';
 
 import { edgePreview } from './edgePreview.js';
+import { NodeEditor } from './nodeEditor.jsx';
 import css from './preview.css';
 
 export const name = 'svg-editor-selection';
@@ -67,7 +68,21 @@ function Preview({ content, resourceAddress, selectionSession, getInput, fileAct
     );
   return <Editor key={url} {...{ scene, url, path, selection, getInput, fileActions }} />;
 }
-function Editor({ scene, url, path, selection, getInput, fileActions }) {
+function Editor(props) {
+  const [local, setLocal] = useState(false);
+  const { scene, path, selection, fileActions } = props;
+  const selectedId = selection?.path === path ? selection.nodeId : undefined;
+  if (local)
+    return (
+      <NodeEditor
+        {...{ scene, path, fileActions, inspectScene, selectedId }}
+        close={() => setLocal(false)}
+        css={css}
+      />
+    );
+  return <Picker {...props} open={() => setLocal(true)} />;
+}
+function Picker({ scene, url, path, selection, getInput, fileActions, open }) {
   const [choices, setChoices] = useState([]),
     [endpoint, setEndpoint] = useState(null);
   const [notice, setNotice] = useState(''),
@@ -245,6 +260,11 @@ function Editor({ scene, url, path, selection, getInput, fileActions }) {
     >
       <style>{css}</style>
       <div className="edge-panel">
+        {scene.nodes.length > 0 && !activeEnd && !changes && (
+          <button type="button" className="open-local" onClick={() => open()}>
+            编辑节点
+          </button>
+        )}
         <div className="edge-status" role="status">
           {notice ||
             (choices.length

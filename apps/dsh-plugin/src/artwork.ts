@@ -6,6 +6,7 @@ import type { EditConnectorStyle } from './curveRoute.js';
 import { reconnectArtwork } from './artworkReconnect.js';
 import { artworkTargets } from './artworkTargets.js';
 import { replaceLeafText } from './renameLine.js';
+import { fitArtwork } from './labelSpace.js';
 
 interface Request {
   path: string;
@@ -66,18 +67,33 @@ export async function artwork(files: FileStore, req: Request): Promise<ArtworkRe
     root = parseSvg(before),
     nodes = artworkTargets(root);
   if (req.operation === 'inspect') {
+    if (req.nodeId !== undefined && req.edgeId !== undefined)
+      throw new RangeError('Choose one nodeId or edgeId.');
     const edges = (await revisionEdgeTargets(root, nodes, before)).filter((e) => e.artwork);
+    const selectedNodes =
+      req.edgeId !== undefined
+        ? []
+        : nodes.filter((n) => req.nodeId === undefined || n.id === req.nodeId);
+    const selectedEdges =
+      req.nodeId !== undefined
+        ? []
+        : edges.filter((e) => req.edgeId === undefined || e.id === req.edgeId);
+    if (
+      (req.nodeId !== undefined && !selectedNodes.length) ||
+      (req.edgeId !== undefined && !selectedEdges.length)
+    )
+      throw new RangeError('The selected artwork element was not found.');
     return {
       path: req.path,
       selectableNodes: nodes.length,
       selectableEdges: edges.length,
-      nodes: nodes.map((n) => ({
+      nodes: selectedNodes.map((n) => ({
         nodeId: n.id,
         title: n.title,
         textIndex: n.textIndex,
         lines: n.rows.map((r) => r.value),
       })),
-      edges: edges.map((e) => {
+      edges: selectedEdges.map((e) => {
         const { from, to } = e;
         return {
           edgeId: e.id,
@@ -146,6 +162,7 @@ export async function artwork(files: FileStore, req: Request): Promise<ArtworkRe
     label +
     text.slice(text.trimEnd().length);
   const after = replaceLeafText(before, row.element, replacement);
+  fitArtwork(after, nodeId, textIndex! - 1, true);
   const reread = artworkTargets(parseSvg(after)).find((n) => n.id === nodeId);
   if (reread?.rows[textIndex! - 1]?.value !== label.trim())
     throw new RangeError('The replacement did not round-trip in the original SVG.');

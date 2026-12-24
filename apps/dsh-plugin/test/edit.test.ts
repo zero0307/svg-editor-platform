@@ -66,6 +66,12 @@ test('merge proxy ports without disturbing Q; inspect physical arrows independen
   const expected = { connections: [{ from: 's', to: 't', inputs: ['K', 'V'] }] };
   assert.equal((await checkFlowchart(before, expected)).status, 'failed');
   const result = await editFlowchart(store, req());
+  assert.equal(result.diskReadBack.originalUnchanged, true);
+  assert.equal(result.diskReadBack.edges, 2);
+  assert.deepEqual(
+    result.addedEdges.map((e) => e.inputs),
+    [['K', 'V']],
+  );
   assert.equal(result.unrelatedNodesMoved, 0);
   assert.equal(files.get('before.svg'), before);
   const after = files.get('after.svg')!;

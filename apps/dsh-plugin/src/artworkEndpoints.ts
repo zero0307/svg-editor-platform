@@ -81,7 +81,7 @@ export function artworkBoxes(nodes: Nodes): ChartNode[] {
     });
 }
 
-export function nearbyEnds(edge: EdgeTarget, nodes: ChartNode[]) {
+export function nearbyEnds(edge: EdgeTarget, nodes: ChartNode[], tolerance = 16) {
   if (edge.parts[0]?.geometry.transform) return {};
   const nearest = (p: Point) => {
     const hits = nodes.filter((n) => {
@@ -90,12 +90,13 @@ export function nearbyEnds(edge: EdgeTarget, nodes: ChartNode[]) {
       if (n.shape === 'ellipse') {
         const radius = Math.hypot(dx / (n.width / 2), dy / (n.height / 2));
         if (!radius) return false;
-        return Math.abs(1 - 1 / radius) * Math.hypot(dx, dy) <= 16;
+        return Math.abs(1 - 1 / radius) * Math.hypot(dx, dy) <= tolerance;
       }
       const ex = dx - n.width / 2,
         ey = dy - n.height / 2;
       return (
-        Math.abs(Math.hypot(Math.max(ex, 0), Math.max(ey, 0)) + Math.min(Math.max(ex, ey), 0)) <= 16
+        Math.abs(Math.hypot(Math.max(ex, 0), Math.max(ey, 0)) + Math.min(Math.max(ex, ey), 0)) <=
+        tolerance
       );
     });
     if (hits.length === 1) return hits[0]!.id;

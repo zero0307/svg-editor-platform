@@ -135,6 +135,7 @@ export function artworkTargets(root: Element) {
         label: rows.map((r) => r.value).join('\n'),
         rows,
         textIndex: rows.indexOf(primary) + 1,
+        body: body.el,
         shape: body.shape,
         geometry: body.geometry,
         artwork: true,

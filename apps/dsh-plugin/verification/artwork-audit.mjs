@@ -7,6 +7,7 @@ import { parseSvg } from '../dist/src/chartDocument.js';
 import { artworkTargets } from '../dist/src/artworkTargets.js';
 import { edgeTargets } from '../dist/src/edgeTargets.js';
 import { artwork } from '../dist/src/artwork.js';
+import { editNode } from '../dist/src/directEdit.js';
 const font =
   { darwin: 'PingFang SC', win32: 'Microsoft YaHei', linux: 'DejaVu Sans' }[process.platform] ??
   'sans-serif';
@@ -14,11 +15,14 @@ const cases = [
   ['review', 'node-fact-check'],
   ['ports', 'node-encoder'],
   ['pipeline', 'step-2'],
+  ['ports-artwork-design', 'card-decoder-state'],
 ];
 for (const [sample, id] of cases) {
   const raw = await readFile(
     new URL(
-      '../../../doc/evidence/dsh/presentation/trials/' + sample + '-without.svg',
+      '../../../doc/evidence/dsh/presentation/trials/' +
+        sample +
+        (sample === 'ports-artwork-design' ? '.svg' : '-without.svg'),
       import.meta.url,
     ),
     'utf8',
@@ -44,6 +48,7 @@ for (const [sample, id] of cases) {
     originalText: target.title,
     label: 'QA OK',
   });
+  assert.equal(await editNode(raw, id, { label: 'QA OK' }), files.get('out.svg'));
   const edgeOverlay = edgeTargets(root, nodes)
     .flatMap((edge) => edge.parts)
     .map(({ shape, geometry }) => {

@@ -67,6 +67,7 @@ export function targets(root) {
       id: group.id,
       title: title.textContent,
       label: rows.join('\n'),
+      body,
       shape: body.localName,
       geometry,
     });
@@ -108,9 +109,9 @@ function selectionQuote(path, target) {
     if (target.changes && Object.keys(target.changes).length) selection.changes = target.changes;
     hint = target.artwork
       ? target.reconnectable
-        ? '用 svg_artwork reconnect，沿用选区 edgeId 和 originalGeometry，from、to、connectorStyle 可独立修改。省略的端点沿用原值，另存新文件。用 inspect 查节点。'
+        ? '直接用 svg_artwork reconnect，沿用 edgeId 和 originalGeometry，按需改 from、to、connectorStyle，另存新文件。diskReadBack 已核对原件和副本。'
         : '这是原画的线段。用 svg_artwork inspect 核对该段；分离的箭头、分叉或变换需结合原图处理。'
-      : '用 svg_edit_flowchart reconnect，沿用选区 edgeId，仅填要换的 from、to 或 connectorStyle（弧线用 arc）；另存新文件并核对。';
+      : '直接用 svg_edit_flowchart reconnect，沿用 edgeId，仅填要换的 from、to 或 connectorStyle（弧线用 arc）。另存新文件，按 addedEdges 和 diskReadBack 确认。';
     if (selection.changes) hint += ' changes 是用户在桌面指定的新值，调用工具时展开为同名参数。';
   } else {
     selection = {
@@ -120,7 +121,7 @@ function selectionQuote(path, target) {
       ...(target.label && target.label.length <= 200 ? { label: target.label } : {}),
     };
     hint = target.artwork
-      ? '保留原图样式。请用 svg_artwork 的 rename，以选区的 nodeId、textIndex、originalText 定位标题，另存新文件。要改框内其他行，用 inspect 核对行号及原文。'
+      ? '保持原稿，直接用 svg_artwork rename，传 nodeId、textIndex、originalText，另存新文件。改其他行时用 inspect 加 nodeId。diskReadBack 已核对原件和副本。'
       : '该框已定位。修改框内文字可直接调用 svg_edit_flowchart，用 operation=rename、labelLine（框内从 1 起算）及新 label。返回的 diskReadBack 是主文件和原件的实际磁盘校验；如需单独查节点，可用 svg_inspect(path,nodeId)。';
   }
   return prefix + JSON.stringify(selection) + '\n' + hint;

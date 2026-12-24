@@ -21,6 +21,7 @@ export interface EditRequest {
   width?: number;
   height?: number;
   previewPath?: string;
+  styleFrom?: string;
 }
 
 export async function editFlowchart(files: FileStore, req: EditRequest) {
@@ -33,21 +34,23 @@ export async function editFlowchart(files: FileStore, req: EditRequest) {
     throw new RangeError('connectorStyle is only valid for reconnect.');
   if (req.labelLine !== undefined && req.operation !== 'rename')
     throw new RangeError('labelLine is only valid for rename.');
+  if (req.styleFrom !== undefined && req.operation !== 'insert')
+    throw new RangeError('styleFrom is only valid for insert.');
   const before = await files.read(req.path);
   const { after, context, removed, added, lineEdit, graph, warnings, details } =
     await prepareNativeEdit(before, req);
   await files.write(req.output, after);
   const delivered = await files.read(req.output);
   if (delivered !== after) throw new Error('Saved SVG differs from the verified candidate.');
-  const diskReadBack = lineEdit
-    ? {
-        originalUnchanged: (await files.read(req.path)) === before,
-        outputSha256: createHash('sha256').update(delivered).digest('hex'),
-        nodes: graph.nodes.length,
-        edges: graph.edges.length,
-        warnings: [...warnings],
-      }
-    : undefined;
+  if ((await files.read(req.path)) !== before)
+    throw new Error('Original SVG changed during verification.');
+  const diskReadBack = {
+    originalUnchanged: true,
+    outputSha256: createHash('sha256').update(delivered).digest('hex'),
+    nodes: graph.nodes.length,
+    edges: graph.edges.length,
+    warnings: [...warnings],
+  };
   const previewPath = req.previewPath ?? req.output.replace(/\.svg$/i, '-对照.svg');
   let preview: string | undefined, previewError: string | undefined;
   try {
@@ -63,12 +66,12 @@ export async function editFlowchart(files: FileStore, req: EditRequest) {
     ...(preview ? { preview } : {}),
     ...(previewError ? { previewError } : {}),
     ...details,
+    diskReadBack,
     ...(lineEdit
       ? {
           labelLine: req.labelLine,
           savedLabel: lineEdit.label,
           otherBytesUnchanged: true,
-          diskReadBack,
         }
       : {}),
     verified: true,
