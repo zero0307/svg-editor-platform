@@ -1,0 +1,21 @@
+# 在空目录回放。两次保存之间重新读入 SVG，核对嵌套 box 和特殊字符。
+init 800 600
+create box outer 10 20 300 180 "容器"
+create box inner 40 80 180 60 "检查" in outer
+set inner fill #f5a623
+set inner label "复核 & <通过>"
+save nested.svg
+read nested.svg
+tree
+
+# 只读命令插在 undo 和 redo 之间，不能清空重做记录。
+set inner label "待确认"
+tree
+undo
+stats
+dir
+redo
+tree
+undo
+tree
+save roundtrip.svg
