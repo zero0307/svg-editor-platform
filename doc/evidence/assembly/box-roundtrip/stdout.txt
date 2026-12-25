@@ -1,0 +1,42 @@
+canvas 800x600 created
+box#outer created (g#outer + rect#outer-rect + text#outer-label)
+box#inner created (g#inner + rect#inner-rect + text#inner-label) in box#outer
+box#inner fill propagated to inner-rect
+box#inner label updated: "复核 & <通过>"
+saved to nested.svg (6 elements)
+read nested.svg (6 elements)
+svg (800x600)
+└── g#outer (box)
+    ├── rect#outer-rect  x=10 y=20 w=300 h=180 fill=#4a90d9
+    ├── text#outer-label  (30,115) "容器"
+    └── g#inner (box)
+        ├── rect#inner-rect  x=40 y=80 w=180 h=60 fill=#f5a623
+        └── text#inner-label  (60,115) "复核 & <通过>"
+box#inner label updated: "待确认"
+svg (800x600) *
+└── g#outer (box) *
+    ├── rect#outer-rect  x=10 y=20 w=300 h=180 fill=#4a90d9
+    ├── text#outer-label  (30,115) "容器"
+    └── g#inner (box) *
+        ├── rect#inner-rect  x=40 y=80 w=180 h=60 fill=#f5a623
+        └── text#inner-label  (60,115) "待确认" *
+undone: box#inner label updated: "待确认"
+rect: 2  text: 2  (total 4, containers 2)
+[FILE]  nested.svg
+redone: box#inner label updated: "待确认"
+svg (800x600) *
+└── g#outer (box) *
+    ├── rect#outer-rect  x=10 y=20 w=300 h=180 fill=#4a90d9
+    ├── text#outer-label  (30,115) "容器"
+    └── g#inner (box) *
+        ├── rect#inner-rect  x=40 y=80 w=180 h=60 fill=#f5a623
+        └── text#inner-label  (60,115) "待确认" *
+undone: box#inner label updated: "待确认"
+svg (800x600)
+└── g#outer (box)
+    ├── rect#outer-rect  x=10 y=20 w=300 h=180 fill=#4a90d9
+    ├── text#outer-label  (30,115) "容器"
+    └── g#inner (box)
+        ├── rect#inner-rect  x=40 y=80 w=180 h=60 fill=#f5a623
+        └── text#inner-label  (60,115) "复核 & <通过>"
+saved to roundtrip.svg (6 elements)
